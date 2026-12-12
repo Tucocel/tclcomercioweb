@@ -1316,7 +1316,8 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-bold">
                             <div>
                                 <label class="text-[9.5px] text-slate-700 uppercase font-black block mb-0.5">Nombre del Cliente *</label>
-                                <input type="text" id="pos-input-cliente" oninput="window.verificarDeudaPreviaClientePOS()" placeholder="Ej: Juan Pérez" class="input-clean font-mono">
+                                <input type="text" id="pos-input-cliente" list="lista-clientes-frecuentes-global" oninput="window.autocompletarClienteFrecuente('POS', this.value); window.verificarDeudaPreviaClientePOS();" onchange="window.autocompletarClienteFrecuente('POS', this.value); window.verificarDeudaPreviaClientePOS();" placeholder="Ej: Juan Pérez (o elige frecuente)" class="input-clean font-mono">
+                                <datalist id="lista-clientes-frecuentes-global"></datalist>
                             </div>
                             <div>
                                 <label class="text-[9.5px] text-slate-700 uppercase font-black block mb-0.5">Teléfono (WhatsApp)</label>
@@ -2821,17 +2822,17 @@
         </div>
     </div>
     <!-- MODAL ESCÁNER DE CÓDIGO DE BARRAS CON CÁMARA -->
-    <div id="modal-escaner-camara" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[150] p-4 flex items-center justify-center hidden no-print">
+    <div id="modal-escaner-camara" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[280] p-4 flex items-center justify-center hidden no-print">
         <div class="bg-white border border-slate-200 w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl p-4 space-y-3 text-center">
             <div class="flex justify-between items-center border-b border-slate-100 pb-2">
                 <h3 class="font-black text-xs uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
                     <i class="fa-solid fa-barcode text-blue-600"></i> Lector Láser por Cámara
                 </h3>
-                <button onclick="window.cerrarEscanerCamara()" class="text-slate-400 hover:text-slate-700 p-1"><i class="fa-solid fa-xmark text-base"></i></button>
+                <button type="button" onclick="window.cerrarEscanerCamara()" class="text-slate-400 hover:text-slate-700 p-1"><i class="fa-solid fa-xmark text-base"></i></button>
             </div>
             
             <!-- CONTROLES DE MODO CONTINUO / PISTOLA RÁPIDA -->
-            <div class="bg-blue-50/70 p-2 rounded-xl border border-blue-200 flex justify-between items-center text-xs">
+            <div id="box-toggle-modo-continuo-escaner" class="bg-blue-50/70 p-2 rounded-xl border border-blue-200 flex justify-between items-center text-xs">
                 <span class="text-[10px] text-blue-900 font-bold uppercase flex items-center gap-1">
                     <i class="fa-solid fa-bolt text-amber-500"></i> Modo Continuo (Multi-ítem)
                 </span>
@@ -2852,11 +2853,11 @@
             </div>
 
             <div class="grid grid-cols-2 gap-2 pt-1">
-                <button onclick="window.cerrarEscanerCamara()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-black py-2.5 rounded-xl uppercase text-xs">
+                <button type="button" onclick="window.cerrarEscanerCamara()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-black py-2.5 rounded-xl uppercase text-xs">
                     Cancelar
                 </button>
-                <button onclick="window.cerrarEscanerCamara()" class="bg-blue-600 hover:bg-blue-500 text-white font-black py-2.5 rounded-xl uppercase text-xs shadow-md">
-                    ✓ Listo / Ver Caja
+                <button type="button" onclick="window.cerrarEscanerCamara()" class="bg-blue-600 hover:bg-blue-500 text-white font-black py-2.5 rounded-xl uppercase text-xs shadow-md">
+                    ✓ Listo / Cerrar
                 </button>
             </div>
         </div>
@@ -3004,7 +3005,12 @@
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
                     <div class="sm:col-span-3">
                         <label class="text-[9px] text-slate-500 uppercase block mb-0.5">Cód. Barras (Opc.)</label>
-                        <input type="text" id="inv-input-codigo" onchange="window.autocompletarProductoPorCodigoEnInventarioNuevo(this.value)" placeholder="Escanear / Código" class="input-clean font-mono">
+                        <div class="flex gap-1">
+                            <input type="text" id="inv-input-codigo" onchange="window.autocompletarProductoPorCodigoEnInventarioNuevo(this.value)" placeholder="Código..." class="input-clean font-mono min-w-0 flex-1">
+                            <button type="button" onclick="window.iniciarEscanerCamara('REGISTRO')" class="bg-slate-900 hover:bg-slate-800 text-amber-400 px-2.5 rounded-xl text-xs font-black flex items-center justify-center shrink-0 shadow-xs" title="Escanear código con cámara">
+                                <i class="fa-solid fa-barcode"></i>
+                            </button>
+                        </div>
                     </div>
                     <div class="sm:col-span-5 relative">
                         <label id="lbl-inv-nombre-tipo" class="text-[9px] text-slate-500 uppercase block mb-0.5">Nombre del Producto (Buscar o Nuevo) *</label>
@@ -3141,9 +3147,15 @@
             </div>
 
             <div class="px-3.5 pt-3 pb-3 bg-slate-100 border-b border-slate-200 shrink-0 space-y-2">
-                <div class="relative">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-xs"></i>
-                    <input type="text" id="busqueda-inventario-input" onkeyup="window.renderizarTablaModalInventario()" placeholder="Escriba para buscar: harina, aceite, filtro..." class="input-clean pl-9 bg-white font-mono text-xs">
+                <div class="flex gap-1.5">
+                    <div class="relative flex-grow min-w-0">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-xs"></i>
+                        <input type="text" id="busqueda-inventario-input" onkeyup="window.renderizarTablaModalInventario()" onkeydown="window.manejarPistolaInventarioGeneral(event)" placeholder="Buscar por nombre o escanear código..." class="input-clean pl-9 bg-white font-mono text-xs">
+                    </div>
+                    <button type="button" onclick="window.iniciarEscanerCamara('BUSQUEDA_INV')" class="bg-slate-900 hover:bg-slate-800 text-amber-400 px-3 rounded-xl text-xs font-black uppercase flex items-center justify-center gap-1.5 shrink-0 shadow-xs" title="Escanear código para consultar producto">
+                        <i class="fa-solid fa-barcode text-sm"></i>
+                        <span class="hidden sm:inline text-[10px]">Escanear</span>
+                    </button>
                 </div>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
                     <button type="button" id="btn-filtro-inv-todos" onclick="window.setFiltroStockInventario('TODOS')" class="w-full bg-blue-600 text-white px-2.5 py-1.5 rounded-xl text-[10px] font-black uppercase shadow-xs transition-all flex items-center justify-center gap-1">
@@ -3189,7 +3201,12 @@
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
                 <div class="sm:col-span-3">
                     <label class="text-[10px] text-slate-500 uppercase block mb-1">Cód. Barras</label>
-                    <input type="text" id="sub-input-codigo" placeholder="Opcional..." class="input-clean font-mono">
+                    <div class="flex gap-1">
+                        <input type="text" id="sub-input-codigo" placeholder="Opcional..." class="input-clean font-mono min-w-0 flex-1">
+                        <button type="button" onclick="window.iniciarEscanerCamara('EDICION_RAPIDA')" class="bg-slate-900 hover:bg-slate-800 text-amber-400 px-2.5 rounded-xl text-xs font-black flex items-center justify-center shrink-0 shadow-xs" title="Escanear código con cámara">
+                            <i class="fa-solid fa-barcode"></i>
+                        </button>
+                    </div>
                 </div>
                 <div class="sm:col-span-5">
                     <label class="text-[10px] text-slate-500 uppercase block mb-1">Nombre del Producto *</label>
@@ -6741,6 +6758,7 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
                 if (window.cajeroActual && document.getElementById('pos-input-cajero')) document.getElementById('pos-input-cajero').value = window.cajeroActual;
                 window.carritoPOS = [];
                 document.getElementById('pos-busqueda-input').value = '';
+                if (typeof window.actualizarDatalistClientesFrecuentes === 'function') window.actualizarDatalistClientesFrecuentes();
                 window.cargarVentaSinDatos();
             window.seleccionarCondicionVentaPOS('CONTADO');
                 
@@ -8078,6 +8096,8 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
             document.getElementById('vl-cat-margen-tipo').value = 'MONTO';
             document.getElementById('vl-cat-margen').value = fmtVal;
             document.getElementById('vl-cat-venta').value = fmtVal;
+            const elVlCod = document.getElementById('vl-cat-codigo');
+            if (elVlCod) elVlCod.value = '';
             document.getElementById('vl-cat-vitrina').checked = true;
 
             window.seleccionarTipoVentaLibreCatalogo('PRODUCTO');
@@ -8113,7 +8133,7 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
 
             const nuevoItem = {
                 id: (esServicio ? 'srv_' : 'p_') + Date.now(),
-                codigo: '',
+                codigo: (document.getElementById('vl-cat-codigo')?.value || '').trim(),
                 nombre,
                 categoria,
                 desc: esServicio ? 'Servicio disponible' : 'Registrado desde Caja POS',
@@ -12617,10 +12637,19 @@ window.abrirModalReporteZ = function() {
 
         window.iniciarEscanerCamara = function(destino = 'POS') {
             window.scannerDestino = destino;
-            document.getElementById('modal-escaner-camara').classList.remove('hidden');
+            const modal = document.getElementById('modal-escaner-camara');
+            const boxContinuo = document.getElementById('box-toggle-modo-continuo-escaner');
+            const esMultiItem = ['POS', 'COMPRA', 'PRESUPUESTO', 'APARTADO'].includes(destino);
+
+            if (modal) modal.classList.remove('hidden');
+            if (boxContinuo) {
+                if (esMultiItem) boxContinuo.classList.remove('hidden');
+                else boxContinuo.classList.add('hidden');
+            }
 
             if (typeof Html5Qrcode === 'undefined') {
                 alert("⚠️ Librería de escáner en inicialización. Verifique conexión a internet.");
+                window.cerrarEscanerCamara();
                 return;
             }
 
@@ -12675,6 +12704,14 @@ window.abrirModalReporteZ = function() {
             }, 1800);
         };
 
+        window.buscarProductoPorCodigoONombre = function(codLimpio) {
+            let prod = (window.dbInventario || []).find(p => p.codigo && p.codigo.toLowerCase() === codLimpio.toLowerCase());
+            if (!prod) {
+                prod = (window.dbInventario || []).find(p => p.nombre && (p.nombre.toLowerCase() === codLimpio.toLowerCase() || p.nombre.toLowerCase().includes(codLimpio.toLowerCase())));
+            }
+            return prod || null;
+        };
+
         window.procesarCodigoEscaneadoExitoso = function(codigo) {
             const codLimpio = (codigo || '').trim();
             if (!codLimpio) return;
@@ -12694,30 +12731,24 @@ window.abrirModalReporteZ = function() {
             window.reproducirBeepEscaner();
 
             if (window.scannerDestino === 'POS') {
-                // Buscar primero por código de barras exacto, o por nombre exacto/coincidencia
-                let prod = window.dbInventario.find(p => p.codigo && p.codigo.toLowerCase() === codLimpio.toLowerCase());
-                if (!prod) {
-                    prod = window.dbInventario.find(p => p.nombre.toLowerCase() === codLimpio.toLowerCase() || p.nombre.toLowerCase().includes(codLimpio.toLowerCase()));
-                }
+                const prod = window.buscarProductoPorCodigoONombre(codLimpio);
 
                 if (prod) {
-                    if (prod.stock <= 0) {
+                    if (!prod.esServicio && prod.stock <= 0) {
                         window.mostrarNotificacionEscanerFlotante(`⚠️ Agotado: ${prod.nombre}`);
                         return;
                     }
 
                     if (prod.unidad === 'KG') {
-                        // Si se vende por peso, abrimos el pesaje balanza
                         window.cerrarEscanerCamara();
                         window.solicitarCantidadPOS(prod.id, prod.nombre, prod.stock, 'KG');
                         return;
                     }
 
-                    // Producto por unidad (ej. bombillo): sumar +1 directamente al carrito
                     const idxEnCarrito = window.carritoPOS.findIndex(item => item.id === prod.id);
                     let cantidadActual = 0;
                     if (idxEnCarrito !== -1) {
-                        if (window.carritoPOS[idxEnCarrito].cant < prod.stock) {
+                        if (prod.esServicio || window.carritoPOS[idxEnCarrito].cant < prod.stock) {
                             window.carritoPOS[idxEnCarrito].cant += 1;
                         }
                         cantidadActual = window.carritoPOS[idxEnCarrito].cant;
@@ -12731,7 +12762,7 @@ window.abrirModalReporteZ = function() {
                             precioBaseUSD: pfCam.usd,
                             cant: 1,
                             unidad: prod.unidad || 'UND',
-                            max: prod.stock || 9999
+                            max: prod.esServicio ? 999999 : (prod.stock || 9999)
                         });
                         cantidadActual = 1;
                     }
@@ -12757,8 +12788,164 @@ window.abrirModalReporteZ = function() {
             } else if (window.scannerDestino === 'REGISTRO') {
                 const inpCod = document.getElementById('inv-input-codigo');
                 if (inpCod) inpCod.value = codLimpio;
-                window.mostrarNotificacionEscanerFlotante(`✓ Asignado: ${codLimpio}`);
+                if (typeof window.autocompletarProductoPorCodigoEnInventarioNuevo === 'function') {
+                    window.autocompletarProductoPorCodigoEnInventarioNuevo(codLimpio);
+                }
+                window.mostrarNotificacionEscanerFlotante(`✓ Código asignado: ${codLimpio}`);
                 window.cerrarEscanerCamara();
+            } else if (window.scannerDestino === 'EDICION_RAPIDA') {
+                const inpCod = document.getElementById('sub-input-codigo');
+                if (inpCod) inpCod.value = codLimpio;
+                window.mostrarNotificacionEscanerFlotante(`✓ Código asignado: ${codLimpio}`);
+                window.cerrarEscanerCamara();
+            } else if (window.scannerDestino === 'BUSQUEDA_INV') {
+                if (typeof window.setFiltroStockInventario === 'function') {
+                    window.setFiltroStockInventario('TODOS');
+                }
+                const inpBusq = document.getElementById('busqueda-inventario-input');
+                if (inpBusq) inpBusq.value = codLimpio;
+                if (typeof window.renderizarTablaModalInventario === 'function') {
+                    window.renderizarTablaModalInventario();
+                }
+                window.cerrarEscanerCamara();
+            } else if (window.scannerDestino === 'PRESUPUESTO') {
+                const prod = window.buscarProductoPorCodigoONombre(codLimpio);
+                if (prod) {
+                    if (typeof window.agregarProductoInvAPresupuesto === 'function') {
+                        window.agregarProductoInvAPresupuesto(prod.id);
+                    }
+                    const itemEnPres = (window.carritoPresupuestoNuevo || []).find(x => x.id === prod.id);
+                    const cantPres = itemEnPres ? itemEnPres.cant : 1;
+                    if (esContinuo) {
+                        window.mostrarNotificacionEscanerFlotante(`✅ +1 ${prod.nombre} (Cotiz: ${cantPres})`);
+                    } else {
+                        window.cerrarEscanerCamara();
+                    }
+                } else {
+                    window.mostrarNotificacionEscanerFlotante(`❌ Código no registrado: ${codLimpio}`);
+                }
+            } else if (window.scannerDestino === 'APARTADO') {
+                const prod = window.buscarProductoPorCodigoONombre(codLimpio);
+                if (prod) {
+                    if (!prod.esServicio && (Number(prod.stock) || 0) <= 0) {
+                        window.mostrarNotificacionEscanerFlotante(`⚠️ Agotado: ${prod.nombre}`);
+                        return;
+                    }
+                    if (typeof window.agregarProductoInvAApartado === 'function') {
+                        window.agregarProductoInvAApartado(prod.id);
+                    }
+                    const itemEnApt = (window.carritoNuevoApartado || []).find(x => x.productoId === prod.id);
+                    const cantApt = itemEnApt ? itemEnApt.cant : 1;
+                    if (esContinuo) {
+                        window.mostrarNotificacionEscanerFlotante(`✅ +1 ${prod.nombre} (Apartado: ${cantApt})`);
+                    } else {
+                        window.cerrarEscanerCamara();
+                    }
+                } else {
+                    window.mostrarNotificacionEscanerFlotante(`❌ Código no registrado: ${codLimpio}`);
+                }
+            } else if (window.scannerDestino === 'VENTA_LIBRE_CAT') {
+                const inpCod = document.getElementById('vl-cat-codigo');
+                if (inpCod) inpCod.value = codLimpio;
+                window.mostrarNotificacionEscanerFlotante(`✓ Código asignado: ${codLimpio}`);
+                window.cerrarEscanerCamara();
+            }
+        };
+
+        // SOPORTE PISTOLA LÁSER USB/BLUETOOTH EN INVENTARIO, PRESUPUESTOS Y APARTADOS
+        window.manejarPistolaInventarioGeneral = function(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                const val = (event.target.value || '').trim();
+                if (!val) return;
+                window.reproducirBeepEscaner();
+                if (typeof window.setFiltroStockInventario === 'function') {
+                    window.setFiltroStockInventario('TODOS');
+                }
+                if (typeof window.renderizarTablaModalInventario === 'function') {
+                    window.renderizarTablaModalInventario();
+                }
+            }
+        };
+
+        window.manejarPistolaPresupuesto = function(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                const val = (event.target.value || '').trim();
+                if (!val) return;
+                const prod = window.buscarProductoPorCodigoONombre(val);
+                if (prod && typeof window.agregarProductoInvAPresupuesto === 'function') {
+                    window.reproducirBeepEscaner();
+                    window.agregarProductoInvAPresupuesto(prod.id);
+                    event.target.value = '';
+                    window.renderizarInventarioPresupuesto();
+                }
+            }
+        };
+
+        window.manejarPistolaApartado = function(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                const val = (event.target.value || '').trim();
+                if (!val) return;
+                const prod = window.buscarProductoPorCodigoONombre(val);
+                if (prod && (prod.esServicio || (Number(prod.stock) || 0) > 0) && typeof window.agregarProductoInvAApartado === 'function') {
+                    window.reproducirBeepEscaner();
+                    window.agregarProductoInvAApartado(prod.id);
+                    event.target.value = '';
+                    window.renderizarInventarioApartado();
+                }
+            }
+        };
+
+        // AUTOCOMPLETADO INTELIGENTE DE CLIENTES FRECUENTES (1 TOQUE)
+        window._mapaClientesFrecuentesByName = {};
+        window.actualizarDatalistClientesFrecuentes = function() {
+            const dl = document.getElementById('lista-clientes-frecuentes-global');
+            if (!dl || typeof window.construirListaClientesConsolidada !== 'function') return;
+            const lista = window.construirListaClientesConsolidada();
+            const mapa = {};
+            dl.innerHTML = lista.map(c => {
+                const nomUpper = (c.nombre || '').trim().toUpperCase();
+                if (!nomUpper) return '';
+                mapa[nomUpper] = c;
+                return `<option value="${window.escapeHTML(nomUpper)}"></option>`;
+            }).join('');
+            window._mapaClientesFrecuentesByName = mapa;
+        };
+
+        window.autocompletarClienteFrecuente = function(contexto, valorInput) {
+            const nomKey = (valorInput || '').trim().toUpperCase();
+            if (!nomKey) return;
+            if (!window._mapaClientesFrecuentesByName || Object.keys(window._mapaClientesFrecuentesByName).length === 0) {
+                window.actualizarDatalistClientesFrecuentes();
+            }
+            const cli = window._mapaClientesFrecuentesByName[nomKey];
+            if (!cli) return;
+
+            if (contexto === 'POS') {
+                const elTel = document.getElementById('pos-input-telefono');
+                const elCed = document.getElementById('pos-input-cedula');
+                if (elTel && cli.telefono && !elTel.value.trim()) elTel.value = cli.telefono;
+                if (elCed && cli.cedula && !elCed.value.trim()) {
+                    elCed.value = cli.cedula;
+                    const boxExtra = document.getElementById('pos-campos-extra-cliente');
+                    if (boxExtra) boxExtra.classList.remove('hidden');
+                }
+            } else if (contexto === 'PRESUPUESTO') {
+                const elTel = document.getElementById('pres-input-telefono');
+                const elCed = document.getElementById('pres-input-cedula');
+                if (elTel && cli.telefono && !elTel.value.trim()) elTel.value = cli.telefono;
+                if (elCed && cli.cedula && !elCed.value.trim()) {
+                    elCed.value = cli.cedula;
+                    const boxExtra = document.getElementById('pres-campos-extra-cliente');
+                    if (boxExtra) boxExtra.classList.remove('hidden');
+                }
+            } else if (contexto === 'APARTADO') {
+                const elTel = document.getElementById('apt-input-telefono');
+                const elCed = document.getElementById('apt-input-cedula');
+                if (elTel && cli.telefono && !elTel.value.trim()) elTel.value = cli.telefono;
+                if (elCed && cli.cedula && !elCed.value.trim()) elCed.value = cli.cedula;
             }
         };
 
@@ -14689,7 +14876,7 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
         // -------------------------------------------------------------
         // INICIALIZACIÓN AUTOMÁTICA DEL SISTEMA Y ENRUTADOR DE URL
         // -------------------------------------------------------------
-        window.TCL_APP_BUILD_ID = 'v2026.11.29.13';
+        window.TCL_APP_BUILD_ID = 'v2026.11.29.16';
 
         window.hayTrabajoEnCursoSinGuardar = function() {
             if (Array.isArray(window.carritoPOS) && window.carritoPOS.length > 0) return true;
@@ -16463,9 +16650,20 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
                 </div>
 
                 <div class="space-y-2.5">
-                    <div>
-                        <label class="text-[9.5px] text-slate-500 uppercase block mb-0.5">Nombre del Producto o Servicio *</label>
-                        <input type="text" id="vl-cat-nombre" class="input-clean font-mono uppercase">
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                        <div class="sm:col-span-7">
+                            <label class="text-[9.5px] text-slate-500 uppercase block mb-0.5">Nombre del Producto o Servicio *</label>
+                            <input type="text" id="vl-cat-nombre" class="input-clean font-mono uppercase">
+                        </div>
+                        <div class="sm:col-span-5">
+                            <label class="text-[9.5px] text-slate-500 uppercase block mb-0.5">Cód. Barras (Opc.)</label>
+                            <div class="flex gap-1">
+                                <input type="text" id="vl-cat-codigo" placeholder="Opcional..." class="input-clean font-mono min-w-0 flex-1">
+                                <button type="button" onclick="window.iniciarEscanerCamara('VENTA_LIBRE_CAT')" class="bg-slate-900 hover:bg-slate-800 text-amber-400 px-2.5 rounded-xl text-xs font-black flex items-center justify-center shrink-0 shadow-xs" title="Escanear código de barras">
+                                    <i class="fa-solid fa-barcode"></i>
+                                </button>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -16913,7 +17111,7 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
                         <label class="text-[9.5px] text-slate-600 uppercase block mb-1 font-black">Cliente que Aparta *</label>
-                        <input type="text" id="apt-input-cliente" placeholder="Nombre y Apellido *" class="input-clean uppercase">
+                        <input type="text" id="apt-input-cliente" list="lista-clientes-frecuentes-global" oninput="window.autocompletarClienteFrecuente('APARTADO', this.value)" onchange="window.autocompletarClienteFrecuente('APARTADO', this.value)" placeholder="Nombre y Apellido *" class="input-clean uppercase">
                     </div>
                     <div>
                         <label class="text-[9.5px] text-slate-600 uppercase block mb-1 font-black">Cédula / RIF</label>
@@ -16934,9 +17132,15 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
                     <!-- BLOQUE A: DESDE INVENTARIO (ESTILO POS: PÍLDORAS + BUSCADOR + TARJETAS + ADD) -->
                     <div id="box-apt-desde-inventario" class="space-y-2">
                         <div id="contenedor-pildoras-apt" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 text-xs"></div>
-                        <div class="relative">
-                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-xs"></i>
-                            <input type="text" id="apt-busqueda-input" onkeyup="window.renderizarInventarioApartado()" placeholder="Buscar producto o servicio para apartar..." class="input-clean pl-9 py-2.5 bg-white font-mono text-xs border-slate-300">
+                        <div class="flex gap-1.5">
+                            <div class="relative flex-grow min-w-0">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-xs"></i>
+                                <input type="text" id="apt-busqueda-input" onkeyup="window.renderizarInventarioApartado()" onkeydown="window.manejarPistolaApartado(event)" placeholder="Buscar producto o escanear código..." class="input-clean pl-9 py-2.5 bg-white font-mono text-xs border-slate-300">
+                            </div>
+                            <button type="button" onclick="window.iniciarEscanerCamara('APARTADO')" class="bg-slate-900 hover:bg-slate-800 text-amber-400 px-3 rounded-xl text-xs font-black uppercase flex items-center justify-center gap-1.5 shrink-0 shadow-xs" title="Escanear código para apartar">
+                                <i class="fa-solid fa-barcode text-sm"></i>
+                                <span class="hidden sm:inline text-[10px]">Escanear</span>
+                            </button>
                         </div>
                         <div id="apt-grid-inventario" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-52 overflow-y-auto no-scrollbar p-0.5"></div>
                     </div>
@@ -17463,6 +17667,7 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
         window._presupuestoOrigenApartadoId = '';
         window.abrirModalApartados = async function() {
             window._presupuestoOrigenApartadoId = '';
+            if (typeof window.actualizarDatalistClientesFrecuentes === 'function') window.actualizarDatalistClientesFrecuentes();
             window.obtenerApartadosLocal();
             if (window.dbNube && window.clienteActivoSesion) {
                 try {
@@ -19692,7 +19897,7 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <div>
                             <label class="text-[9.5px] text-slate-600 uppercase block mb-0.5 font-black">Nombre del Cliente *</label>
-                            <input type="text" id="pres-input-cliente" placeholder="Ej: María González / Empresa..." class="input-clean uppercase">
+                            <input type="text" id="pres-input-cliente" list="lista-clientes-frecuentes-global" oninput="window.autocompletarClienteFrecuente('PRESUPUESTO', this.value)" onchange="window.autocompletarClienteFrecuente('PRESUPUESTO', this.value)" placeholder="Ej: María González / Empresa..." class="input-clean uppercase">
                         </div>
                         <div>
                             <label class="text-[9.5px] text-slate-600 uppercase block mb-0.5 font-black">WhatsApp del Cliente</label>
@@ -19725,9 +19930,15 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
                     <!-- BLOQUE A: DESDE INVENTARIO (ESTILO POS: PÍLDORAS + BUSCADOR + TARJETAS + ADD) -->
                     <div id="box-pres-item-inv" class="space-y-2">
                         <div id="contenedor-pildoras-pres" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 text-xs"></div>
-                        <div class="relative">
-                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-xs"></i>
-                            <input type="text" id="pres-busqueda-input" onkeyup="window.renderizarInventarioPresupuesto()" placeholder="Buscar producto o servicio por nombre..." class="input-clean pl-9 py-2.5 bg-white font-mono text-xs border-slate-300">
+                        <div class="flex gap-1.5">
+                            <div class="relative flex-grow min-w-0">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-xs"></i>
+                                <input type="text" id="pres-busqueda-input" onkeyup="window.renderizarInventarioPresupuesto()" onkeydown="window.manejarPistolaPresupuesto(event)" placeholder="Buscar producto o escanear código..." class="input-clean pl-9 py-2.5 bg-white font-mono text-xs border-slate-300">
+                            </div>
+                            <button type="button" onclick="window.iniciarEscanerCamara('PRESUPUESTO')" class="bg-slate-900 hover:bg-slate-800 text-amber-400 px-3 rounded-xl text-xs font-black uppercase flex items-center justify-center gap-1.5 shrink-0 shadow-xs" title="Escanear código para agregar al presupuesto">
+                                <i class="fa-solid fa-barcode text-sm"></i>
+                                <span class="hidden sm:inline text-[10px]">Escanear</span>
+                            </button>
                         </div>
                         <div id="pres-grid-inventario" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-52 overflow-y-auto no-scrollbar p-0.5"></div>
                     </div>
@@ -19824,6 +20035,7 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
         window.carritoPresupuestoNuevo = [];
 
         window.abrirModalPresupuestosModulo = function(tabInicial = 'NUEVO') {
+            if (typeof window.actualizarDatalistClientesFrecuentes === 'function') window.actualizarDatalistClientesFrecuentes();
             window.poblarSelectorInventarioPresupuesto();
             window.seleccionarMonedaPresupuesto(window.monedaCargaPOS || 'COP');
             window.seleccionarModoItemPresupuesto('INVENTARIO');
