@@ -4751,6 +4751,43 @@ Ingrese monto abonado ($ USD):`, saldoActual.toFixed(2))) || 0;
         // ESQUEMA CAMBIARIO DE FRONTERA CON PERSISTENCIA PERMANENTE EN LOCALSTORAGE
         const tasasGuardadasLocal = localStorage.getItem('tcl_tasas_globales_fijadas_2026');
         window.tasasConfig = tasasGuardadasLocal ? JSON.parse(tasasGuardadasLocal) : { cop: 3600, paridadBs: 3.3 };
+        // TASA PERSONAL EXCLUSIVA DEL PANEL MÁSTER (100% AISLADA DE LOS COMERCIOS)
+        const tasasMasterLocal = localStorage.getItem('tcl_tasas_master_personales_2026');
+        window.tasasMasterConfig = tasasMasterLocal
+            ? JSON.parse(tasasMasterLocal)
+            : { cop: (window.tasasConfig.cop || 3600), paridadBs: (window.tasasConfig.paridadBs || 3.3), actualizadoMs: 0 };
+
+        window.aplicarTasasMasterAInputs = function() {
+            const mtCop = document.getElementById('master-tasa-cop');
+            const mtBs = document.getElementById('master-tasa-bs');
+            if (mtCop) mtCop.value = window.tasasMasterConfig.cop || 3600;
+            if (mtBs) mtBs.value = window.tasasMasterConfig.paridadBs || 3.3;
+        };
+
+        window.cargarTasasMasterDesdeNube = async function() {
+            if (!window.dbNube) return;
+            try {
+                const snap = await window.dbNube.collection('config_master').doc('tasas_personales').get();
+                if (snap && snap.exists && snap.data()) {
+                    const d = snap.data();
+                    const tsNube = Number(d.actualizadoMs || 0);
+                    const tsLoc = Number(window.tasasMasterConfig.actualizadoMs || 0);
+                    if (tsNube >= tsLoc && (d.cop || d.paridadBs)) {
+                        window.tasasMasterConfig = {
+                            cop: parseFloat(d.cop) || 3600,
+                            paridadBs: parseFloat(d.paridadBs) || 3.3,
+                            actualizadoMs: tsNube
+                        };
+                        window.tclSafeSetItem('tcl_tasas_master_personales_2026', JSON.stringify(window.tasasMasterConfig));
+                        window.aplicarTasasMasterAInputs();
+                        if (typeof window.recalcularTarifasSaasModal === 'function') window.recalcularTarifasSaasModal();
+                        if (typeof window.renderizarTarifasEnPropuesta === 'function') window.renderizarTarifasEnPropuesta();
+                    }
+                }
+            } catch (e) {
+                console.warn("Aviso lectura tasas Máster nube:", e);
+            }
+        };
 
         // -------------------------------------------------------------
         // MATEMÁTICA CAMBIARIA DE FRONTERA (CÚCUTA / TÁCHIRA)
@@ -4878,27 +4915,29 @@ Ingrese monto abonado ($ USD):`, saldoActual.toFixed(2))) || 0;
             }
         };
 
-        window.actualizarTasasGlobalesMaster = function() {
+        window.actualizarTasasGlobalesMaster = async function() {
             const mtCop = document.getElementById('master-tasa-cop');
             const mtBs = document.getElementById('master-tasa-bs');
-            if (mtCop) window.tasasConfig.cop = parseFloat(mtCop.value) || 3600;
-            if (mtBs) window.tasasConfig.paridadBs = parseFloat(mtBs.value) || 3.3;
-            
-            // Persistencia permanente en todas las llaves locales y nube
-            window.persistirTasasComercioActivo();
+            const nuevoCop = parseFloat(mtCop ? mtCop.value : 3600) || 3600;
+            const nuevoBs = parseFloat(mtBs ? mtBs.value : 3.3) || 3.3;
+            const ahoraTs = Date.now();
 
-            const copCli = document.getElementById('inv-tasa-cop');
-            const bsCli = document.getElementById('inv-tasa-bs');
-            if (copCli) copCli.value = window.tasasConfig.cop;
-            if (bsCli) bsCli.value = window.tasasConfig.paridadBs;
-            window.renderizarProductosVitrina();
-            if (typeof window.renderizarCarritoPOS === 'function') window.renderizarCarritoPOS();
-            if (typeof window.renderizarInventarioPOS === 'function') window.renderizarInventarioPOS();
-            if (typeof window.renderizarTablaModalInventario === 'function') window.renderizarTablaModalInventario();
-            if (typeof window.calcularVueltoPOS === 'function') window.calcularVueltoPOS();
-            if (typeof window.calcularSaldoCreditoPOS === 'function') window.calcularSaldoCreditoPOS();
+            window.tasasMasterConfig = { cop: nuevoCop, paridadBs: nuevoBs, actualizadoMs: ahoraTs };
+            window.tclSafeSetItem('tcl_tasas_master_personales_2026', JSON.stringify(window.tasasMasterConfig));
+
+            if (window.dbNube) {
+                try {
+                    await window.dbNube.collection('config_master').doc('tasas_personales').set({
+                        cop: nuevoCop,
+                        paridadBs: nuevoBs,
+                        actualizadoMs: ahoraTs
+                    }, { merge: true });
+                } catch (eM) {
+                    console.warn("Aviso guardado tasas Máster nube:", eM);
+                }
+            }
+
             if (typeof window.recalcularTarifasSaasModal === 'function') window.recalcularTarifasSaasModal();
-            if (typeof window.actualizarEtiquetasTasasEncabezados === 'function') window.actualizarEtiquetasTasasEncabezados();
             if (typeof window.renderizarTarifasEnPropuesta === 'function') window.renderizarTarifasEnPropuesta();
         };
 
@@ -6441,6 +6480,9 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
         window.regresarAlPanelMaster = function() {
             if (!window.esMasterLogueado) return;
             window.activarVistaPrincipal('vista-master-admin');
+            if (typeof window.aplicarTasasMasterAInputs === 'function') window.aplicarTasasMasterAInputs();
+            if (typeof window.recalcularTarifasSaasModal === 'function') window.recalcularTarifasSaasModal();
+            if (typeof window.renderizarTarifasEnPropuesta === 'function') window.renderizarTarifasEnPropuesta();
             if (typeof window.actualizarVisibilidadCajaNegra === 'function') {
                 window.actualizarVisibilidadCajaNegra();
             }
@@ -6839,11 +6881,22 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
                 if (id === idVistaActiva) {
                     el.classList.remove('hidden');
                     el.style.removeProperty('display');
+                    el.scrollTop = 0;
                 } else {
                     el.classList.add('hidden');
                     el.style.removeProperty('display');
                 }
             });
+            const subirAlTope = () => {
+                try { window.scrollTo(0, 0); } catch (e) {}
+                if (document.documentElement) document.documentElement.scrollTop = 0;
+                if (document.body) document.body.scrollTop = 0;
+                const vistaEl = document.getElementById(idVistaActiva);
+                if (vistaEl) vistaEl.scrollTop = 0;
+            };
+            subirAlTope();
+            if (typeof requestAnimationFrame === 'function') requestAnimationFrame(subirAlTope);
+            setTimeout(subirAlTope, 60);
         };
 
         window.verVitrinaComoCliente = function() {
@@ -7026,11 +7079,6 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
 
             window.tasasConfig.cop = nuevoCop;
             window.tasasConfig.paridadBs = nuevoBs;
-
-            const mtCop = document.getElementById('master-tasa-cop');
-            const mtBs = document.getElementById('master-tasa-bs');
-            if (mtCop) mtCop.value = nuevoCop;
-            if (mtBs) mtBs.value = nuevoBs;
 
             const copCli = document.getElementById('inv-tasa-cop');
             const bsCli = document.getElementById('inv-tasa-bs');
@@ -9306,8 +9354,8 @@ Esta acción no devuelve stock.`)) {
         };
 
         window.recalcularTarifasSaasModal = function() {
-            const tasaCOP = parseFloat(window.tasasConfig.cop) || 3600;
-            const factorBs = parseFloat(window.tasasConfig.paridadBs) || 3.3;
+            const tasaCOP = parseFloat((window.tasasMasterConfig && window.tasasMasterConfig.cop) || 3600) || 3600;
+            const factorBs = parseFloat((window.tasasMasterConfig && window.tasasMasterConfig.paridadBs) || 3.3) || 3.3;
 
             const lblTasaCop = document.getElementById('lbl-tarifa-tasa-cop');
             const lblTasaBs = document.getElementById('lbl-tarifa-tasa-bs');
@@ -9318,8 +9366,8 @@ Esta acción no devuelve stock.`)) {
             planes.forEach(dias => {
                 const inp = document.getElementById(`input-tarifas-${dias}`);
                 const usdt = parseFloat(inp ? inp.value : 0) || 0;
-                const cop = window.calcularPesosDesdeUSD(usdt);
-                const bs = window.calcularBsDesdeUSD(usdt);
+                const cop = window.calcularPesosDesdeUSD(usdt, tasaCOP);
+                const bs = window.calcularBsDesdeUSD(usdt, tasaCOP, factorBs);
 
                 const elCop = document.getElementById(`lbl-tarifa-cop-${dias}`);
                 const elBs = document.getElementById(`lbl-tarifa-bs-${dias}`);
@@ -9330,8 +9378,8 @@ Esta acción no devuelve stock.`)) {
         };
 
         window.renderizarTarifasEnPropuesta = function() {
-            const tasaCOP = parseFloat(window.tasasConfig.cop) || 3600;
-            const factorBs = parseFloat(window.tasasConfig.paridadBs) || 3.3;
+            const tasaCOP = parseFloat((window.tasasMasterConfig && window.tasasMasterConfig.cop) || 3600) || 3600;
+            const factorBs = parseFloat((window.tasasMasterConfig && window.tasasMasterConfig.paridadBs) || 3.3) || 3.3;
 
             const p30 = window.tarifasConfig.p30 || 25;
             const p90 = window.tarifasConfig.p90 || 60;
@@ -9352,8 +9400,8 @@ Esta acción no devuelve stock.`)) {
 
                 if (lUSDT) lUSDT.innerText = `$${p.val}`;
 
-                const cop = window.calcularPesosDesdeUSD(p.val);
-                const bs = window.calcularBsDesdeUSD(p.val);
+                const cop = window.calcularPesosDesdeUSD(p.val, tasaCOP);
+                const bs = window.calcularBsDesdeUSD(p.val, tasaCOP, factorBs);
 
                 if (lConv) {
                     lConv.innerHTML = `<span>${window.formatCOP(cop)} COP</span><br><span class="text-emerald-400 font-bold">${window.formatBS(bs)} Bs</span>`;
@@ -9364,18 +9412,18 @@ Esta acción no devuelve stock.`)) {
             // Comparativa frente al costo base mensual (p30 * meses)
             const costo3MesesBase = p30 * 3;
             const ahorro90USD = Math.max(0, costo3MesesBase - p90);
-            const ahorro90COP = window.calcularPesosDesdeUSD(ahorro90USD);
-            const ahorro90BS = window.calcularBsDesdeUSD(ahorro90USD);
+            const ahorro90COP = window.calcularPesosDesdeUSD(ahorro90USD, tasaCOP);
+            const ahorro90BS = window.calcularBsDesdeUSD(ahorro90USD, tasaCOP, factorBs);
 
             const costo6MesesBase = p30 * 6;
             const ahorro180USD = Math.max(0, costo6MesesBase - p180);
-            const ahorro180COP = window.calcularPesosDesdeUSD(ahorro180USD);
-            const ahorro180BS = window.calcularBsDesdeUSD(ahorro180USD);
+            const ahorro180COP = window.calcularPesosDesdeUSD(ahorro180USD, tasaCOP);
+            const ahorro180BS = window.calcularBsDesdeUSD(ahorro180USD, tasaCOP, factorBs);
 
             const costo12MesesBase = p30 * 12;
             const ahorro365USD = Math.max(0, costo12MesesBase - p365);
-            const ahorro365COP = window.calcularPesosDesdeUSD(ahorro365USD);
-            const ahorro365BS = window.calcularBsDesdeUSD(ahorro365USD);
+            const ahorro365COP = window.calcularPesosDesdeUSD(ahorro365USD, tasaCOP);
+            const ahorro365BS = window.calcularBsDesdeUSD(ahorro365USD, tasaCOP, factorBs);
 
             // Inyectar en elementos del Tabulador de Ahorro
             const el90Mes = document.getElementById('tab-plan-90-mes-mes');
@@ -10087,12 +10135,8 @@ Las conversiones a Pesos (COP) y Bolívares (Bs) se sincronizaron con la tasa de
             // 6. Sincronizar Tasas si el comercio tiene su propia configuración cambiaria
             if (window.clienteActivoSesion.tasas) {
                 window.tasasConfig = { ...window.clienteActivoSesion.tasas };
-                const mtCop = document.getElementById('master-tasa-cop');
-                const mtBs = document.getElementById('master-tasa-bs');
                 const copCli = document.getElementById('inv-tasa-cop');
                 const bsCli = document.getElementById('inv-tasa-bs');
-                if (mtCop) mtCop.value = window.tasasConfig.cop || 3600;
-                if (mtBs) mtBs.value = window.tasasConfig.paridadBs || 3.3;
                 if (copCli) copCli.value = window.tasasConfig.cop || 3600;
                 if (bsCli) bsCli.value = window.tasasConfig.paridadBs || 3.3;
             }
@@ -15724,7 +15768,7 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
         // -------------------------------------------------------------
         // INICIALIZACIÓN AUTOMÁTICA DEL SISTEMA Y ENRUTADOR DE URL
         // -------------------------------------------------------------
-        window.TCL_APP_BUILD_ID = 'v2026.11.29.23';
+        window.TCL_APP_BUILD_ID = 'v2026.11.29.24';
 
         window.hayTrabajoEnCursoSinGuardar = function() {
             if (Array.isArray(window.carritoPOS) && window.carritoPOS.length > 0) return true;
@@ -16328,13 +16372,11 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
         }
         // SINCRONIZACIÓN INMEDIATA DE INPUTS CON TASAS PERSISTENTES
         window.addEventListener('DOMContentLoaded', () => {
+            if (typeof window.aplicarTasasMasterAInputs === 'function') window.aplicarTasasMasterAInputs();
+            if (typeof window.cargarTasasMasterDesdeNube === 'function') window.cargarTasasMasterDesdeNube();
             if (window.tasasConfig) {
-                const mtCop = document.getElementById('master-tasa-cop');
-                const mtBs = document.getElementById('master-tasa-bs');
                 const copCli = document.getElementById('inv-tasa-cop');
                 const bsCli = document.getElementById('inv-tasa-bs');
-                if (mtCop) mtCop.value = window.tasasConfig.cop || 3600;
-                if (mtBs) mtBs.value = window.tasasConfig.paridadBs || 3.3;
                 if (copCli) copCli.value = window.tasasConfig.cop || 3600;
                 if (bsCli) bsCli.value = window.tasasConfig.paridadBs || 3.3;
             }
