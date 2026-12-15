@@ -407,16 +407,23 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 gap-2">
-                    <!-- 3. Copia Respaldo -->
-                    <button onclick="document.getElementById('modal-respaldo-datos').classList.remove('hidden')" class="w-full bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 px-3 py-2.5 rounded-xl text-[10.5px] font-black uppercase flex items-center justify-center gap-1.5 shadow-2xs transition-all" title="Respaldo de base de datos">
-                        <i class="fa-solid fa-database text-blue-600 text-xs shrink-0"></i> <span>Copia Respaldo</span>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <!-- 3. Enviar Precios por WhatsApp (Directo con selector de WhatsApp) -->
+                    <button type="button" onclick="window.enviarPreciosPlanesMasterWhatsApp()" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white px-3.5 py-2.5 rounded-xl text-[10.5px] font-black uppercase flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-all" title="Enviar lista corta de precios y planes por WhatsApp">
+                        <i class="fa-brands fa-whatsapp text-sm text-amber-300 shrink-0"></i> <span>Enviar Precios</span>
                     </button>
 
-                    <!-- 4. Clave Máster -->
-                    <button onclick="window.abrirModalCambioClaveMaster()" class="w-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 px-3 py-2.5 rounded-xl text-[10.5px] font-black uppercase flex items-center justify-center gap-1.5 shadow-2xs transition-all" title="Cambiar clave Máster">
-                        <i class="fa-solid fa-key text-amber-600 text-xs shrink-0"></i> <span>Clave Máster</span>
-                    </button>
+                    <div class="grid grid-cols-2 gap-2 sm:col-span-2">
+                        <!-- 4. Copia Respaldo -->
+                        <button onclick="document.getElementById('modal-respaldo-datos').classList.remove('hidden')" class="w-full bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 px-3 py-2.5 rounded-xl text-[10.5px] font-black uppercase flex items-center justify-center gap-1.5 shadow-2xs transition-all" title="Respaldo de base de datos">
+                            <i class="fa-solid fa-database text-blue-600 text-xs shrink-0"></i> <span>Copia Respaldo</span>
+                        </button>
+
+                        <!-- 5. Clave Máster -->
+                        <button onclick="window.abrirModalCambioClaveMaster()" class="w-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 px-3 py-2.5 rounded-xl text-[10.5px] font-black uppercase flex items-center justify-center gap-1.5 shadow-2xs transition-all" title="Cambiar clave Máster">
+                            <i class="fa-solid fa-key text-amber-600 text-xs shrink-0"></i> <span>Clave Máster</span>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1605,11 +1612,11 @@
         </div>
     </div>
 
-    <!-- 6. VISTA COMPLETA DE PROPUESTA COMERCIAL & CATÁLOGO -->
+    <!-- 6. VISTA COMPLETA DE PROPUESTA COMERCIAL & CATÁLOGO (LIMPIA, MODERNA Y DIRECTA) -->
     <div id="vista-propuesta-comercial-catalogo" class="hidden min-h-screen bg-[#020617] text-white p-3 sm:p-6 w-full overflow-y-auto no-print z-50">
-        <div class="max-w-md mx-auto sm:max-w-4xl space-y-6 px-3 sm:px-4 py-6">
+        <div class="max-w-md mx-auto sm:max-w-4xl space-y-6 px-2 sm:px-4 py-4 sm:py-6">
 
-            <div class="flex justify-between items-center border-b border-slate-800 pb-3 mb-4">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3 mb-2">
                 <span class="text-xs font-mono text-blue-400 font-black uppercase tracking-wider flex items-center gap-1.5">
                     <i class="fa-solid fa-store"></i> TCL COMERCIO WEB — PROPUESTA COMERCIAL
                 </span>
@@ -1618,12 +1625,12 @@
                 </button>
             </div>
 
-            <!-- 1. ENCABEZADO PRINCIPAL -->
-            <header class="text-center space-y-3 pt-4">
+            <!-- 1. ENCABEZADO PRINCIPAL + PRUEBA 7 DÍAS GRATIS -->
+            <header class="text-center space-y-3 pt-2">
                 <span class="bg-blue-500/10 text-blue-400 border border-blue-500/20 text-[10px] sm:text-xs font-black tracking-widest uppercase px-4 py-1.5 rounded-full inline-flex items-center gap-1.5 shadow-sm">
-                    <i class="fa-solid fa-rocket text-blue-400"></i> PRESENTACIÓN COMERCIAL Y CATÁLOGO 2026
+                    <i class="fa-solid fa-rocket text-blue-400"></i> PRESENTACIÓN COMERCIAL 2026
                 </span>
-                
+
                 <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white uppercase flex items-center justify-center gap-2">
                     TCL COMERCIO WEB <i class="fa-solid fa-lock text-blue-500 text-2xl"></i>
                 </h1>
@@ -1631,420 +1638,160 @@
                 <div class="p-0.5 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-600 shadow-lg">
                     <div class="bg-slate-950 px-4 py-2 rounded-[14px]">
                         <p class="text-amber-400 font-extrabold text-[11px] sm:text-xs tracking-wider uppercase flex items-center justify-center gap-1.5">
-                            <i class="fa-solid fa-bolt"></i> LA INFRAESTRUCTURA DE MOSTRADOR QUE BLINDA TU CAJA Y AUTOMATIZA TU NEGOCIO
+                            <i class="fa-solid fa-bolt"></i> CAJA POS, INVENTARIO AUDITADO Y VITRINA WEB 24/7 EN UN SOLO LUGAR
                         </p>
                     </div>
                 </div>
 
-                <p class="text-slate-300 text-xs sm:text-sm font-medium leading-relaxed max-w-xl mx-auto pt-1">
-                    La solución digital definitiva diseñada para agilizar el cobro en ventas, eliminar descuadres en caja, blindar la administración de inventarios y automatizar tus operaciones comerciales desde cualquier teléfono inteligente, tableta o computadora.
+                <p class="text-slate-300 text-xs sm:text-sm font-medium leading-relaxed max-w-xl mx-auto">
+                    Controla tus ventas en Dólares, Pesos (COP) y Bolívares, evita descuadres en caja y recibe pedidos directo a tu WhatsApp desde cualquier teléfono, tablet o computadora.
                 </p>
+
+                <div class="pt-1">
+                    <button type="button" onclick="window.abrirModalSolicitarDemo7Dias()" class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-black px-6 py-3.5 rounded-2xl text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-emerald-600/25 active:scale-95 transition-all w-full sm:w-auto">
+                        <i class="fa-solid fa-gift text-amber-300 text-base"></i> PROBAR 7 DÍAS GRATIS POR WHATSAPP
+                    </button>
+                </div>
             </header>
 
             <!-- 2. AVISO DE CUMPLIMIENTO LEGAL Y CONTROL INTERNO -->
-            <section class="glass-panel border border-blue-500/30 rounded-3xl p-5 shadow-xl space-y-3 relative overflow-hidden">
-                <div class="flex flex-col items-center text-center space-y-2">
-                    <div class="w-12 h-12 bg-blue-600/20 border border-blue-500/40 rounded-2xl flex items-center justify-center text-blue-400 text-2xl shadow-inner">
+            <section class="glass-panel border border-blue-500/30 rounded-3xl p-4 sm:p-5 shadow-xl space-y-2.5">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 bg-blue-600/20 border border-blue-500/40 rounded-xl flex items-center justify-center text-blue-400 text-lg shrink-0">
                         <i class="fa-solid fa-scale-balanced"></i>
                     </div>
-                    <h2 class="font-black text-xs sm:text-sm uppercase tracking-wider text-white">
+                    <h2 class="font-black text-xs sm:text-sm uppercase tracking-wider text-white leading-snug">
                         OPERACIÓN 100% LEGÍTIMA Y CONTROL INTERNO SEGURO
                     </h2>
                 </div>
                 <p class="text-slate-300 text-xs leading-relaxed text-justify font-medium">
-                    <strong class="text-white">TCL sistema Master</strong> actúa estrictamente como un programa privado para contabilidad interna, gestión de almacén, logística de inventarios y auditoría de mostrador. La plataforma emite limpiamente <strong class="text-white">Notas de Entrega para control administrativo no fiscal</strong>, permitiendo una supervisión precisa sobre tus activos comerciales. <strong class="text-amber-400 uppercase">Bajo ninguna circunstancia reemplaza ni interfiere con los sistemas de facturación fiscal certificados por los entes tributarios nacionales</strong>, quedando a cargo del comercio el cumplimiento de sus deberes legales por las vías correspondientes.
+                    <strong class="text-white">TCL Sistema Master</strong> es un programa privado para control interno de almacén, auditoría de caja y notas administrativas no fiscales. <strong class="text-amber-400">No sustituye ni interfiere con las máquinas o sistemas de facturación fiscal</strong> exigidos por los entes tributarios nacionales.
                 </p>
             </section>
 
-            <!-- 3. BENEFICIOS Y GUÍA ILUSTRADA EN VIVO DE LAS CAPACIDADES REALES -->
-            <section class="space-y-5 pt-2">
+            <!-- 3. 4 PILARES OPERATIVOS CLAROS Y ACTUALIZADOS -->
+            <section class="space-y-3.5">
                 <h3 class="text-xs font-black uppercase tracking-widest text-blue-400 border-b border-slate-800 pb-2 flex items-center gap-2">
-                    <i class="fa-solid fa-briefcase"></i> CAPACIDADES OPERATIVAS Y GUÍA DE MOSTRADOR EN VIVO
+                    <i class="fa-solid fa-layer-group"></i> TODO LO QUE INCLUYE TU SISTEMA
                 </h3>
 
-                <!-- BENEFICIO 1: VITRINA DIGITAL CON CATEGORÍAS Y DEPARTAMENTOS -->
-                <div class="glass-panel border border-blue-500/40 rounded-3xl p-5 space-y-4 shadow-inner hover:border-blue-400 transition-all">
-                    <!-- Maqueta visual -->
-                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 sm:p-4 space-y-3 relative overflow-hidden font-mono">
-                        <div class="flex justify-between items-center border-b border-slate-800 pb-2">
-                            <div class="flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                <span class="text-[10px] font-black tracking-wider text-slate-300 uppercase">TU-NEGOCIO.COM/VITRINA</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <!-- PILAR 1: CAJA POS MULTIMONEDA -->
+                    <div class="glass-panel border border-emerald-500/30 rounded-3xl p-4 space-y-2 hover:border-emerald-400 transition-all">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-cash-register"></i>
                             </div>
-                            <span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[8.5px] font-black px-2 py-0.5 rounded uppercase">
-                                CATÁLOGO 24/7
-                            </span>
+                            <h4 class="font-black text-xs sm:text-sm text-white uppercase leading-tight">1. Caja POS Multimoneda y Vuelto Inteligente</h4>
                         </div>
+                        <p class="text-slate-300 text-[11.5px] leading-relaxed">
+                            Cobra en <strong class="text-white">USD, COP y Bs</strong> con tasa de frontera al día, <strong class="text-white">pagos mixtos</strong>, venta libre por peso/balanza, cálculo automático de vuelto exacto, tickets térmicos <strong class="text-white">58mm / 80mm</strong> y envío por WhatsApp en 1 toque.
+                        </p>
+                    </div>
 
-                        <!-- Barra de Píldoras de Categorías en Vivo -->
-                        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 text-[9.5px]">
-                            <span class="bg-blue-600 text-white font-black px-2.5 py-1 rounded-lg">📦 TODOS</span>
-                            <span class="bg-slate-900 border border-slate-700 text-slate-300 px-2.5 py-1 rounded-lg">🥩 VÍVERES</span>
-                            <span class="bg-slate-900 border border-slate-700 text-slate-300 px-2.5 py-1 rounded-lg">🚗 REPUESTOS</span>
-                            <span class="bg-slate-900 border border-slate-700 text-slate-300 px-2.5 py-1 rounded-lg">🧀 CHARCUTERÍA</span>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-2 text-left font-sans">
-                            <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2 space-y-1">
-                                <span class="text-[9.5px] font-black text-white uppercase block truncate">Aceite Motor 20W50</span>
-                                <div class="text-[9.5px] font-mono text-blue-400 font-extrabold">$4.50 USD</div>
-                                <div class="text-[8px] font-mono text-slate-400">16.200 COP | 148,50 Bs</div>
+                    <!-- PILAR 2: INVENTARIO AUDITADO -->
+                    <div class="glass-panel border border-blue-500/30 rounded-3xl p-4 space-y-2 hover:border-blue-400 transition-all">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 text-blue-400 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-boxes-stacked"></i>
                             </div>
-                            <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2 space-y-1">
-                                <span class="text-[9.5px] font-black text-white uppercase block truncate">Queso Paisa / Kg</span>
-                                <div class="text-[9.5px] font-mono text-blue-400 font-extrabold">$5.20 USD</div>
-                                <div class="text-[8px] font-mono text-slate-400">18.720 COP | 171,60 Bs</div>
+                            <h4 class="font-black text-xs sm:text-sm text-white uppercase leading-tight">2. Inventario Auditado, Pistola Láser y Excel</h4>
+                        </div>
+                        <p class="text-slate-300 text-[11.5px] leading-relaxed">
+                            Escanea con <strong class="text-white">pistola láser USB o cámara del celular</strong>. Incluye <strong class="text-white">Ajuste de Inventario</strong> (Carga Rápida y Descarga multi-producto con correlativos y responsable obligatorio), alertas de stock bajo e importación/exportación en <strong class="text-white">Excel/CSV</strong>.
+                        </p>
+                    </div>
+
+                    <!-- PILAR 3: VITRINA WEB 24/7 -->
+                    <div class="glass-panel border border-indigo-500/30 rounded-3xl p-4 space-y-2 hover:border-indigo-400 transition-all">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-globe"></i>
                             </div>
+                            <h4 class="font-black text-xs sm:text-sm text-white uppercase leading-tight">3. Vitrina Digital Web 24/7 con Pedidos WhatsApp</h4>
                         </div>
-
-                        <div class="bg-emerald-600/20 border border-emerald-500/40 rounded-xl p-2 flex items-center justify-between text-[9.5px]">
-                            <span class="text-emerald-400 font-black"><i class="fa-solid fa-basket-shopping mr-1"></i> PEDIDO EN CARRITO</span>
-                            <span class="bg-emerald-600 text-white font-black px-2 py-0.5 rounded uppercase"><i class="fa-brands fa-whatsapp mr-1"></i> ENVIAR AL WHATSAPP</span>
-                        </div>
-                    </div>
-
-                    <div class="space-y-1">
-                        <span class="bg-blue-500/10 text-blue-400 border border-blue-500/20 text-[9px] font-black uppercase px-2.5 py-1 rounded-lg inline-block">
-                            <i class="fa-solid fa-layer-group"></i> ORGANIZACIÓN TOTAL
-                        </span>
-                        <h4 class="font-black text-sm text-white uppercase tracking-tight">VITRINA DIGITAL INTERACTIVA POR DEPARTAMENTOS</h4>
-                        <p class="text-slate-400 text-xs leading-relaxed text-justify">
-                            Tus clientes exploran tu stock organizado por categorías (Víveres, Repuestos, Charcutería, Ferretería, etc.), consultando precios y existencias en tiempo real con conversión automática a Pesos (COP) y Bolívares (Bs), enviando el pedido directamente a tu WhatsApp.
+                        <p class="text-slate-300 text-[11.5px] leading-relaxed">
+                            Catálogo en línea por departamentos con precios en vivo, carrito de compras que envía el pedido listo a tu WhatsApp, <strong class="text-white">contador de visitas</strong>, monedas visibles configurables y switch de encendido/apagado al instante.
                         </p>
                     </div>
-                </div>
 
-                <!-- BENEFICIO 2: CALCULADORA DE VUELTO INTELIGENTE MULTIMONEDA -->
-                <div class="glass-panel border border-slate-800 rounded-3xl p-5 space-y-3 shadow-inner hover:border-slate-700 transition-all">
-                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 font-mono text-xs space-y-2.5">
-                        <div class="flex justify-between items-center border-b border-slate-800 pb-1.5">
-                            <span class="text-blue-400 font-black uppercase text-[10px]"><i class="fa-solid fa-calculator mr-1"></i> COBRO EN CAJA EN TIEMPO REAL</span>
-                            <span class="bg-blue-600/30 text-blue-300 border border-blue-500/40 px-2 py-0.5 rounded text-[8.5px] font-bold">MULTIMONEDA</span>
-                        </div>
-                        <div class="grid grid-cols-3 gap-1.5 text-center text-[9px]">
-                            <div class="bg-slate-900 border border-slate-800 p-1.5 rounded-lg"><span class="text-slate-500 block">TOTAL NOTA</span><strong class="text-white text-xs">$14.00 USD</strong></div>
-                            <div class="bg-slate-900 border border-slate-800 p-1.5 rounded-lg"><span class="text-slate-500 block">PESOS COP</span><strong class="text-slate-300 text-xs">50.400 COP</strong></div>
-                            <div class="bg-slate-900 border border-slate-800 p-1.5 rounded-lg"><span class="text-slate-500 block">BOLÍVARES</span><strong class="text-emerald-400 text-xs">462,00 Bs</strong></div>
-                        </div>
-                        <div class="bg-emerald-950/40 border border-emerald-500/40 rounded-xl p-2 flex justify-between items-center text-[10px]">
-                            <span class="text-slate-300">Cliente entrega: <strong class="text-amber-400">$20.00 USD</strong></span>
-                            <span class="text-emerald-400 font-black uppercase">CAMBIO: $6.00 USD (21.600 COP)</span>
-                        </div>
-                    </div>
-
-                    <div class="space-y-1">
-                        <span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[9px] font-black uppercase px-2.5 py-1 rounded-lg inline-block">
-                            <i class="fa-solid fa-calculator"></i> CERO ERRORES DE CAJA
-                        </span>
-                        <h4 class="font-black text-sm text-white uppercase tracking-tight">CALCULADORA DE VUELTO INTELIGENTE MULTIMONEDA</h4>
-                        <p class="text-slate-400 text-xs leading-relaxed text-justify">
-                            El cajero no tiene que sacar cuentas a mano. El sistema calcula en vivo el cambio exacto a regresar en Dólares, Pesos o Bolívares según con qué moneda pague el cliente, eliminando pérdidas por cálculos erróneos en el mostrador.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- BENEFICIO 3: VENTA LIBRE & PESAJE BALANZA AL VUELO -->
-                <div class="glass-panel border border-slate-800 rounded-3xl p-5 space-y-3 shadow-inner hover:border-slate-700 transition-all">
-                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 font-mono text-[10.5px] space-y-2">
-                        <div class="flex justify-between items-center border-b border-slate-800 pb-1.5">
-                            <span class="text-amber-400 font-bold uppercase text-[9.5px]">⚡ FACTURACIÓN DIRECTA SIN INVENTARIO</span>
-                            <span class="text-slate-400 text-[8.5px]">MODO BALANZA / PESO</span>
-                        </div>
-                        <div class="grid grid-cols-2 gap-2 text-[9.5px] text-slate-300">
-                            <div class="bg-slate-900 p-2 rounded-lg border border-slate-800">
-                                <span class="text-slate-500 block text-[8px]">ARTÍCULO POR PESO</span>
-                                <span class="text-white font-bold">0.450 Kg Queso Paisa</span>
+                    <!-- PILAR 4: FIADOS, APARTADOS Y CIERRES -->
+                    <div class="glass-panel border border-amber-500/30 rounded-3xl p-4 space-y-2 hover:border-amber-400 transition-all">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-chart-pie"></i>
                             </div>
-                            <div class="bg-slate-900 p-2 rounded-lg border border-slate-800">
-                                <span class="text-slate-500 block text-[8px]">TOTAL AL VUELO</span>
-                                <span class="text-emerald-400 font-bold">$2.34 USD (8.424 COP)</span>
-                            </div>
+                            <h4 class="font-black text-xs sm:text-sm text-white uppercase leading-tight">4. Fiados, Apartados, Presupuestos y Reporte Z</h4>
                         </div>
-                    </div>
-
-                    <div class="space-y-1">
-                        <span class="bg-amber-500/10 text-amber-400 border border-amber-500/20 text-[9px] font-black uppercase px-2.5 py-1 rounded-lg inline-block">
-                            <i class="fa-solid fa-scale-balanced"></i> BALANZA Y PESO
-                        </span>
-                        <h4 class="font-black text-sm text-white uppercase tracking-tight">VENTA LIBRE & BALANZA AL VUELO (SIN TRABAS)</h4>
-                        <p class="text-slate-400 text-xs leading-relaxed text-justify">
-                            Permite cobrar charcutería, carnes, verduras por peso o servicios rápidos al vuelo sin necesidad de registrar previamente el producto en almacén, agilizando las colas en horas pico.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- BENEFICIO 4: CUENTAS POR COBRAR, CRÉDITOS Y ABONOS -->
-                <div class="glass-panel border border-slate-800 rounded-3xl p-5 space-y-3 shadow-inner hover:border-slate-700 transition-all">
-                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 font-mono text-[10px] space-y-1.5">
-                        <div class="flex justify-between items-center border-b border-slate-800 pb-1">
-                            <span class="text-blue-400 font-bold uppercase text-[9px]">VENTA A CRÉDITO REGISTRADA</span>
-                            <span class="text-amber-400 font-bold text-[8.5px]">PLAZO: 15 DÍAS</span>
-                        </div>
-                        <div class="flex justify-between text-slate-300"><span>Monto Total:</span> <span class="font-bold text-white">$80.00 USD</span></div>
-                        <div class="flex justify-between text-slate-300"><span>Abono Recibido:</span> <span class="font-bold text-emerald-400">-$30.00 USD</span></div>
-                        <div class="flex justify-between font-extrabold text-amber-400 border-t border-slate-800 pt-1">
-                            <span>SALDO PENDIENTE:</span> <span>$50.00 USD</span>
-                        </div>
-                    </div>
-
-                    <div class="space-y-1">
-                        <span class="bg-blue-500/10 text-blue-400 border border-blue-500/20 text-[9px] font-black uppercase px-2.5 py-1 rounded-lg inline-block">
-                            <i class="fa-solid fa-clock-rotate-left"></i> CONTROL DE CARTERA
-                        </span>
-                        <h4 class="font-black text-sm text-white uppercase tracking-tight">CONTROL DE CRÉDITOS Y ABONOS AUDITADOS</h4>
-                        <p class="text-slate-400 text-xs leading-relaxed text-justify">
-                            Administra las cuentas por cobrar a tus clientes habituales con plazos personalizados en días, registro de abonos parciales multimoneda y estado claro de deudas saldadas.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- BENEFICIO 5: ESCÁNER POR CÁMARA & IMPRESIÓN TÉRMICA DUAL (58MM/80MM) -->
-                <div class="glass-panel border border-slate-800 rounded-3xl p-5 space-y-3 shadow-inner hover:border-slate-700 transition-all">
-                    <div class="bg-white text-black p-3.5 rounded-2xl font-mono text-[10px] space-y-1 max-w-xs mx-auto shadow-lg border border-slate-300">
-                        <div class="text-center border-b border-dashed border-black pb-1.5 space-y-0.5">
-                            <p class="font-black text-xs">*** NOTA DE ENTREGA ***</p>
-                            <p class="font-bold">TU COMERCIO C.A.</p>
-                            <p class="text-[8.5px]">Comprobante Interno • Formato 58mm / 80mm</p>
-                        </div>
-                        <div class="py-1 space-y-0.5 text-[9px]">
-                            <div class="flex justify-between"><span>2x Harina PAN 1kg</span> <span>$2.40</span></div>
-                            <div class="flex justify-between"><span>1x Aceite 1L</span> <span>$2.50</span></div>
-                        </div>
-                        <div class="border-t border-dashed border-black pt-1 font-bold text-[9.5px]">
-                            <div class="flex justify-between"><span>TOTAL USD:</span> <span>$4.90</span></div>
-                            <div class="flex justify-between"><span>TOTAL COP:</span> <span>17.640 COP</span></div>
-                            <div class="flex justify-between"><span>TOTAL Bs:</span> <span>161,70 Bs</span></div>
-                        </div>
-                    </div>
-
-                    <div class="space-y-1">
-                        <span class="bg-purple-500/10 text-purple-400 border border-purple-500/20 text-[9px] font-black uppercase px-2.5 py-1 rounded-lg inline-block">
-                            <i class="fa-solid fa-print"></i> HARDWARE LIBRE
-                        </span>
-                        <h4 class="font-black text-sm text-white uppercase tracking-tight">ESCÁNER POR CÁMARA & IMPRESIÓN TÉRMICA UNIVERSAL</h4>
-                        <p class="text-slate-400 text-xs leading-relaxed text-justify">
-                            Usa la cámara de tu teléfono o una pistola lectora USB para escanear artículos. Emite comprobantes limpios en impresoras térmicas portátiles Bluetooth de 58mm o de mostrador de 80mm, o envíalos con 1 toque directo al WhatsApp del cliente.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- BENEFICIO 6: PRESUPUESTOS Y COTIZACIONES SIN DESCONTAR INVENTARIO -->
-                <div class="glass-panel border border-sky-500/35 rounded-3xl p-5 space-y-2 shadow-inner hover:border-sky-400 transition-all">
-                    <span class="bg-sky-500/10 text-sky-400 border border-sky-500/20 text-[9px] font-black uppercase px-2.5 py-1 rounded-lg inline-block">
-                        <i class="fa-solid fa-file-invoice-dollar"></i> COTIZACIONES RÁPIDAS
-                    </span>
-                    <h4 class="font-black text-sm text-white uppercase tracking-tight">PRESUPUESTOS Y COTIZACIONES (SIN TOCAR INVENTARIO)</h4>
-                    <p class="text-slate-400 text-xs leading-relaxed text-justify">
-                        Cotiza productos y servicios con precios ajustables por cliente, cálculo automático del porcentaje de anticipo, fecha de vencimiento de oferta, envío por WhatsApp o impresión y conversión directa a factura POS en 1 toque.
-                    </p>
-                </div>
-
-                <!-- BENEFICIO 7: APARTADOS Y RESERVAS MULTI-ÍTEM -->
-                <div class="glass-panel border border-teal-500/35 rounded-3xl p-5 space-y-2 shadow-inner hover:border-teal-400 transition-all">
-                    <span class="bg-teal-500/10 text-teal-400 border border-teal-500/20 text-[9px] font-black uppercase px-2.5 py-1 rounded-lg inline-block">
-                        <i class="fa-solid fa-bookmark"></i> RESERVAS CON ABONOS
-                    </span>
-                    <h4 class="font-black text-sm text-white uppercase tracking-tight">APARTADOS Y RESERVAS MULTI-ÍTEM CON ABONOS</h4>
-                    <p class="text-slate-400 text-xs leading-relaxed text-justify">
-                        Reserva uno o varios artículos del estante o servicios con abonos parciales en USD, COP o Bs, control de plazos y emisión automática de Nota de Entrega al cerrar y entregar el pedido.
-                    </p>
-                </div>
-
-                <!-- BENEFICIO 8: ALERTAS DE FIADOS Y COBRANZA POR WHATSAPP -->
-                <div class="glass-panel border border-rose-500/35 rounded-3xl p-5 space-y-2 shadow-inner hover:border-rose-400 transition-all">
-                    <span class="bg-rose-500/10 text-rose-400 border border-rose-500/20 text-[9px] font-black uppercase px-2.5 py-1 rounded-lg inline-block">
-                        <i class="fa-solid fa-bell"></i> COBRANZA INTELIGENTE
-                    </span>
-                    <h4 class="font-black text-sm text-white uppercase tracking-tight">ALERTAS DE CRÉDITOS VENCIDOS Y ENVÍO POR WHATSAPP</h4>
-                    <p class="text-slate-400 text-xs leading-relaxed text-justify">
-                        Identifica al instante clientes con créditos vencidos o por vencer, registra abonos parciales o liquidaciones totales y envía recordatorios detallados por WhatsApp con un solo toque.
-                    </p>
-                </div>
-
-                <!-- BENEFICIO 9: VITRINA CON VISITAS, MONEDAS Y MODO MANTENIMIENTO -->
-                <div class="glass-panel border border-indigo-500/35 rounded-3xl p-5 space-y-2 shadow-inner hover:border-indigo-400 transition-all">
-                    <span class="bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 text-[9px] font-black uppercase px-2.5 py-1 rounded-lg inline-block">
-                        <i class="fa-solid fa-chart-line"></i> CONTROL DE VITRINA
-                    </span>
-                    <h4 class="font-black text-sm text-white uppercase tracking-tight">CONTADOR DE VISITAS, MONEDAS VISIBLES Y SWITCH ON/OFF</h4>
-                    <p class="text-slate-400 text-xs leading-relaxed text-justify">
-                        Consulta las visitas diarias y acumuladas de tu tienda web, elige qué monedas mostrar al público ($ USD, COP o Bs) y prende o apaga el catálogo en segundos cuando actualices inventario.
-                    </p>
-                </div>
-
-                <!-- BENEFICIO 10: APERTURA DE CAJA, REPORTE Z Y CIERRE MENSUAL -->
-                <div class="glass-panel border border-emerald-500/35 rounded-3xl p-5 space-y-2 shadow-inner hover:border-emerald-400 transition-all">
-                    <span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[9px] font-black uppercase px-2.5 py-1 rounded-lg inline-block">
-                        <i class="fa-solid fa-cash-register"></i> AUDITORÍA Y CIERRES
-                    </span>
-                    <h4 class="font-black text-sm text-white uppercase tracking-tight">APERTURA DE CAJA, REPORTE Z DIARIO Y CIERRE MENSUAL</h4>
-                    <p class="text-slate-400 text-xs leading-relaxed text-justify">
-                        Fija tasas del día y fondo inicial de gaveta al abrir turno, audita egresos y compras, guarda el historial de cierres diarios y revisa balances por rango de fechas o cierre de mes.
-                    </p>
-                </div>
-            </section>
-
-            <!-- 4. TABULADOR INTELIGENTE DE AHORRO REAL EN PLATA (USD / COP / BS) -->
-            <section class="glass-panel border-2 border-emerald-500/40 rounded-3xl p-5 sm:p-6 space-y-4 shadow-2xl relative overflow-hidden bg-emerald-950/15">
-                <div class="text-center space-y-1">
-                    <span class="bg-emerald-500 text-slate-950 font-black text-[9px] uppercase tracking-widest px-3 py-1 rounded-full inline-block shadow">
-                        TABULADOR DE BENEFICIO Y AHORRO REAL
-                    </span>
-                    <h3 class="font-black text-base sm:text-lg uppercase text-white tracking-tight">
-                        <i class="fa-solid fa-piggy-bank text-emerald-400 mr-1"></i> ¿CUÁNTO DINERO TE AHORRAS AL SUSCRIBIRTE?
-                    </h3>
-                    <p class="text-xs text-slate-300 font-medium">
-                        Compara el ahorro en efectivo contratando los planes trimestrales, semestrales o anuales frente a pagar mes a mes.
-                    </p>
-                </div>
-
-                <!-- Comparador Dinámico de Ahorro en 4 columnas -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-center pt-2">
-                    
-                    <!-- Ahorro Plan 3 Meses -->
-                    <div class="bg-slate-900/90 border border-slate-800 p-3.5 rounded-2xl space-y-1.5 flex flex-col justify-between">
-                        <div>
-                            <span class="text-[9px] text-blue-400 font-bold uppercase block">PLAN 3 MESES (90 DÍAS)</span>
-                            <span class="text-xs text-slate-400 line-through" id="tab-plan-90-mes-mes">Mes a mes: $75</span>
-                            <div class="text-sm font-black text-white" id="tab-plan-90-pago">Pagas: $60 USD</div>
-                        </div>
-                        <div class="bg-emerald-500/20 border border-emerald-500/40 p-2 rounded-xl text-emerald-400 font-black text-xs">
-                            <span class="block text-[8px] uppercase text-emerald-300">TE AHORRAS:</span>
-                            <span id="tab-plan-90-ahorro-usd" class="text-sm">+$15.00 USD</span>
-                            <span id="tab-plan-90-ahorro-conv" class="block text-[8px] text-slate-300 font-normal">54.000 COP | 16.363,64 Bs</span>
-                        </div>
-                    </div>
-
-                    <!-- Ahorro Plan 6 Meses -->
-                    <div class="bg-slate-900/90 border border-blue-500/40 p-3.5 rounded-2xl space-y-1.5 flex flex-col justify-between relative overflow-hidden bg-blue-950/20">
-                        <span class="bg-blue-600 text-white font-black text-[7px] px-2 py-0.5 rounded-full absolute top-1.5 right-1.5 uppercase">POPULAR</span>
-                        <div>
-                            <span class="text-[9px] text-blue-300 font-bold uppercase block">PLAN 6 MESES (180 DÍAS)</span>
-                            <span class="text-xs text-slate-400 line-through" id="tab-plan-180-mes-mes">Mes a mes: $150</span>
-                            <div class="text-sm font-black text-white" id="tab-plan-180-pago">Pagas: $90 USD</div>
-                        </div>
-                        <div class="bg-emerald-500/20 border border-emerald-500/40 p-2 rounded-xl text-emerald-400 font-black text-xs">
-                            <span class="block text-[8px] uppercase text-emerald-300">TE AHORRAS:</span>
-                            <span id="tab-plan-180-ahorro-usd" class="text-sm">+$60.00 USD</span>
-                            <span id="tab-plan-180-ahorro-conv" class="block text-[8px] text-slate-300 font-normal">216.000 COP | 65.454,55 Bs</span>
-                        </div>
-                    </div>
-
-                    <!-- Ahorro Plan 1 Año -->
-                    <div class="bg-slate-900/90 border border-amber-500/40 p-3.5 rounded-2xl space-y-1.5 flex flex-col justify-between relative overflow-hidden bg-amber-950/20">
-                        <span class="bg-amber-500 text-slate-950 font-black text-[7px] px-2 py-0.5 rounded-full absolute top-1.5 right-1.5 uppercase">MÁXIMO AHORRO</span>
-                        <div>
-                            <span class="text-[9px] text-amber-400 font-bold uppercase block">PLAN 1 AÑO (365 DÍAS)</span>
-                            <span class="text-xs text-slate-400 line-through" id="tab-plan-365-mes-mes">Mes a mes: $300</span>
-                            <div class="text-sm font-black text-white" id="tab-plan-365-pago">Pagas: $160 USD</div>
-                        </div>
-                        <div class="bg-emerald-500/20 border border-emerald-500/40 p-2 rounded-xl text-emerald-400 font-black text-xs">
-                            <span class="block text-[8px] uppercase text-emerald-300">TE AHORRAS:</span>
-                            <span id="tab-plan-365-ahorro-usd" class="text-sm">+$140.00 USD</span>
-                            <span id="tab-plan-365-ahorro-conv" class="block text-[8px] text-slate-300 font-normal">504.000 COP | 152.727,27 Bs</span>
-                        </div>
-                    </div>
-
-                </div>
-            </section>
-
-            <!-- 5. TÉRMINOS DE SERVICIO Y CONDICIONES DE USO -->
-            <section class="space-y-4">
-                <h3 class="text-xs font-black uppercase tracking-widest text-blue-400 border-b border-slate-800 pb-2 flex items-center gap-2">
-                    <i class="fa-solid fa-file-contract"></i> TÉRMINOS DE SERVICIO Y ACUERDO OPERATIVO
-                </h3>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                    <div class="glass-panel border border-slate-800 p-4 rounded-2xl space-y-2">
-                        <div class="w-8 h-8 rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center font-black">
-                            <i class="fa-solid fa-ban"></i>
-                        </div>
-                        <h4 class="font-bold text-white uppercase text-[11px]">MODIFICACIONES DE CÓDIGO</h4>
-                        <p class="text-slate-400 text-[11px] leading-relaxed text-justify">
-                            Se entrega como una solución de software propietaria lista para usar. No incluye modificaciones personalizadas gratuitas de código o interfaz; desarrollos a medida se cotizan por separado.
-                        </p>
-                    </div>
-
-                    <div class="glass-panel border border-slate-800 p-4 rounded-2xl space-y-2">
-                        <div class="w-8 h-8 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center font-black">
-                            <i class="fa-solid fa-arrows-rotate"></i>
-                        </div>
-                        <h4 class="font-bold text-white uppercase text-[11px]">ACTUALIZACIONES DEL SISTEMA</h4>
-                        <p class="text-slate-400 text-[11px] leading-relaxed text-justify">
-                            Nuestra plataforma base evoluciona continuamente. Todos los miembros con suscripción activa reciben actualizaciones continuas y parches de seguridad sin ningún costo adicional.
-                        </p>
-                    </div>
-
-                    <div class="glass-panel border border-slate-800 p-4 rounded-2xl space-y-2">
-                        <div class="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center font-black">
-                            <i class="fa-solid fa-store"></i>
-                        </div>
-                        <h4 class="font-bold text-white uppercase text-[11px]">SOFTWARE COMO SERVICIO</h4>
-                        <p class="text-slate-400 text-[11px] leading-relaxed text-justify">
-                            Los clientes adquieren el derecho no exclusivo de uso del servicio durante el período contratado, formalizado tras el acuerdo digital y la activación de licencias.
+                        <p class="text-slate-300 text-[11.5px] leading-relaxed">
+                            Controla <strong class="text-white">créditos y abonos</strong> con alertas de vencimiento, apartados multi-ítem, presupuestos convertibles a venta, gastos auditados, compras a proveedores, <strong class="text-white">Cierre Diario (Reporte Z)</strong> y balance mensual.
                         </p>
                     </div>
                 </div>
             </section>
 
-            <!-- 6. PLANES DE SUSCRIPCIÓN Y MÉTODOS DE PAGO -->
+            <!-- 4. PLANES DE MEMBRESÍA FLEXIBLES (CON AHORRO INTEGRADO EN CADA TARJETA) -->
             <section class="space-y-4">
                 <div class="text-center space-y-1">
-                    <h3 class="text-xs font-black uppercase tracking-widest text-white">PLANES DE MEMBRESÍA FLEXIBLES</h3>
-                    <p class="text-[10px] text-slate-400 font-mono">Tarifas expresadas en moneda digital estable con cotización oficial al día.</p>
+                    <h3 class="text-sm font-black uppercase tracking-widest text-white">PLANES DE MEMBRESÍA FLEXIBLES</h3>
+                    <p class="text-[10.5px] text-slate-400 font-mono">Tarifas en USDT con conversión referencial al día. ¡Ahorra contratando por más meses!</p>
                 </div>
 
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center font-mono">
-                    <div class="glass-panel border border-slate-800 rounded-2xl p-3.5 sm:p-4 space-y-1 flex flex-col justify-between">
+                    <div class="glass-panel border border-slate-800 rounded-2xl p-3.5 sm:p-4 space-y-1.5 flex flex-col justify-between">
                         <div>
-                            <span class="text-[9px] text-slate-400 font-bold uppercase block">1 MES</span>
-                            <div class="text-base sm:text-lg font-black text-white"><span id="lbl-prop-plan-30">$25</span> <span class="text-[10px] text-slate-400">USDT</span></div>
+                            <span class="text-[9.5px] text-slate-400 font-bold uppercase block">1 MES (30 DÍAS)</span>
+                            <div class="text-lg sm:text-xl font-black text-white mt-0.5"><span id="lbl-prop-plan-30">$25</span> <span class="text-[10px] text-slate-400">USDT</span></div>
+                            <span class="inline-block mt-1 text-[8.5px] font-sans font-bold text-slate-400">Pago mensual</span>
                         </div>
-                        <div id="lbl-prop-plan-30-conv" class="text-[8px] sm:text-[8.5px] text-slate-400 font-mono border-t border-slate-800/80 pt-1 leading-tight">
+                        <div id="lbl-prop-plan-30-conv" class="text-[8.5px] text-slate-400 font-mono border-t border-slate-800/80 pt-1.5 leading-tight">
                             <span>90.000 COP</span><br><span class="text-emerald-400">27.272,73 Bs</span>
                         </div>
                     </div>
 
-                    <div class="glass-panel border border-blue-500/40 rounded-2xl p-3.5 sm:p-4 space-y-1 relative overflow-hidden bg-blue-950/20 flex flex-col justify-between">
+                    <div class="glass-panel border border-blue-500/40 rounded-2xl p-3.5 sm:p-4 space-y-1.5 relative overflow-hidden bg-blue-950/20 flex flex-col justify-between">
                         <span class="bg-blue-600 text-white font-black text-[7px] px-2 py-0.5 rounded-full absolute top-1.5 right-1.5 uppercase">PLAN PRO</span>
                         <div>
-                            <span class="text-[9px] text-blue-400 font-bold uppercase block">3 MESES</span>
-                            <div class="text-base sm:text-lg font-black text-blue-400"><span id="lbl-prop-plan-90">$60</span> <span class="text-[10px] text-slate-400">USDT</span></div>
+                            <span class="text-[9.5px] text-blue-400 font-bold uppercase block">3 MESES (90 DÍAS)</span>
+                            <div class="text-lg sm:text-xl font-black text-blue-400 mt-0.5"><span id="lbl-prop-plan-90">$60</span> <span class="text-[10px] text-slate-400">USDT</span></div>
+                            <span id="lbl-prop-plan-90-ahorro" class="inline-block mt-1 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-full text-[8.5px] font-black">Ahorras $15</span>
                         </div>
-                        <div id="lbl-prop-plan-90-conv" class="text-[8px] sm:text-[8.5px] text-blue-200/70 font-mono border-t border-blue-900/40 pt-1 leading-tight">
+                        <div id="lbl-prop-plan-90-conv" class="text-[8.5px] text-blue-200/80 font-mono border-t border-blue-900/40 pt-1.5 leading-tight">
                             <span>216.000 COP</span><br><span class="text-emerald-400">65.454,55 Bs</span>
                         </div>
                     </div>
 
-                    <div class="glass-panel border border-slate-800 rounded-2xl p-3.5 sm:p-4 space-y-1 flex flex-col justify-between">
+                    <div class="glass-panel border border-slate-700 rounded-2xl p-3.5 sm:p-4 space-y-1.5 flex flex-col justify-between">
                         <div>
-                            <span class="text-[9px] text-slate-400 font-bold uppercase block">6 MESES</span>
-                            <div class="text-base sm:text-lg font-black text-white"><span id="lbl-prop-plan-180">$90</span> <span class="text-[10px] text-slate-400">USDT</span></div>
+                            <span class="text-[9.5px] text-slate-300 font-bold uppercase block">6 MESES (180 DÍAS)</span>
+                            <div class="text-lg sm:text-xl font-black text-white mt-0.5"><span id="lbl-prop-plan-180">$90</span> <span class="text-[10px] text-slate-400">USDT</span></div>
+                            <span id="lbl-prop-plan-180-ahorro" class="inline-block mt-1 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-full text-[8.5px] font-black">Ahorras $60</span>
                         </div>
-                        <div id="lbl-prop-plan-180-conv" class="text-[8px] sm:text-[8.5px] text-slate-400 font-mono border-t border-slate-800/80 pt-1 leading-tight">
+                        <div id="lbl-prop-plan-180-conv" class="text-[8.5px] text-slate-400 font-mono border-t border-slate-800/80 pt-1.5 leading-tight">
                             <span>324.000 COP</span><br><span class="text-emerald-400">98.181,82 Bs</span>
                         </div>
                     </div>
 
-                    <div class="glass-panel border border-amber-500/40 rounded-2xl p-3.5 sm:p-4 space-y-1 relative overflow-hidden bg-amber-950/20 flex flex-col justify-between">
+                    <div class="glass-panel border-2 border-amber-500/60 rounded-2xl p-3.5 sm:p-4 space-y-1.5 relative overflow-hidden bg-amber-950/25 flex flex-col justify-between shadow-lg shadow-amber-500/10">
                         <span class="bg-amber-500 text-slate-950 font-black text-[7px] px-2 py-0.5 rounded-full absolute top-1.5 right-1.5 uppercase">MEJOR VALOR</span>
                         <div>
-                            <span class="text-[9px] text-amber-400 font-bold uppercase block">1 AÑO</span>
-                            <div class="text-base sm:text-lg font-black text-amber-400"><span id="lbl-prop-plan-365">$160</span> <span class="text-[10px] text-slate-400">USDT</span></div>
+                            <span class="text-[9.5px] text-amber-400 font-bold uppercase block">1 AÑO (365 DÍAS)</span>
+                            <div class="text-lg sm:text-xl font-black text-amber-400 mt-0.5"><span id="lbl-prop-plan-365">$160</span> <span class="text-[10px] text-slate-400">USDT</span></div>
+                            <span id="lbl-prop-plan-365-ahorro" class="inline-block mt-1 bg-emerald-500/25 text-emerald-300 border border-emerald-400/40 px-2 py-0.5 rounded-full text-[8.5px] font-black">Ahorras $140</span>
                         </div>
-                        <div id="lbl-prop-plan-365-conv" class="text-[8px] sm:text-[8.5px] text-amber-200/70 font-mono border-t border-amber-900/40 pt-1 leading-tight">
+                        <div id="lbl-prop-plan-365-conv" class="text-[8.5px] text-amber-200/80 font-mono border-t border-amber-900/40 pt-1.5 leading-tight">
                             <span>576.000 COP</span><br><span class="text-emerald-400">174.545,45 Bs</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- CANALES DE PAGO -->
-                <div class="pt-2 space-y-2">
-                    <p class="text-center text-[10px] font-black text-slate-400 uppercase tracking-wider">CANALES DE PAGO DISPONIBLES</p>
-                    <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center text-xs font-bold text-slate-300">
+                <div class="pt-1 space-y-2">
+                    <p class="text-center text-[10px] font-black text-slate-400 uppercase tracking-wider">PUEDES CANCELAR EN TRANSFERENCIAS, PESOS, DÓLARES O BOLÍVARES</p>
+                    <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center text-[11px] font-bold text-slate-300">
                         <div class="bg-slate-900 border border-slate-800 py-2.5 rounded-xl flex items-center justify-center gap-1.5"><i class="fa-solid fa-mobile-screen text-blue-400"></i> Pago Móvil</div>
-                        <div class="bg-slate-900 border border-slate-800 py-2.5 rounded-xl flex items-center justify-center gap-1.5"><i class="fa-solid fa-money-bill-1 text-emerald-400"></i> Efectivo Dólares</div>
-                        <div class="bg-slate-900 border border-slate-800 py-2.5 rounded-xl flex items-center justify-center gap-1.5"><i class="fa-solid fa-flag text-amber-400"></i> Pesos Colombianos</div>
+                        <div class="bg-slate-900 border border-slate-800 py-2.5 rounded-xl flex items-center justify-center gap-1.5"><i class="fa-solid fa-money-bill-1 text-emerald-400"></i> Efectivo $</div>
+                        <div class="bg-slate-900 border border-slate-800 py-2.5 rounded-xl flex items-center justify-center gap-1.5"><i class="fa-solid fa-flag text-amber-400"></i> Pesos COP</div>
                         <div class="bg-slate-900 border border-slate-800 py-2.5 rounded-xl flex items-center justify-center gap-1.5"><i class="fa-solid fa-wallet text-purple-400"></i> Nequi</div>
                         <div class="bg-slate-900 border border-slate-800 py-2.5 rounded-xl flex items-center justify-center gap-1.5"><i class="fa-solid fa-credit-card text-indigo-400"></i> Zinli</div>
                         <div class="bg-slate-900 border border-slate-800 py-2.5 rounded-xl flex items-center justify-center gap-1.5"><i class="fa-solid fa-coins text-amber-500"></i> Binance USDT</div>
@@ -2052,23 +1799,33 @@
                 </div>
             </section>
 
-            <!-- 7. LLAMADO A LA ACCIÓN Y ENLACE DE WHATSAPP -->
-            <section class="p-0.5 rounded-3xl bg-gradient-to-r from-purple-600 via-blue-600 to-emerald-500 shadow-2xl">
-                <div class="glass-panel rounded-[22px] p-6 sm:p-8 text-center space-y-4">
-                    <div class="w-12 h-12 bg-blue-600/20 border border-blue-500/30 rounded-2xl flex items-center justify-center text-blue-400 text-2xl mx-auto">
-                        <i class="fa-solid fa-rocket"></i>
-                    </div>
-                    <div class="space-y-2">
-                        <h2 class="font-black text-base sm:text-xl uppercase text-white tracking-tight">
-                            NO ADMINISTRES TU NEGOCIO A CIEGAS. DA EL SALTO A LA PLATAFORMA QUE AUTOMATIZA TU ÉXITO.
-                        </h2>
-                        <p class="text-xs text-slate-300 leading-relaxed max-w-lg mx-auto">
-                            <strong class="text-white">TCL Comercio Web</strong> es el escudo definitivo para resguardar tu caja, organizar el inventario físico y profesionalizar tu mostrador desde cualquier teléfono inteligente, tableta o computadora.
-                        </p>
-                    </div>
+            <!-- 5. TÉRMINOS DE SERVICIO RESUMIDOS -->
+            <section class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                <div class="glass-panel border border-slate-800 p-3.5 rounded-2xl space-y-1">
+                    <h4 class="font-black text-white uppercase text-[10.5px] flex items-center gap-1.5"><i class="fa-solid fa-arrows-rotate text-blue-400"></i> Actualizaciones Incluidas</h4>
+                    <p class="text-slate-400 text-[11px] leading-relaxed">Todas las suscripciones activas reciben mejoras continuas y soporte técnico sin costo adicional.</p>
+                </div>
+                <div class="glass-panel border border-slate-800 p-3.5 rounded-2xl space-y-1">
+                    <h4 class="font-black text-white uppercase text-[10.5px] flex items-center gap-1.5"><i class="fa-solid fa-store text-amber-400"></i> Licencia Prepagada</h4>
+                    <p class="text-slate-400 text-[11px] leading-relaxed">Derecho de uso durante el período contratado (30, 90, 180 o 365 días), sin instalaciones complejas.</p>
+                </div>
+                <div class="glass-panel border border-slate-800 p-3.5 rounded-2xl space-y-1">
+                    <h4 class="font-black text-white uppercase text-[10.5px] flex items-center gap-1.5"><i class="fa-solid fa-ban text-rose-400"></i> Software Propietario</h4>
+                    <p class="text-slate-400 text-[11px] leading-relaxed">Solución lista para operar al instante; desarrollos personalizados a medida se cotizan por separado.</p>
+                </div>
+            </section>
 
+            <!-- 6. LLAMADO A LA ACCIÓN FINAL -->
+            <section class="p-0.5 rounded-3xl bg-gradient-to-r from-purple-600 via-blue-600 to-emerald-500 shadow-2xl">
+                <div class="glass-panel rounded-[22px] p-5 sm:p-7 text-center space-y-3.5">
+                    <h2 class="font-black text-base sm:text-xl uppercase text-white tracking-tight">
+                        ACTIVA TU PRUEBA GRATIS DE 7 DÍAS O CONTRATA TU PLAN HOY
+                    </h2>
+                    <p class="text-xs text-slate-300 leading-relaxed max-w-lg mx-auto">
+                        Resguarda tu caja, controla tu inventario físico y profesionaliza tu mostrador desde cualquier teléfono o computadora.
+                    </p>
                     <button type="button" onclick="window.abrirModalSolicitarDemo7Dias()" class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-black px-6 py-4 rounded-xl text-xs sm:text-sm uppercase tracking-wider shadow-lg transition-transform transform active:scale-95 w-full sm:w-auto">
-                        <i class="fa-brands fa-whatsapp text-lg"></i> ACTIVA TU PRUEBA O MEMBRESÍA HOY
+                        <i class="fa-brands fa-whatsapp text-lg"></i> SOLICITAR ACTIVACIÓN POR WHATSAPP
                     </button>
                 </div>
             </section>
@@ -9431,6 +9188,13 @@ Esta acción no devuelve stock.`)) {
             const el90AhorroUSD = document.getElementById('tab-plan-90-ahorro-usd');
             const el90AhorroConv = document.getElementById('tab-plan-90-ahorro-conv');
 
+            const pillAh90 = document.getElementById('lbl-prop-plan-90-ahorro');
+            const pillAh180 = document.getElementById('lbl-prop-plan-180-ahorro');
+            const pillAh365 = document.getElementById('lbl-prop-plan-365-ahorro');
+            if (pillAh90) pillAh90.innerText = ahorro90USD > 0 ? `Ahorras $${ahorro90USD}` : 'Plan Trimestral';
+            if (pillAh180) pillAh180.innerText = ahorro180USD > 0 ? `Ahorras $${ahorro180USD}` : 'Plan Semestral';
+            if (pillAh365) pillAh365.innerText = ahorro365USD > 0 ? `Ahorras $${ahorro365USD}` : 'Plan Anual';
+
             if (el90Mes) el90Mes.innerText = `Mes a mes: $${costo3MesesBase}`;
             if (el90Pago) el90Pago.innerText = `Pagas: $${p90} USD`;
             if (el90AhorroUSD) el90AhorroUSD.innerText = `+$${ahorro90USD.toFixed(2)} USD`;
@@ -15344,6 +15108,36 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
             window.despacharWhatsApp('', texto);
         };
 
+        window.enviarPreciosPlanesMasterWhatsApp = function() {
+            if (!window.esMasterLogueado) return;
+            const cfg = window.tarifasConfig || { p30: 25, p90: 60, p180: 90, p365: 160 };
+            const p30 = Number(cfg.p30) || 25;
+            const p90 = Number(cfg.p90) || 60;
+            const p180 = Number(cfg.p180) || 90;
+            const p365 = Number(cfg.p365) || 160;
+
+            const ah90 = Math.max(0, (p30 * 3) - p90);
+            const ah180 = Math.max(0, (p30 * 6) - p180);
+            const ah365 = Math.max(0, (p30 * 12) - p365);
+
+            const msj = `🚀 *PLANES Y MEMBRESÍAS — TCL SISTEMA COMERCIO WEB*\n` +
+                `_Control total de Caja POS, Inventario y Vitrina Digital 24/7 para tu negocio._\n\n` +
+                `💼 *Elige el plan ideal para ti:*\n` +
+                `🔹 *1 Mes (30 días):* $${p30} USDT\n` +
+                `🔹 *3 Meses (90 días):* $${p90} USDT${ah90 > 0 ? ` _(Ahorras $${ah90})_` : ''}\n` +
+                `🔹 *6 Meses (180 días):* $${p180} USDT${ah180 > 0 ? ` _(Ahorras $${ah180})_` : ''}\n` +
+                `🏆 *1 Año (365 días):* $${p365} USDT ⭐ *¡MEJOR VALOR!*\n\n` +
+                `${ah365 > 0 ? `💰 *¡Te ahorras $${ah365} USDT* adquiriendo la membresía directa por 1 año frente al pago mes a mes!\n\n` : ''}` +
+                `💳 *Puedes cancelar en transferencias, pesos (COP), dólares ($) o bolívares (Bs):*\n` +
+                `Pago Móvil • Efectivo Dólares • Pesos Colombianos • Nequi • Zinli • Binance USDT\n\n` +
+                `🎁 _¿Aún no lo pruebas? Solicita tus *7 días gratis* sin compromiso._\n\n` +
+                `----------------------------------------\n` +
+                `🏢 *TCL Sistema Master* — Un desarrollo de *TUCOCEL C.A.* (RIF J-31378837-6) & *@PublionlineMK*\n` +
+                `📞 Contacto directo: *0424-7357549*`;
+
+            window.despacharWhatsApp('', msj);
+        };
+
         window.abrirEditorPromoMaster = function(modo = 'PROMO_GENERAL') {
             if (!window.esMasterLogueado) return;
             window._modoEditorPromoMasterActual = (modo === 'INVITACION_7DIAS') ? 'INVITACION_7DIAS' : 'PROMO_GENERAL';
@@ -15768,7 +15562,7 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
         // -------------------------------------------------------------
         // INICIALIZACIÓN AUTOMÁTICA DEL SISTEMA Y ENRUTADOR DE URL
         // -------------------------------------------------------------
-        window.TCL_APP_BUILD_ID = 'v2026.11.29.24';
+        window.TCL_APP_BUILD_ID = 'v2026.11.29.25';
 
         window.hayTrabajoEnCursoSinGuardar = function() {
             if (Array.isArray(window.carritoPOS) && window.carritoPOS.length > 0) return true;
