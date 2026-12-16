@@ -1319,7 +1319,7 @@
                                     <i class="fa-solid fa-user-pen"></i> Con Datos Cliente
                                 </button>
                                 <button onclick="window.toggleCamposExtraClientePOS()" type="button" id="btn-toggle-extra-cli-pos" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-black px-2 py-1 rounded-xl text-[9px] uppercase flex items-center gap-1 transition-all" title="Mostrar u ocultar Cédula y Dirección">
-                                    <i class="fa-solid fa-id-card text-blue-600"></i> <span>+ Cédula/Dir</span>
+                                    <i class="fa-solid fa-id-card text-blue-600"></i> <span>+ Cédula / Dirección</span>
                                 </button>
                             </div>
                         </div>
@@ -1339,7 +1339,7 @@
 
                         <div id="pos-campos-extra-cliente" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-bold pt-1 border-t border-slate-200/70">
                             <div>
-                                <label class="text-[9.5px] text-slate-700 uppercase font-black block mb-0.5">Cédula / RIF / ID</label>
+                                <label class="text-[9.5px] text-slate-700 uppercase font-black block mb-0.5">Cédula o RIF</label>
                                 <input type="text" id="pos-input-cedula" oninput="window.verificarDeudaPreviaClientePOS()" placeholder="Ej: V-12345678" class="input-clean font-mono">
                             </div>
                             <div>
@@ -1487,29 +1487,22 @@
                             </div>
                         </div>                    </div>
 
-                    <div class="pt-1">
-                        <button type="button" onclick="window.procesarCierrePOS()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-black py-4 px-4 rounded-2xl uppercase text-xs tracking-wider shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-check-double text-lg shrink-0"></i>
-                            <span>PROCESAR Y GENERAR NOTA DE ENTREGA</span>
-                        </button>
-                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- BARRA FLOTANTE DE COBRO RÁPIDO PARA PISTOLA LÁSER (1 TOQUE SIN BAJAR PANTALLA) -->
+        <!-- BARRA FLOTANTE DE COBRO RÁPIDO PARA PISTOLA LÁSER (BOTÓN ÚNICO DE COBRO) -->
         <div id="barra-flotante-cobro-rapido-pos" class="hidden fixed bottom-14 inset-x-0 z-30 px-2.5 sm:px-4 pointer-events-none no-print">
-            <div class="max-w-3xl mx-auto bg-slate-900/95 backdrop-blur-md border-2 border-emerald-400/70 rounded-2xl px-3.5 py-2.5 shadow-2xl flex items-center justify-between gap-2.5 pointer-events-auto">
-                <div class="min-w-0 flex-1 font-mono">
+            <div class="max-w-3xl mx-auto bg-slate-900/95 backdrop-blur-md border-2 border-emerald-400/70 rounded-2xl px-3 py-2 shadow-2xl flex items-center justify-between gap-2.5 pointer-events-auto">
+                <div class="min-w-0 flex-1 font-mono space-y-0.5">
                     <div class="flex items-center gap-1.5">
-                        <span id="lbl-pos-float-items" class="bg-blue-600 text-white text-[9.5px] font-black px-2 py-0.5 rounded-md uppercase">0 ítems</span>
-                        <span class="text-[9px] text-slate-300 uppercase font-bold truncate">Total en Nota:</span>
+                        <span id="lbl-pos-float-items" class="bg-blue-600 text-white text-[9.5px] font-black px-2 py-0.5 rounded-md uppercase whitespace-nowrap">0 ítems</span>
                     </div>
-                    <strong id="lbl-pos-float-total" class="text-sm sm:text-base font-black text-emerald-400 block truncate mt-0.5">$0.00 USD</strong>
+                    <strong id="lbl-pos-float-total" class="text-sm sm:text-base font-black text-emerald-400 block leading-tight break-words">$0.00 USD</strong>
                 </div>
-                <button type="button" onclick="window.procesarCierrePOS()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-black px-4 py-2.5 rounded-xl text-[11px] uppercase tracking-wide shadow-lg active:scale-95 transition-all flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="window.procesarCierrePOS()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-black px-4 py-2.5 rounded-xl text-xs uppercase tracking-wide shadow-lg active:scale-95 transition-all flex items-center gap-1.5 shrink-0">
                     <i class="fa-solid fa-check-double text-sm"></i>
-                    <span>Cobrar / Nota</span>
+                    <span>Cobrar</span>
                 </button>
             </div>
         </div>
@@ -2065,26 +2058,26 @@
     </div>
 
     <!-- BARRA INFERIOR DE NAVEGACIÓN Y CONTROL NEÓN (AISLADA EXCLUSIVAMENTE AL POS FULLSCREEN) -->
-    <div id="bottom-bar-gerencial" class="fixed bottom-0 left-0 right-0 z-40 neon-bar px-1 sm:px-2 py-2 grid grid-cols-5 gap-1 items-center no-print hidden max-w-full">
-        <button onclick="window.abrirModalReporteZ()" class="neon-btn neon-btn-emerald flex flex-col items-center justify-center gap-1 p-1 text-center truncate">
+    <div id="bottom-bar-gerencial" class="fixed bottom-0 left-0 right-0 z-40 neon-bar px-1.5 sm:px-2 py-2 grid grid-cols-5 gap-1.5 items-center no-print hidden max-w-full">
+        <button onclick="window.abrirModalReporteZ()" class="neon-btn neon-btn-emerald flex flex-col items-center justify-center gap-1 py-1 px-0.5 text-center min-w-0">
             <i class="fa-solid fa-cash-register text-sm sm:text-base"></i>
-            <span class="text-[8px] sm:text-[9px] font-black uppercase tracking-tight block truncate w-full">Cierre Día</span>
+            <span class="text-[8.5px] sm:text-[9.5px] font-black uppercase tracking-normal block truncate w-full">Reporte Z</span>
         </button>
-        <button onclick="window.abrirModalGastos()" class="neon-btn neon-btn-rose flex flex-col items-center justify-center gap-1 p-1 text-center truncate">
+        <button onclick="window.abrirModalGastos()" class="neon-btn neon-btn-rose flex flex-col items-center justify-center gap-1 py-1 px-0.5 text-center min-w-0">
             <i class="fa-solid fa-receipt text-sm sm:text-base"></i>
-            <span class="text-[8px] sm:text-[9px] font-black uppercase tracking-tight block truncate w-full">Gastos</span>
+            <span class="text-[8.5px] sm:text-[9.5px] font-black uppercase tracking-normal block truncate w-full">Gastos</span>
         </button>
-        <button onclick="window.abrirModalInventarioCompleto()" class="neon-btn neon-btn-blue flex flex-col items-center justify-center gap-1 p-1 text-center truncate">
+        <button onclick="window.abrirModalInventarioCompleto()" class="neon-btn neon-btn-blue flex flex-col items-center justify-center gap-1 py-1 px-0.5 text-center min-w-0">
             <i class="fa-solid fa-boxes-stacked text-sm sm:text-base"></i>
-            <span class="text-[8px] sm:text-[9px] font-black uppercase tracking-tight block truncate w-full">Inventario</span>
+            <span class="text-[8.5px] sm:text-[9.5px] font-black uppercase tracking-normal block truncate w-full">Inventario</span>
         </button>
-        <button onclick="window.abrirModalRecepcionProveedor()" class="neon-btn neon-btn-amber flex flex-col items-center justify-center gap-1 p-1 text-center truncate">
+        <button onclick="window.abrirModalRecepcionProveedor()" class="neon-btn neon-btn-amber flex flex-col items-center justify-center gap-1 py-1 px-0.5 text-center min-w-0">
             <i class="fa-solid fa-truck-ramp-box text-sm sm:text-base"></i>
-            <span class="text-[8px] sm:text-[9px] font-black uppercase tracking-tight block truncate w-full">Compras</span>
+            <span class="text-[8.5px] sm:text-[9.5px] font-black uppercase tracking-normal block truncate w-full">Compras</span>
         </button>
-        <button onclick="window.abrirModalCierrePeriodo()" class="neon-btn neon-btn-purple flex flex-col items-center justify-center gap-1 p-1 text-center truncate">
+        <button onclick="window.abrirModalCierrePeriodo()" class="neon-btn neon-btn-purple flex flex-col items-center justify-center gap-1 py-1 px-0.5 text-center min-w-0">
             <i class="fa-solid fa-chart-pie text-sm sm:text-base"></i>
-            <span class="text-[8px] sm:text-[9px] font-black uppercase tracking-tight block truncate w-full">Cierres</span>
+            <span class="text-[8.5px] sm:text-[9.5px] font-black uppercase tracking-normal block truncate w-full">Cierres</span>
         </button>
     </div>
 
@@ -6771,7 +6764,11 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
                 if (!window.cajeroActual) window.cajeroActual = sessionStorage.getItem("tcl_cajero_turno") || "";
                 if (window.cajeroActual && document.getElementById('pos-input-cajero')) document.getElementById('pos-input-cajero').value = window.cajeroActual;
                 window.carritoPOS = [];
+                window.desgloseMixto = null;
                 document.getElementById('pos-busqueda-input').value = '';
+                const inpPagaConOpen = document.getElementById('pos-input-paga-con');
+                if (inpPagaConOpen) inpPagaConOpen.value = '';
+                if (typeof window.calcularVueltoPOS === 'function') window.calcularVueltoPOS();
                 if (typeof window.actualizarDatalistClientesFrecuentes === 'function') window.actualizarDatalistClientesFrecuentes();
                 window.cargarVentaSinDatos();
             window.seleccionarCondicionVentaPOS('CONTADO');
@@ -14032,6 +14029,10 @@ window.abrirModalReporteZ = function() {
             if (badge) badge.innerText = (window.dbProveedores || []).length;
             if (typeof window.cambiarTabCompras === 'function') window.cambiarTabCompras('NUEVA');
             document.getElementById('modal-recepcion-proveedor').classList.remove('hidden');
+            const secCompForm = document.getElementById('sec-compras-formulario');
+            const secCompHist = document.getElementById('sec-compras-historial');
+            if (secCompForm) secCompForm.scrollTop = 0;
+            if (secCompHist) secCompHist.scrollTop = 0;
             window.abrirSelectorMonedaRapidaUnToque('COMPRA');
         };
 
@@ -15562,7 +15563,7 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
         // -------------------------------------------------------------
         // INICIALIZACIÓN AUTOMÁTICA DEL SISTEMA Y ENRUTADOR DE URL
         // -------------------------------------------------------------
-        window.TCL_APP_BUILD_ID = 'v2026.11.29.25';
+        window.TCL_APP_BUILD_ID = 'v2026.11.29.27';
 
         window.hayTrabajoEnCursoSinGuardar = function() {
             if (Array.isArray(window.carritoPOS) && window.carritoPOS.length > 0) return true;
@@ -16273,11 +16274,11 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
             }
             setTimeout(() => {
                 if (window._contextoSelectorMonedaRapida === 'COMPRA') {
-                    const el = document.getElementById('prov-prod-codigo');
-                    if (el) el.focus();
+                    const secCompF = document.getElementById('sec-compras-formulario');
+                    if (secCompF) secCompF.scrollTop = 0;
                 } else if (window._contextoSelectorMonedaRapida === 'PRESUPUESTO') {
-                    const el = document.getElementById('pres-busqueda-input');
-                    if (el) el.focus();
+                    const secPresN = document.getElementById('sec-presupuesto-nuevo');
+                    if (secPresN) secPresN.scrollTop = 0;
                 } else if (window._contextoSelectorMonedaRapida === 'POS') {
                     const el = document.getElementById('pos-busqueda-input');
                     if (el) el.focus();
@@ -20523,27 +20524,6 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
         </div>
     </div>
 
-    <!-- MODAL BÓVEDA DE COTIZACIONES Y PRESUPUESTOS -->
-    <div id="modal-cotizaciones-pos" class="fixed inset-0 bg-slate-900/85 backdrop-blur-md z-[95] p-2 sm:p-4 flex items-center justify-center hidden no-print">
-        <div class="bg-white border border-slate-200 w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
-            <div class="bg-slate-900 px-5 py-4 text-white flex justify-between items-center shrink-0">
-                <div class="flex items-center gap-2">
-                    <i class="fa-solid fa-file-invoice text-amber-400 text-base"></i>
-                    <div>
-                        <h3 class="font-black text-xs sm:text-sm uppercase tracking-wider">Cotizaciones y Presupuestos</h3>
-                        <p class="text-[9.5px] text-slate-400 font-mono">No descuentan inventario ni afectan el cierre de caja</p>
-                    </div>
-                </div>
-                <button type="button" onclick="document.getElementById('modal-cotizaciones-pos').classList.add('hidden')" class="bg-slate-800 hover:bg-rose-600 text-white border border-slate-700/80 px-2.5 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wide flex items-center gap-1 shrink-0 transition-colors" title="Salir"><i class="fa-solid fa-arrow-left text-[10px]"></i><span>Salir</span></button>
-            </div>
-            <div class="p-3 bg-slate-100 border-b border-slate-200 shrink-0">
-                <input type="text" id="busqueda-cotizaciones-input" onkeyup="window.renderizarListaCotizaciones()" placeholder="🔍 Buscar cotización por cliente o número..." class="input-clean bg-white font-mono text-xs">
-            </div>
-            <div id="contenedor-lista-cotizaciones" class="p-3 sm:p-5 overflow-y-auto no-scrollbar flex-grow space-y-2.5 font-mono text-xs">
-            </div>
-        </div>
-    </div>
-
     <!-- MÓDULO INDEPENDIENTE: PRESUPUESTOS / COTIZACIONES (NO DESCUENTA INVENTARIO) -->
     <div id="modal-presupuestos-comercio" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-[135] p-1.5 sm:p-4 flex items-center justify-center hidden no-print" onclick="if(event.target === this) document.getElementById('modal-presupuestos-comercio').classList.add('hidden')">
         <div class="bg-white border border-slate-200 w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[94vh]">
@@ -20577,7 +20557,7 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
                     <div class="flex items-center justify-between">
                         <span class="text-[9.5px] text-slate-700 uppercase font-mono font-black">Datos del Cliente</span>
                         <button type="button" onclick="document.getElementById('pres-campos-extra-cliente').classList.toggle('hidden')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 px-2 py-0.5 rounded-lg text-[9px] font-black uppercase flex items-center gap-1">
-                            <i class="fa-solid fa-id-card text-sky-600"></i> <span>+ Cédula/Dir</span>
+                            <i class="fa-solid fa-id-card text-sky-600"></i> <span>+ Cédula / Dirección</span>
                         </button>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
