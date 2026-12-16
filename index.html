@@ -194,6 +194,90 @@
             animation: tclShimmerSweep 2.6s ease-in-out infinite;
             pointer-events: none;
         }
+
+        /* MODO ESCRITORIO / PC (>= 1024px): LEGIBILIDAD COMODA EN MONITOR SIN AFECTAR CELULARES NI TICKETS */
+        @media (min-width: 1024px) {
+            :is(
+                #vista-master-admin,
+                #vista-panel-cliente-privado,
+                #vista-pos-fullscreen,
+                #modal-base-clientes,
+                #modal-empleados-comercio,
+                #modal-inventario-completo,
+                #modal-fiados-abonos,
+                #modal-gastos-egresos,
+                #modal-reporte-z,
+                #modal-cierre-periodo,
+                #modal-recepcion-proveedor,
+                #modal-apartados-comercio,
+                #modal-presupuestos-comercio,
+                #modal-directorio-clientes,
+                #modal-historial-ventas
+            ) :is(.text-\[8px\], .text-\[8\.5px\], .text-\[9px\]) {
+                font-size: 11px !important;
+                line-height: 1.35 !important;
+            }
+            :is(
+                #vista-master-admin,
+                #vista-panel-cliente-privado,
+                #vista-pos-fullscreen,
+                #modal-base-clientes,
+                #modal-empleados-comercio,
+                #modal-inventario-completo,
+                #modal-fiados-abonos,
+                #modal-gastos-egresos,
+                #modal-reporte-z,
+                #modal-cierre-periodo,
+                #modal-recepcion-proveedor,
+                #modal-apartados-comercio,
+                #modal-presupuestos-comercio,
+                #modal-directorio-clientes,
+                #modal-historial-ventas
+            ) :is(.text-\[9\.5px\], .text-\[10px\]) {
+                font-size: 11.75px !important;
+                line-height: 1.4 !important;
+            }
+            :is(
+                #vista-master-admin,
+                #vista-panel-cliente-privado,
+                #vista-pos-fullscreen,
+                #modal-base-clientes,
+                #modal-empleados-comercio,
+                #modal-inventario-completo,
+                #modal-fiados-abonos,
+                #modal-gastos-egresos,
+                #modal-reporte-z,
+                #modal-cierre-periodo,
+                #modal-recepcion-proveedor,
+                #modal-apartados-comercio,
+                #modal-presupuestos-comercio,
+                #modal-directorio-clientes,
+                #modal-historial-ventas
+            ) :is(.text-\[10\.5px\], .text-\[11px\]) {
+                font-size: 12.75px !important;
+                line-height: 1.45 !important;
+            }
+            :is(
+                #vista-master-admin,
+                #vista-panel-cliente-privado,
+                #vista-pos-fullscreen,
+                #modal-base-clientes,
+                #modal-empleados-comercio,
+                #modal-inventario-completo,
+                #modal-fiados-abonos,
+                #modal-gastos-egresos,
+                #modal-reporte-z,
+                #modal-cierre-periodo,
+                #modal-recepcion-proveedor,
+                #modal-apartados-comercio,
+                #modal-presupuestos-comercio,
+                #modal-directorio-clientes,
+                #modal-historial-ventas
+            ) .input-clean {
+                font-size: 0.9rem !important;
+                padding: 0.7rem 0.95rem !important;
+            }
+        }
 </style>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 w-full overflow-x-hidden">
@@ -386,22 +470,22 @@
             <!-- Filas amplias para Invitación 7 Días y Promocionar App + Fila 2 columnas para Copia Respaldo y Clave Máster -->
             <div class="space-y-2">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    <!-- 1. Invitación Directa 7 Días + Editar -->
-                    <div class="flex items-stretch rounded-xl overflow-hidden shadow-xs border border-amber-400 w-full">
-                        <button type="button" onclick="window.enviarInvitacion7DiasMasterWhatsApp()" class="flex-1 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 px-3.5 py-2.5 text-[10.5px] font-black uppercase flex items-center justify-center gap-2 transition-all" title="Enviar invitación directa para probar 7 días gratis">
-                            <i class="fa-solid fa-gift text-sm shrink-0"></i> <span>Invitación 7 Días</span>
+                    <!-- 1. Invitación Directa 7 Días + Editar (Tono ejecutivo limpio) -->
+                    <div class="flex items-stretch rounded-xl overflow-hidden shadow-2xs border border-slate-300 w-full bg-white">
+                        <button type="button" onclick="window.enviarInvitacion7DiasMasterWhatsApp()" class="flex-1 bg-slate-50 hover:bg-blue-50/70 text-slate-900 px-3.5 py-2.5 text-[10.5px] font-black uppercase flex items-center justify-center gap-2 transition-all" title="Enviar invitación directa para probar 7 días gratis">
+                            <i class="fa-solid fa-gift text-amber-500 text-sm shrink-0"></i> <span>Invitación 7 Días</span>
                         </button>
-                        <button type="button" onclick="window.abrirEditorPromoMaster('INVITACION_7DIAS')" class="bg-slate-900 hover:bg-slate-800 text-amber-300 px-3 py-2.5 text-[10px] font-black uppercase border-l border-amber-400/50 transition-all shrink-0 flex items-center justify-center gap-1" title="Editar mensaje de Invitación 7 Días (Solo Máster)">
-                            <i class="fa-solid fa-pen text-[10px]"></i> <span>Editar</span>
+                        <button type="button" onclick="window.abrirEditorPromoMaster('INVITACION_7DIAS')" class="bg-white hover:bg-slate-100 text-slate-700 px-3 py-2.5 text-[10px] font-black uppercase border-l border-slate-200 transition-all shrink-0 flex items-center justify-center gap-1" title="Editar mensaje de Invitación 7 Días (Solo Máster)">
+                            <i class="fa-solid fa-pen text-slate-500 text-[10px]"></i> <span>Editar</span>
                         </button>
                     </div>
 
-                    <!-- 2. Promocionar App + Editar -->
-                    <div class="flex items-stretch rounded-xl overflow-hidden shadow-xs border border-emerald-500 w-full">
+                    <!-- 2. Promocionar App + Editar (Verde Esmeralda corporativo) -->
+                    <div class="flex items-stretch rounded-xl overflow-hidden shadow-2xs border border-emerald-600 w-full">
                         <button type="button" onclick="window.enviarPromoAppMasterWhatsApp()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-2.5 text-[10.5px] font-black uppercase flex items-center justify-center gap-2 transition-all" title="Promocionar Sistema por WhatsApp">
                             <i class="fa-brands fa-whatsapp text-sm shrink-0"></i> <span>Promocionar App</span>
                         </button>
-                        <button type="button" onclick="window.abrirEditorPromoMaster('PROMO_GENERAL')" class="bg-emerald-800 hover:bg-emerald-700 text-amber-300 px-3 py-2.5 text-[10px] font-black uppercase border-l border-emerald-500/50 transition-all shrink-0 flex items-center justify-center gap-1" title="Editar mensaje publicitario (Solo Máster)">
+                        <button type="button" onclick="window.abrirEditorPromoMaster('PROMO_GENERAL')" class="bg-emerald-700 hover:bg-emerald-600 text-emerald-50 px-3 py-2.5 text-[10px] font-black uppercase border-l border-emerald-500/60 transition-all shrink-0 flex items-center justify-center gap-1" title="Editar mensaje publicitario (Solo Máster)">
                             <i class="fa-solid fa-pen text-[10px]"></i> <span>Editar</span>
                         </button>
                     </div>
@@ -409,18 +493,18 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <!-- 3. Enviar Precios por WhatsApp (Directo con selector de WhatsApp) -->
-                    <button type="button" onclick="window.enviarPreciosPlanesMasterWhatsApp()" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white px-3.5 py-2.5 rounded-xl text-[10.5px] font-black uppercase flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-all" title="Enviar lista corta de precios y planes por WhatsApp">
-                        <i class="fa-brands fa-whatsapp text-sm text-amber-300 shrink-0"></i> <span>Enviar Precios</span>
+                    <button type="button" onclick="window.enviarPreciosPlanesMasterWhatsApp()" class="w-full bg-blue-600 hover:bg-blue-500 text-white px-3.5 py-2.5 rounded-xl text-[10.5px] font-black uppercase flex items-center justify-center gap-1.5 shadow-2xs active:scale-95 transition-all" title="Enviar lista corta de precios y planes por WhatsApp">
+                        <i class="fa-brands fa-whatsapp text-sm text-emerald-300 shrink-0"></i> <span>Enviar Precios</span>
                     </button>
 
                     <div class="grid grid-cols-2 gap-2 sm:col-span-2">
                         <!-- 4. Copia Respaldo -->
-                        <button onclick="document.getElementById('modal-respaldo-datos').classList.remove('hidden')" class="w-full bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 px-3 py-2.5 rounded-xl text-[10.5px] font-black uppercase flex items-center justify-center gap-1.5 shadow-2xs transition-all" title="Respaldo de base de datos">
+                        <button onclick="document.getElementById('modal-respaldo-datos').classList.remove('hidden')" class="w-full bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 px-3 py-2.5 rounded-xl text-[10.5px] font-black uppercase flex items-center justify-center gap-1.5 shadow-2xs transition-all" title="Respaldo de base de datos">
                             <i class="fa-solid fa-database text-blue-600 text-xs shrink-0"></i> <span>Copia Respaldo</span>
                         </button>
 
                         <!-- 5. Clave Máster -->
-                        <button onclick="window.abrirModalCambioClaveMaster()" class="w-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 px-3 py-2.5 rounded-xl text-[10.5px] font-black uppercase flex items-center justify-center gap-1.5 shadow-2xs transition-all" title="Cambiar clave Máster">
+                        <button onclick="window.abrirModalCambioClaveMaster()" class="w-full bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 px-3 py-2.5 rounded-xl text-[10.5px] font-black uppercase flex items-center justify-center gap-1.5 shadow-2xs transition-all" title="Cambiar clave Máster">
                             <i class="fa-solid fa-key text-amber-600 text-xs shrink-0"></i> <span>Clave Máster</span>
                         </button>
                     </div>
@@ -428,15 +512,15 @@
             </div>
         </div>
 
-        <!-- 2. LAS DOS ACCIONES PRINCIPALES (COMPACTAS) -->
+        <!-- 2. LAS DOS ACCIONES PRINCIPALES (COMPACTAS Y EQUILIBRADAS) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <button onclick="window.abrirModalConfigurarEntornoSaaS('NUEVO')" class="btn-brand py-3 px-4 font-black text-xs flex items-center justify-center gap-2 shadow-sm active:scale-95">
                 <i class="fa-solid fa-plus text-sm"></i>
                 <span>REGISTRAR NUEVA SUCURSAL / COMERCIO</span>
             </button>
 
-            <button onclick="window.instalarAppDispositivo('MASTER')" class="bg-slate-900 hover:bg-slate-800 text-amber-400 border border-amber-400/40 py-3 px-4 rounded-[0.85rem] font-black text-xs uppercase flex items-center justify-center gap-2 shadow-sm transition-all active:scale-95">
-                <i class="fa-solid fa-mobile-screen-button text-sm"></i>
+            <button onclick="window.instalarAppDispositivo('MASTER')" class="bg-white hover:bg-slate-50 text-slate-900 border border-slate-300 py-3 px-4 rounded-[0.85rem] font-black text-xs uppercase flex items-center justify-center gap-2 shadow-2xs transition-all active:scale-95">
+                <i class="fa-solid fa-mobile-screen-button text-blue-600 text-sm"></i>
                 <span>📲 DESCARGAR / INSTALAR APP MÁSTER</span>
             </button>
         </div>
@@ -502,8 +586,8 @@
                         <i class="fa-solid fa-circle-check text-emerald-600 text-xs"></i>
                         <span>Actualizaciones realizadas</span>
                     </span>
-                    <button type="button" onclick="window.abrirModalNotificarMejorasMaster()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1.5 rounded-xl text-[10px] font-black uppercase flex items-center gap-1.5 shadow-sm transition-all active:scale-95" title="Notificar mejoras públicas a los comercios">
-                        <i class="fa-solid fa-bullhorn text-amber-300 text-[11px]"></i> <span>Notificar Mejoras</span>
+                    <button type="button" onclick="window.abrirModalNotificarMejorasMaster()" class="bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase flex items-center gap-1.5 shadow-2xs transition-all active:scale-95" title="Notificar mejoras públicas a los comercios">
+                        <i class="fa-solid fa-bullhorn text-blue-600 text-[11px]"></i> <span>Notificar Mejoras</span>
                     </button>
                 </div>
             </div>
@@ -528,7 +612,7 @@
                 </button>
 
                 <!-- Botón 4: Zona de Propuesta del Cliente -->
-                <button onclick="window.abrirModalZonaPropuesta()" class="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white p-3 rounded-2xl flex flex-col items-center justify-center gap-1 transition-all shadow-sm active:scale-95 text-center">
+                <button onclick="window.abrirModalZonaPropuesta()" class="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white p-3 rounded-2xl flex flex-col items-center justify-center gap-1 transition-all shadow-sm active:scale-95 text-center">
                     <i class="fa-solid fa-paper-plane text-xl text-white"></i>
                     <span class="font-black text-[11px] uppercase tracking-wider block leading-tight">Zona de Propuesta<br>del Cliente</span>
                 </button>
@@ -783,9 +867,12 @@
         </div>
     </div>
 
-        <!-- 3. PANEL DE ADMINISTRACIÓN PRIVADO DEL CLIENTE (DISEÑO FINTECH LIGERO POR NIVELES) -->
-    <div id="vista-panel-cliente-privado" class="hidden min-h-screen p-2.5 sm:p-4 pb-24 bg-[#f8fafc] w-full overflow-x-hidden">
-        <div class="w-full max-w-2xl mx-auto space-y-3">
+        <!-- 3. PANEL DE ADMINISTRACIÓN PRIVADO DEL CLIENTE (MÓVIL 1 COLUMNA / PC TABLERO 2 COLUMNAS) -->
+    <div id="vista-panel-cliente-privado" class="hidden min-h-screen p-2.5 sm:p-4 lg:p-6 pb-24 bg-[#f8fafc] w-full overflow-x-hidden">
+        <div class="w-full max-w-2xl lg:max-w-6xl mx-auto space-y-3 lg:space-y-4">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-5 items-start">
+            <!-- COLUMNA IZQUIERDA (PC): IDENTIDAD, TASA, KPIs Y COBRO POS -->
+            <div class="lg:col-span-5 space-y-3">
 
             <!-- 1. CABECERA EJECUTIVA: IDENTIDAD COMPLETA SIN RECORTES, LICENCIA Y TASA DEL DÍA -->
             <div class="bg-white border border-slate-200/90 rounded-3xl p-4 shadow-xs space-y-3">
@@ -798,12 +885,16 @@
                         <div class="min-w-0 flex-1">
                             <span class="text-[9.5px] text-blue-600 font-extrabold uppercase tracking-wider font-mono block">Sistema de Facturación &amp; Gestión</span>
                             <h1 id="client-panel-title" class="text-base sm:text-lg font-black text-slate-900 uppercase leading-snug break-words" title="Nombre del comercio">Comercio Activo</h1>
+                            <span id="badge-sesion-empleado-panel" class="hidden inline-flex items-center gap-1 mt-1 bg-indigo-50 text-indigo-800 border border-indigo-200 px-2.5 py-0.5 rounded-full text-[9.5px] font-mono font-black uppercase">
+                                <i class="fa-solid fa-user-tag text-indigo-600 text-[9px]"></i>
+                                <span id="lbl-sesion-empleado-panel">EMPLEADO</span>
+                            </span>
                         </div>
                     </div>
 
                     <!-- Cápsulas de sesión ordenadas debajo en móvil y a la derecha en PC -->
                     <div class="flex items-center justify-end gap-1.5 shrink-0 bg-slate-50 sm:bg-transparent p-1.5 sm:p-0 rounded-2xl border border-slate-200/80 sm:border-0">
-                        <button onclick="window.abrirModalCambioClaveCliente()" class="px-3 py-1.5 bg-white sm:bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-full text-[10px] font-black uppercase flex items-center gap-1 transition-all shadow-2xs" title="Cambiar clave">
+                        <button id="btn-panel-clave-cliente" onclick="window.abrirModalCambioClaveCliente()" class="px-3 py-1.5 bg-white sm:bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-full text-[10px] font-black uppercase flex items-center gap-1 transition-all shadow-2xs" title="Cambiar clave">
                             <i class="fa-solid fa-key text-slate-600 text-[11px]"></i> <span>Clave</span>
                         </button>
                         <button id="btn-master-regreso-panel" onclick="window.regresarAlPanelMaster()" class="hidden px-3 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-[10px] uppercase rounded-full shadow-2xs flex items-center gap-1 border border-amber-600 transition-all" title="Regresar al Máster">
@@ -843,7 +934,7 @@
                             <span>🇻🇪</span> Bs: <strong id="lbl-header-tasa-bs" class="text-emerald-700">3.3</strong>
                         </span>
                     </div>
-                    <button type="button" onclick="document.getElementById('modal-fijar-tasa-dia').classList.remove('hidden')" class="bg-white hover:bg-amber-100 text-slate-900 border border-amber-300 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wide shadow-2xs active:scale-95 transition-all flex items-center gap-1 shrink-0">
+                    <button type="button" id="btn-panel-ajustar-tasa" onclick="window.abrirModalFijarTasaManual()" class="bg-white hover:bg-amber-100 text-slate-900 border border-amber-300 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wide shadow-2xs active:scale-95 transition-all flex items-center gap-1 shrink-0">
                         <i class="fa-solid fa-pen-to-square text-amber-600 text-[10px]"></i> <span>Ajustar</span>
                     </button>
                 </div>
@@ -870,8 +961,8 @@
             </div>
 
             <!-- 2. RESUMEN EJECUTIVO EN TIEMPO REAL (3 TARJETAS LIMPIAS) -->
-            <div class="grid grid-cols-3 gap-2 font-mono">
-                <div class="bg-white border border-slate-200/90 rounded-2xl p-3 shadow-2xs">
+            <div id="grid-kpis-panel-cliente" class="grid grid-cols-3 gap-2 font-mono">
+                <div id="kpi-card-ventas-hoy" class="bg-white border border-slate-200/90 rounded-2xl p-3 shadow-2xs">
                     <span class="text-[9.5px] font-extrabold text-slate-700 uppercase flex items-center justify-between">
                         <span>Ventas Hoy</span>
                         <i class="fa-solid fa-arrow-trend-up text-emerald-600 text-[10px]"></i>
@@ -879,7 +970,7 @@
                     <strong id="kpi-panel-ventas-hoy" class="text-sm sm:text-base font-black text-slate-900 block mt-1">$0.00</strong>
                     <span id="kpi-panel-ventas-hoy-bs" class="text-[9.5px] text-slate-600 font-bold block truncate">0,00 Bs</span>
                 </div>
-                <div class="bg-white border border-slate-200/90 rounded-2xl p-3 shadow-2xs">
+                <div id="kpi-card-notas-hoy" class="bg-white border border-slate-200/90 rounded-2xl p-3 shadow-2xs">
                     <span class="text-[9.5px] font-extrabold text-slate-700 uppercase flex items-center justify-between">
                         <span>Notas Hoy</span>
                         <i class="fa-solid fa-receipt text-blue-600 text-[10px]"></i>
@@ -887,7 +978,7 @@
                     <strong id="kpi-panel-notas-hoy" class="text-sm sm:text-base font-black text-slate-900 block mt-1">0</strong>
                     <span class="text-[9.5px] text-slate-600 font-bold block truncate">Emitidas</span>
                 </div>
-                <div class="bg-white border border-slate-200/90 rounded-2xl p-3 shadow-2xs">
+                <div id="kpi-card-por-cobrar" class="bg-white border border-slate-200/90 rounded-2xl p-3 shadow-2xs">
                     <span class="text-[9.5px] font-extrabold text-slate-700 uppercase flex items-center justify-between">
                         <span>Por Cobrar</span>
                         <i class="fa-solid fa-clock text-amber-600 text-[10px]"></i>
@@ -914,7 +1005,7 @@
             </button>
 
             <!-- 3. ACCIÓN ESTRELLA: FACTURAR / NUEVA VENTA -->
-            <button onclick="window.abrirModuloPOS()" class="w-full bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white py-4 px-5 rounded-2xl flex items-center justify-between shadow-lg shadow-emerald-600/20 active:scale-[0.98] transition-all text-left group">
+            <button id="btn-panel-facturar-pos" onclick="window.abrirModuloPOS()" class="w-full bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white py-4 px-5 rounded-2xl flex items-center justify-between shadow-lg shadow-emerald-600/20 active:scale-[0.98] transition-all text-left group">
                 <div class="flex items-center gap-3 min-w-0">
                     <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-xl text-white shrink-0 group-hover:scale-105 transition-transform">
                         <i class="fa-solid fa-cash-register"></i>
@@ -927,18 +1018,23 @@
                 <i class="fa-solid fa-arrow-right text-white/90 text-sm shrink-0 group-hover:translate-x-1 transition-transform"></i>
             </button>
 
+            </div><!-- FIN COLUMNA IZQUIERDA (PC) -->
+
+            <!-- COLUMNA DERECHA (PC): OPERACIÓN DIARIA, HERRAMIENTAS, EMPLEADOS Y VITRINA -->
+            <div class="lg:col-span-7 space-y-3">
+
             <!-- 4. NIVEL 1: LOS 4 PILARES DE OPERACIÓN DIARIA (CUADRÍCULA 2x2 LIMPIA) -->
-            <div class="space-y-2 pt-0.5">
+            <div id="sec-operacion-diaria-panel" class="space-y-2 pt-0.5">
                 <div class="flex items-center justify-between px-1">
                     <span class="text-[10.5px] font-black uppercase tracking-wider text-slate-600 font-mono">Operación Diaria</span>
-                    <button onclick="window.abrirModuloHistorialVentas()" class="text-[10.5px] font-black uppercase text-blue-700 hover:text-blue-900 flex items-center gap-1">
+                    <button id="btn-panel-historial-notas" onclick="window.abrirModuloHistorialVentas()" class="text-[10.5px] font-black uppercase text-blue-700 hover:text-blue-900 flex items-center gap-1">
                         <i class="fa-solid fa-receipt"></i> Historial de Notas
                     </button>
                 </div>
 
                 <div class="grid grid-cols-2 gap-2.5">
                     <!-- 1. INVENTARIO & PRODUCTOS -->
-                    <button onclick="window.abrirModalInventarioCompleto()" class="bg-white hover:bg-blue-50/50 border border-slate-200/90 hover:border-blue-300 p-4 rounded-3xl flex flex-col justify-between shadow-2xs active:scale-95 transition-all text-left space-y-3 group">
+                    <button id="btn-panel-inventario" onclick="window.abrirModalInventarioCompleto()" class="bg-white hover:bg-blue-50/50 border border-slate-200/90 hover:border-blue-300 p-4 rounded-3xl flex flex-col justify-between shadow-2xs active:scale-95 transition-all text-left space-y-3 group">
                         <div class="flex items-center justify-between w-full">
                             <div class="w-10 h-10 rounded-2xl bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition-transform">
                                 <i class="fa-solid fa-boxes-stacked"></i>
@@ -952,7 +1048,7 @@
                     </button>
 
                     <!-- 2. FIADOS & ABONOS -->
-                    <button onclick="window.abrirModalFiadosYAbonos()" class="bg-white hover:bg-amber-50/50 border border-slate-200/90 hover:border-amber-300 p-4 rounded-3xl flex flex-col justify-between shadow-2xs active:scale-95 transition-all text-left space-y-3 group">
+                    <button id="btn-panel-fiados" onclick="window.abrirModalFiadosYAbonos()" class="bg-white hover:bg-amber-50/50 border border-slate-200/90 hover:border-amber-300 p-4 rounded-3xl flex flex-col justify-between shadow-2xs active:scale-95 transition-all text-left space-y-3 group">
                         <div class="flex items-center justify-between w-full">
                             <div class="w-10 h-10 rounded-2xl bg-amber-50 text-amber-600 border border-amber-100 flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition-transform">
                                 <i class="fa-solid fa-hand-holding-dollar"></i>
@@ -966,7 +1062,7 @@
                     </button>
 
                     <!-- 3. GASTOS & SALIDAS -->
-                    <button onclick="window.abrirModalGastos()" class="bg-white hover:bg-rose-50/50 border border-slate-200/90 hover:border-rose-300 p-4 rounded-3xl flex flex-col justify-between shadow-2xs active:scale-95 transition-all text-left space-y-3 group">
+                    <button id="btn-panel-gastos" onclick="window.abrirModalGastos()" class="bg-white hover:bg-rose-50/50 border border-slate-200/90 hover:border-rose-300 p-4 rounded-3xl flex flex-col justify-between shadow-2xs active:scale-95 transition-all text-left space-y-3 group">
                         <div class="flex items-center justify-between w-full">
                             <div class="w-10 h-10 rounded-2xl bg-rose-50 text-rose-600 border border-rose-100 flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition-transform">
                                 <i class="fa-solid fa-receipt"></i>
@@ -980,7 +1076,7 @@
                     </button>
 
                     <!-- 4. CIERRE DEL DÍA (REPORTE Z) -->
-                    <button onclick="window.abrirModalReporteZ()" class="bg-[#0f172a] hover:bg-slate-800 border border-slate-800 p-4 rounded-3xl flex flex-col justify-between shadow-md active:scale-95 transition-all text-left space-y-3 group text-white">
+                    <button id="btn-panel-reporte-z" onclick="window.abrirModalReporteZ()" class="bg-[#0f172a] hover:bg-slate-800 border border-slate-800 p-4 rounded-3xl flex flex-col justify-between shadow-md active:scale-95 transition-all text-left space-y-3 group text-white">
                         <div class="flex items-center justify-between w-full">
                             <div class="w-10 h-10 rounded-2xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition-transform">
                                 <i class="fa-solid fa-calendar-day"></i>
@@ -996,7 +1092,7 @@
             </div>
 
             <!-- 5. NIVEL 2: CÁPSULA DESPLEGABLE DE HERRAMIENTAS AVANZADAS -->
-            <div class="bg-white border border-slate-200/90 rounded-3xl shadow-2xs overflow-hidden">
+            <div id="card-herramientas-avanzadas-panel" class="bg-white border border-slate-200/90 rounded-3xl shadow-2xs overflow-hidden">
                 <button type="button" onclick="window.toggleSeccionPanelCliente('herramientas')" class="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left hover:bg-slate-50/80 transition-colors">
                     <div class="flex items-center gap-2.5 min-w-0 flex-1">
                         <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center text-sm shrink-0">
@@ -1013,7 +1109,7 @@
                 <div id="body-panel-herramientas" class="hidden px-3.5 pb-3.5 pt-1 border-t border-slate-100 bg-slate-50/50">
                     <div class="grid grid-cols-2 gap-2 pt-2">
                         <!-- COMPRAS & PROVEEDORES -->
-                        <button onclick="window.abrirModalRecepcionProveedor()" class="bg-white hover:bg-indigo-50/60 border border-slate-200 hover:border-indigo-300 p-3 rounded-2xl flex flex-col justify-between shadow-2xs active:scale-95 transition-all text-left space-y-2">
+                        <button id="btn-panel-compras" onclick="window.abrirModalRecepcionProveedor()" class="bg-white hover:bg-indigo-50/60 border border-slate-200 hover:border-indigo-300 p-3 rounded-2xl flex flex-col justify-between shadow-2xs active:scale-95 transition-all text-left space-y-2">
                             <div class="flex items-center justify-between w-full">
                                 <div class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm shrink-0">
                                     <i class="fa-solid fa-truck-ramp-box"></i>
@@ -1027,7 +1123,7 @@
                         </button>
 
                         <!-- CIERRE DEL MES / PERÍODO -->
-                        <button onclick="window.abrirModalCierrePeriodo()" class="bg-white hover:bg-purple-50/60 border border-slate-200 hover:border-purple-300 p-3 rounded-2xl flex flex-col justify-between shadow-2xs active:scale-95 transition-all text-left space-y-2">
+                        <button id="btn-panel-cierre-mes" onclick="window.abrirModalCierrePeriodo()" class="bg-white hover:bg-purple-50/60 border border-slate-200 hover:border-purple-300 p-3 rounded-2xl flex flex-col justify-between shadow-2xs active:scale-95 transition-all text-left space-y-2">
                             <div class="flex items-center justify-between w-full">
                                 <div class="w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-sm shrink-0">
                                     <i class="fa-solid fa-chart-pie"></i>
@@ -1041,7 +1137,7 @@
                         </button>
 
                         <!-- APARTADOS Y RESERVAS -->
-                        <button onclick="window.abrirModalApartados()" class="bg-white hover:bg-teal-50/60 border border-slate-200 hover:border-teal-300 p-3 rounded-2xl flex flex-col justify-between shadow-2xs active:scale-95 transition-all text-left space-y-2">
+                        <button id="btn-panel-apartados" onclick="window.abrirModalApartados()" class="bg-white hover:bg-teal-50/60 border border-slate-200 hover:border-teal-300 p-3 rounded-2xl flex flex-col justify-between shadow-2xs active:scale-95 transition-all text-left space-y-2">
                             <div class="flex items-center justify-between w-full">
                                 <div class="w-8 h-8 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center text-sm shrink-0">
                                     <i class="fa-solid fa-bookmark"></i>
@@ -1055,7 +1151,7 @@
                         </button>
 
                         <!-- PRESUPUESTOS / COTIZACIONES -->
-                        <button onclick="window.abrirModalPresupuestosModulo()" class="bg-white hover:bg-sky-50/60 border border-slate-200 hover:border-sky-300 p-3 rounded-2xl flex flex-col justify-between shadow-2xs active:scale-95 transition-all text-left space-y-2">
+                        <button id="btn-panel-presupuestos" onclick="window.abrirModalPresupuestosModulo()" class="bg-white hover:bg-sky-50/60 border border-slate-200 hover:border-sky-300 p-3 rounded-2xl flex flex-col justify-between shadow-2xs active:scale-95 transition-all text-left space-y-2">
                             <div class="flex items-center justify-between w-full">
                                 <div class="w-8 h-8 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-sm shrink-0">
                                     <i class="fa-solid fa-file-invoice-dollar"></i>
@@ -1069,7 +1165,7 @@
                         </button>
 
                         <!-- DIRECTORIO DE CLIENTES & SEGUIMIENTO WHATSAPP -->
-                        <button onclick="window.abrirModalDirectorioClientes()" class="col-span-2 bg-white hover:bg-emerald-50/60 border border-slate-200 hover:border-emerald-300 p-3 rounded-2xl flex items-center justify-between gap-3 shadow-2xs active:scale-[0.99] transition-all text-left">
+                        <button id="btn-panel-directorio-clientes" onclick="window.abrirModalDirectorioClientes()" class="col-span-2 bg-white hover:bg-emerald-50/60 border border-slate-200 hover:border-emerald-300 p-3 rounded-2xl flex items-center justify-between gap-3 shadow-2xs active:scale-[0.99] transition-all text-left">
                             <div class="flex items-center gap-2.5 min-w-0 flex-1">
                                 <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-base shrink-0">
                                     <i class="fa-solid fa-users"></i>
@@ -1081,12 +1177,30 @@
                             </div>
                             <span class="text-[9.5px] font-mono font-black text-emerald-900 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full shrink-0"><span id="badge-cnt-clientes-dir">0</span> clientes</span>
                         </button>
+
                     </div>
                 </div>
             </div>
 
+            <!-- 5B. ACCESO DIRECTO VISIBLE: CREAR USUARIO PARA EMPLEADO (SOLO DUEÑO / MÁSTER) -->
+            <button type="button" id="btn-panel-usuarios-empleados" onclick="window.abrirModalEmpleadosComercio()" class="w-full bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 hover:from-slate-800 hover:via-indigo-900 hover:to-slate-800 text-white border border-indigo-500/40 rounded-3xl px-4 py-3.5 shadow-md active:scale-[0.99] transition-all flex items-center justify-between gap-3 text-left">
+                <div class="flex items-center gap-3 min-w-0 flex-1">
+                    <div class="w-10 h-10 rounded-2xl bg-amber-400/20 text-amber-300 border border-amber-400/35 flex items-center justify-center text-base shrink-0 shadow-xs">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <span class="text-xs sm:text-sm font-black text-white block leading-tight">Crear Usuario para Empleado</span>
+                        <span class="text-[10.5px] text-slate-300 font-semibold block leading-snug mt-0.5">Dale acceso a tu cajero o encargado y marca con ☑ qué puede ver y hacer</span>
+                    </div>
+                </div>
+                <div class="flex flex-col items-end gap-1 shrink-0">
+                    <span class="bg-emerald-500 text-slate-950 text-[10px] font-black uppercase px-2.5 py-1 rounded-xl shadow-2xs whitespace-nowrap">+ Crear</span>
+                    <span class="text-[9.5px] font-mono font-bold text-amber-300 whitespace-nowrap"><span id="badge-cnt-empleados-com">0</span> usuarios</span>
+                </div>
+            </button>
+
             <!-- 6. NIVEL 2: CÁPSULA DESPLEGABLE DE CATÁLOGO WEB EN LÍNEA -->
-            <div class="bg-white border border-slate-200/90 rounded-3xl shadow-2xs overflow-hidden">
+            <div id="card-vitrina-web-panel" class="bg-white border border-slate-200/90 rounded-3xl shadow-2xs overflow-hidden">
                 <button type="button" onclick="window.toggleSeccionPanelCliente('vitrina')" class="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left hover:bg-slate-50/80 transition-colors">
                     <div class="flex items-center gap-2.5 min-w-0 flex-1">
                         <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center text-sm shrink-0">
@@ -1173,6 +1287,9 @@
                 </div>
             </div>
 
+            </div><!-- FIN COLUMNA DERECHA (PC) -->
+            </div><!-- FIN GRID 2 COLUMNAS (PC) -->
+
             <!-- PIE DE PÁGINA CORPORATIVO COMPLETO -->
             <footer class="mt-4 pt-3 border-t border-slate-200 text-center text-slate-600 font-sans text-xs space-y-1 max-w-lg mx-auto pb-4">
                 <p class="font-extrabold text-slate-900 tracking-tight text-sm">Sistema TCL Comercio Web</p>
@@ -1218,7 +1335,7 @@
                             <span class="text-emerald-800 whitespace-nowrap bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-lg">🇻🇪 Bs: <strong id="lbl-pos-header-tasa-bs" class="text-slate-950 font-black">3.3</strong></span>
                         </div>
                     </div>
-                    <button type="button" onclick="document.getElementById('modal-fijar-tasa-dia').classList.remove('hidden')" class="bg-slate-900 hover:bg-slate-800 text-amber-400 border border-amber-400/50 px-2.5 py-1.5 rounded-xl text-[10px] font-black uppercase shrink-0 shadow-sm flex items-center gap-1 active:scale-95 transition-all">
+                    <button type="button" id="btn-pos-ajustar-tasa" onclick="window.abrirModalFijarTasaManual()" class="bg-slate-900 hover:bg-slate-800 text-amber-400 border border-amber-400/50 px-2.5 py-1.5 rounded-xl text-[10px] font-black uppercase shrink-0 shadow-sm flex items-center gap-1 active:scale-95 transition-all">
                         <i class="fa-solid fa-pen-to-square text-[10px]"></i> <span>AJUSTAR</span>
                     </button>
                 </div>
@@ -1243,7 +1360,7 @@
                 <div class="flex gap-2">
                     <div class="relative flex-grow">
                         <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
-                        <input type="text" id="pos-busqueda-input" onkeyup="window.renderizarInventarioPOS()" onkeydown="window.manejarInputPistolaEscaner(event)" placeholder="Buscar por nombre o pase la pistola láser..." class="input-clean pl-10 py-3 bg-white font-mono text-xs border-slate-300">
+                        <input type="text" id="pos-busqueda-input" onkeyup="window.limiteItemsPOSRender=40; window.renderizarInventarioPOS()" onkeydown="window.manejarInputPistolaEscaner(event)" placeholder="Buscar por nombre o pase la pistola láser..." class="input-clean pl-10 py-3 bg-white font-mono text-xs border-slate-300">
                     </div>
                     <button type="button" onclick="window.iniciarEscanerCamara('POS')" class="bg-slate-900 hover:bg-slate-800 text-white px-3.5 rounded-xl text-sm font-black flex items-center justify-center gap-1.5 shrink-0 shadow-md">
                         <i class="fa-solid fa-barcode text-base text-amber-400"></i>
@@ -2059,23 +2176,23 @@
 
     <!-- BARRA INFERIOR DE NAVEGACIÓN Y CONTROL NEÓN (AISLADA EXCLUSIVAMENTE AL POS FULLSCREEN) -->
     <div id="bottom-bar-gerencial" class="fixed bottom-0 left-0 right-0 z-40 neon-bar px-1.5 sm:px-2 py-2 grid grid-cols-5 gap-1.5 items-center no-print hidden max-w-full">
-        <button onclick="window.abrirModalReporteZ()" class="neon-btn neon-btn-emerald flex flex-col items-center justify-center gap-1 py-1 px-0.5 text-center min-w-0">
+        <button id="btn-neon-rz" onclick="window.abrirModalReporteZ()" class="neon-btn neon-btn-emerald flex flex-col items-center justify-center gap-1 py-1 px-0.5 text-center min-w-0">
             <i class="fa-solid fa-cash-register text-sm sm:text-base"></i>
             <span class="text-[8.5px] sm:text-[9.5px] font-black uppercase tracking-normal block truncate w-full">Reporte Z</span>
         </button>
-        <button onclick="window.abrirModalGastos()" class="neon-btn neon-btn-rose flex flex-col items-center justify-center gap-1 py-1 px-0.5 text-center min-w-0">
+        <button id="btn-neon-gastos" onclick="window.abrirModalGastos()" class="neon-btn neon-btn-rose flex flex-col items-center justify-center gap-1 py-1 px-0.5 text-center min-w-0">
             <i class="fa-solid fa-receipt text-sm sm:text-base"></i>
             <span class="text-[8.5px] sm:text-[9.5px] font-black uppercase tracking-normal block truncate w-full">Gastos</span>
         </button>
-        <button onclick="window.abrirModalInventarioCompleto()" class="neon-btn neon-btn-blue flex flex-col items-center justify-center gap-1 py-1 px-0.5 text-center min-w-0">
+        <button id="btn-neon-inv" onclick="window.abrirModalInventarioCompleto()" class="neon-btn neon-btn-blue flex flex-col items-center justify-center gap-1 py-1 px-0.5 text-center min-w-0">
             <i class="fa-solid fa-boxes-stacked text-sm sm:text-base"></i>
             <span class="text-[8.5px] sm:text-[9.5px] font-black uppercase tracking-normal block truncate w-full">Inventario</span>
         </button>
-        <button onclick="window.abrirModalRecepcionProveedor()" class="neon-btn neon-btn-amber flex flex-col items-center justify-center gap-1 py-1 px-0.5 text-center min-w-0">
+        <button id="btn-neon-compras" onclick="window.abrirModalRecepcionProveedor()" class="neon-btn neon-btn-amber flex flex-col items-center justify-center gap-1 py-1 px-0.5 text-center min-w-0">
             <i class="fa-solid fa-truck-ramp-box text-sm sm:text-base"></i>
             <span class="text-[8.5px] sm:text-[9.5px] font-black uppercase tracking-normal block truncate w-full">Compras</span>
         </button>
-        <button onclick="window.abrirModalCierrePeriodo()" class="neon-btn neon-btn-purple flex flex-col items-center justify-center gap-1 py-1 px-0.5 text-center min-w-0">
+        <button id="btn-neon-cierres" onclick="window.abrirModalCierrePeriodo()" class="neon-btn neon-btn-purple flex flex-col items-center justify-center gap-1 py-1 px-0.5 text-center min-w-0">
             <i class="fa-solid fa-chart-pie text-sm sm:text-base"></i>
             <span class="text-[8.5px] sm:text-[9.5px] font-black uppercase tracking-normal block truncate w-full">Cierres</span>
         </button>
@@ -2718,14 +2835,14 @@
                     </div>
                     <button type="button" onclick="document.getElementById('modal-inventario-completo').classList.add('hidden')" class="bg-slate-800 hover:bg-rose-600 text-white border border-slate-700/80 px-2.5 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wide flex items-center gap-1 shrink-0 transition-colors" title="Cerrar Inventario"><i class="fa-solid fa-arrow-left text-[10px]"></i><span>Salir</span></button>
                 </div>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 relative">
-                    <button type="button" onclick="window.abrirModalAjusteInventario('CARGAR')" class="w-full bg-blue-600 hover:bg-blue-500 text-white px-3 py-2 rounded-xl text-[10px] font-black uppercase flex items-center justify-center gap-1.5 shadow-sm" title="Cargar o descargar mercancía con correlativo y comprobante">
+                <div id="barra-acciones-inv-header" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 relative">
+                    <button id="btn-inv-ajuste" type="button" onclick="window.abrirModalAjusteInventario('CARGAR')" class="w-full bg-blue-600 hover:bg-blue-500 text-white px-3 py-2 rounded-xl text-[10px] font-black uppercase flex items-center justify-center gap-1.5 shadow-sm" title="Cargar o descargar mercancía con correlativo y comprobante">
                         <i class="fa-solid fa-scale-balanced"></i> <span>Ajuste de Inventario</span>
                     </button>
-                    <button type="button" onclick="window.abrirModalImportarExcelInventario()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-2 rounded-xl text-[10px] font-black uppercase flex items-center justify-center gap-1.5 shadow-sm" title="Importar catálogo masivo desde Excel o CSV">
+                    <button id="btn-inv-importar-excel" type="button" onclick="window.abrirModalImportarExcelInventario()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-2 rounded-xl text-[10px] font-black uppercase flex items-center justify-center gap-1.5 shadow-sm" title="Importar catálogo masivo desde Excel o CSV">
                         <i class="fa-solid fa-file-excel"></i> <span>Importar Excel/CSV</span>
                     </button>
-                    <div class="relative w-full">
+                    <div id="btn-inv-exportar-wrap" class="relative w-full">
                         <button type="button" onclick="window.toggleMenuExportarInventario()" class="w-full bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 px-3 py-2 rounded-xl text-[10px] font-black uppercase flex items-center justify-center gap-1.5 shadow-sm">
                             <i class="fa-solid fa-share-from-square"></i> <span>Exportar</span> <i class="fa-solid fa-chevron-down text-[8px]"></i>
                         </button>
@@ -2741,7 +2858,7 @@
                             </button>
                         </div>
                     </div>
-                    <button type="button" onclick="window.abrirModalHistorialMovimientosInventario()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-2 rounded-xl text-[10px] font-black uppercase flex items-center justify-center gap-1.5 shadow-sm" title="Ver historial de cargas y descargas de mercancía">
+                    <button id="btn-inv-movimientos" type="button" onclick="window.abrirModalHistorialMovimientosInventario()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-2 rounded-xl text-[10px] font-black uppercase flex items-center justify-center gap-1.5 shadow-sm" title="Ver historial de cargas y descargas de mercancía">
                         <i class="fa-solid fa-clipboard-list"></i> <span>Movimientos</span>
                     </button>
                 </div>
@@ -3294,7 +3411,7 @@
             <div class="p-3 bg-slate-100 border-b border-slate-200 shrink-0">
                 <div class="relative">
                     <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-xs"></i>
-                    <input type="text" id="busqueda-historial-input" onkeyup="window.renderizarHistorialVentas()" placeholder="Buscar por cliente, N° nota o cajero..." class="input-clean pl-9 bg-white font-mono text-xs">
+                    <input type="text" id="busqueda-historial-input" onkeyup="window.limiteItemsHistorialRender=40; window.renderizarHistorialVentas()" placeholder="Buscar por cliente, N° nota o cajero..." class="input-clean pl-9 bg-white font-mono text-xs">
                 </div>
             </div>
 
@@ -3678,6 +3795,24 @@
             }
         };
 
+        window.guardarCacheLocalAcotada = function(key, lista, maxItems = 400) {
+            const arr = Array.isArray(lista) ? lista : [];
+            const recorte = arr.length > maxItems ? arr.slice(0, maxItems) : arr;
+            try {
+                localStorage.setItem(key, JSON.stringify(recorte));
+                return true;
+            } catch (e) {
+                try {
+                    const mini = arr.slice(0, Math.min(120, maxItems));
+                    localStorage.setItem(key, JSON.stringify(mini));
+                    return true;
+                } catch (e2) {
+                    console.warn("Aviso caché local omitida por límite de navegador (datos seguros en nube):", key);
+                    return false;
+                }
+            }
+        };
+
         window.escapeHTML = function(str) {
             if (str === null || str === undefined) return '';
             return String(str)
@@ -3921,6 +4056,32 @@
             }
         };
 
+        // Sincronización optimizada por lote: sube ÚNICAMENTE los documentos creados o modificados (evita quemar cuota diaria de Firestore)
+        window.sincronizarLoteItemsFirebase = async function(entidad, listaItems = []) {
+            if (!window.dbNube || !window.clienteActivoSesion) return 0;
+            const validos = (Array.isArray(listaItems) ? listaItems : []).filter(it => it && it.id);
+            if (!validos.length) return 0;
+            const slug = (window.clienteActivoSesion.slug || window.clienteActivoSesion.user || 'demo').toLowerCase().trim();
+            const subCol = window.dbNube.collection('comercios_saas').doc(slug).collection(entidad);
+            const CHUNK_SIZE = 400;
+            let totalSubidos = 0;
+            try {
+                for (let i = 0; i < validos.length; i += CHUNK_SIZE) {
+                    const batch = window.dbNube.batch();
+                    const chunk = validos.slice(i, i + CHUNK_SIZE);
+                    chunk.forEach(it => {
+                        batch.set(subCol.doc(String(it.id)), it, { merge: true });
+                    });
+                    await batch.commit();
+                    totalSubidos += chunk.length;
+                }
+                console.log(`☁️ Lote optimizado ${entidad.toUpperCase()}: ${totalSubidos} documento(s) sincronizado(s).`);
+            } catch (err) {
+                console.warn(`Aviso sincronización lote (${entidad}):`, err);
+            }
+            return totalSubidos;
+        };
+
                 // -------------------------------------------------------------
         // MOTOR DE SINCRONIZACIÓN EN TIEMPO REAL FIRESTORE (onSnapshot)
         // -------------------------------------------------------------
@@ -3979,7 +4140,7 @@
                         if (data && data.id) ventas.push(data);
                     });
                     window.dbVentas = ventas.sort((a, b) => (b.fechaMs || 0) - (a.fechaMs || 0));
-                    window.tclSafeSetItem(window.getTenantStorageKey('ventas'), JSON.stringify(window.dbVentas));
+                    window.guardarCacheLocalAcotada(window.getTenantStorageKey('ventas'), window.dbVentas, 400);
                     if (typeof window.renderizarHistorialVentas === 'function') window.renderizarHistorialVentas();
                     if (typeof window.actualizarKPIsPanelCliente === 'function') window.actualizarKPIsPanelCliente();
                     console.log(`⚡ [Tiempo Real] Ventas sincronizadas (${ventas.length} notas)`);
@@ -3994,7 +4155,7 @@
                         if (data && data.id) gastos.push(data);
                     });
                     window.dbGastos = gastos.sort((a, b) => (b.fechaMs || 0) - (a.fechaMs || 0));
-                    window.tclSafeSetItem(window.getTenantStorageKey('gastos'), JSON.stringify(window.dbGastos));
+                    window.guardarCacheLocalAcotada(window.getTenantStorageKey('gastos'), window.dbGastos, 400);
                     if (typeof window.actualizarKPIsPanelCliente === 'function') window.actualizarKPIsPanelCliente();
                     console.log(`⚡ [Tiempo Real] Gastos sincronizados (${gastos.length} egresos)`);
                 }, (err) => console.warn("Aviso listener gastos:", err));
@@ -4008,7 +4169,7 @@
                         if (data && data.id) compras.push(data);
                     });
                     window.dbProveedores = compras.sort((a, b) => (b.fechaMs || 0) - (a.fechaMs || 0));
-                    window.tclSafeSetItem(window.getTenantStorageKey('proveedores'), JSON.stringify(window.dbProveedores));
+                    window.guardarCacheLocalAcotada(window.getTenantStorageKey('proveedores'), window.dbProveedores, 300);
                     const badgeComp = document.getElementById('badge-cnt-compras-hist');
                     if (badgeComp) badgeComp.innerText = window.dbProveedores.length;
                     if (typeof window.renderizarHistorialComprasProv === 'function') window.renderizarHistorialComprasProv();
@@ -4024,7 +4185,7 @@
                         if (data) cierres.push(data);
                     });
                     window.dbCierres = cierres.sort((a, b) => (b.timestamp || b.fechaMs || 0) - (a.timestamp || a.fechaMs || 0));
-                    window.tclSafeSetItem(window.getTenantStorageKey('cierres'), JSON.stringify(window.dbCierres));
+                    window.guardarCacheLocalAcotada(window.getTenantStorageKey('cierres'), window.dbCierres, 200);
                     console.log(`⚡ [Tiempo Real] Cierres sincronizados (${cierres.length} registros)`);
                 }, (err) => console.warn("Aviso listener cierres:", err));
                 window.listenersFirestoreActivos.push(unsubCierres);
@@ -4099,6 +4260,21 @@
                         }
                         if (typeof window.actualizarVisualResenaComercio === 'function') {
                             window.actualizarVisualResenaComercio();
+                        }
+                        if (typeof window.actualizarBadgeEmpleadosPanel === 'function') {
+                            window.actualizarBadgeEmpleadosPanel();
+                        }
+                        if (!window.esMasterLogueado && window.empleadoActivoSesion) {
+                            const empsLive = Array.isArray(window.clienteActivoSesion.empleados) ? window.clienteActivoSesion.empleados : [];
+                            const empLive = empsLive.find(e => e && (e.id === window.empleadoActivoSesion.id || (e.user && e.user.toLowerCase() === (window.empleadoActivoSesion.user || '').toLowerCase())));
+                            if (!empLive || empLive.activo === false) {
+                                window.cerrarSesionCompleta();
+                                alert("🔒 Tu acceso de empleado ha sido pausado o desactivado por el dueño del comercio.");
+                                return;
+                            }
+                            window.empleadoActivoSesion = empLive;
+                            window.cajeroActual = (empLive.nombre || empLive.user || '').toUpperCase();
+                            if (typeof window.aplicarPermisosEmpleadoUI === 'function') window.aplicarPermisosEmpleadoUI();
                         }
                         if (!window.esMasterLogueado) {
                             const vigLive = window.comprobarVigenciaComercio(window.clienteActivoSesion);
@@ -4482,6 +4658,7 @@ Ingrese monto abonado ($ USD):`, saldoActual.toFixed(2))) || 0;
 
         window.esMasterLogueado = false;
         window.clienteActivoSesion = null;
+        window.empleadoActivoSesion = null;
         window.diasSuscripcionSeleccionados = 180;
         window.contadorErroresConsola = 0;
         window.tipoVistaModalActual = 'ACTIVOS';
@@ -5059,11 +5236,13 @@ Ingrese monto abonado ($ USD):`, saldoActual.toFixed(2))) || 0;
         };
 
         window.abrirSubmodalEdicion = function(id) {
+            if (typeof window.exigirPermiso === 'function' && !window.exigirPermiso('editarInv', 'Editar Productos')) return;
             const prod = window.dbInventario.find(p => p.id === id);
             if (!prod) return;
             const inpRespSub = document.getElementById('sub-input-responsable');
             if (inpRespSub) {
                 inpRespSub.value = (document.getElementById('pos-input-cajero')?.value || window.cajeroActual || '').trim().toUpperCase();
+                if (typeof window.bloquearResponsableSiEmpleado === 'function') window.bloquearResponsableSiEmpleado('sub-input-responsable');
             }
 
             const monOrig = prod.monedaOriginal || 'USD';
@@ -5149,13 +5328,24 @@ Ingrese monto abonado ($ USD):`, saldoActual.toFixed(2))) || 0;
         };
 
         window.eliminarProductoInventario = async function(id) {
-            const responsableElim = ((document.getElementById('pos-input-cajero')?.value || window.cajeroActual || '')).trim().toUpperCase();
+            if (typeof window.exigirPermiso === 'function' && !window.exigirPermiso('editarInv', 'Eliminar Productos')) return;
+            let responsableElim = ((document.getElementById('pos-input-cajero')?.value || window.cajeroActual || '')).trim().toUpperCase();
             if (!responsableElim) {
-                alert("⚠️ Debe estar registrado el nombre del responsable / cajero para eliminar un producto del inventario.");
-                return;
+                const entradaResp = prompt("✍️ Escribe tu nombre (responsable) para autorizar la eliminación de este producto:");
+                if (entradaResp === null) return;
+                responsableElim = entradaResp.trim().toUpperCase();
+                if (!responsableElim) {
+                    alert("⚠️ Debes indicar el nombre del responsable para eliminar un producto.");
+                    return;
+                }
+                window.cajeroActual = responsableElim;
+                try { sessionStorage.setItem("tcl_cajero_turno", responsableElim); } catch(e) {}
+                const inpCaj = document.getElementById('pos-input-cajero');
+                if (inpCaj && !inpCaj.value.trim()) inpCaj.value = responsableElim;
             }
-            if (!confirm(`⚠️ ¿Desea eliminar este producto definitivamente del inventario?
-Responsable: ${responsableElim}`)) return;
+            const prodObj = (window.dbInventario || []).find(p => p.id === id);
+            const nomProdElim = prodObj ? prodObj.nombre : 'este producto';
+            if (!confirm(`⚠️ ¿Desea eliminar definitivamente "${nomProdElim}" del inventario?\nResponsable: ${responsableElim}`)) return;
             const slug = (window.clienteActivoSesion && (window.clienteActivoSesion.slug || window.clienteActivoSesion.user)) ? (window.clienteActivoSesion.slug || window.clienteActivoSesion.user).toLowerCase().trim() : 'demo';
 
             // 1. Borrado atómico directo en Firebase Firestore
@@ -5879,6 +6069,10 @@ Clave: ${nuevaPass}`);
         };
 
         window.abrirModalCambioClaveCliente = function() {
+            if (window.empleadoActivoSesion && !window.esMasterLogueado) {
+                alert("🔒 Solo el dueño del comercio puede cambiar la clave principal de acceso.");
+                return;
+            }
             document.getElementById('client-pass-current').value = '';
             document.getElementById('client-pass-new').value = '';
             document.getElementById('modal-cambio-clave-cliente').classList.remove('hidden');
@@ -6099,6 +6293,7 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
                     window.mostrarMensajeCuentaBloqueada(checkVig.motivo, checkVig.esDemo);
                     return;
                 }
+                window.empleadoActivoSesion = null;
                 window.clienteActivoSesion = encontrado;
                 window.tclSafeSetItem('tcl_sesion_persistente_2026', JSON.stringify({ tipo: 'CLIENTE', slug: (encontrado.slug || encontrado.user || '').toLowerCase().trim() }));
                 window.setUltimaActividadTimestamp();
@@ -6111,6 +6306,43 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
                     window.abrirPanelClientePrivadoDirecto();
                 }
                 return;
+            }
+
+            // Si no es usuario titular, verificar si es un Empleado autorizado de algún comercio
+            if (typeof window.autenticarEmpleadoEnComercios === 'function') {
+                const resEmp = await window.autenticarEmpleadoEnComercios(usr, pass, passHash);
+                if (resEmp && resEmp.bloqueado) {
+                    alert("🔒 " + resEmp.motivo);
+                    return;
+                }
+                if (resEmp && resEmp.cliente && resEmp.empleado) {
+                    const checkVigEmp = window.comprobarVigenciaComercio(resEmp.cliente);
+                    if (!checkVigEmp.valido) {
+                        window.mostrarMensajeCuentaBloqueada(checkVigEmp.motivo, checkVigEmp.esDemo);
+                        return;
+                    }
+                    if (!resEmp.cliente.contratoAceptado) {
+                        alert("⚠️ El dueño del comercio debe ingresar primero con su usuario principal para activar la licencia.");
+                        return;
+                    }
+                    window.esMasterLogueado = false;
+                    window.clienteActivoSesion = resEmp.cliente;
+                    window.empleadoActivoSesion = resEmp.empleado;
+                    window.cajeroActual = (resEmp.empleado.nombre || resEmp.empleado.user || '').toUpperCase();
+                    try { sessionStorage.setItem("tcl_cajero_turno", window.cajeroActual); } catch (e) {}
+                    window.tclSafeSetItem('tcl_sesion_persistente_2026', JSON.stringify({
+                        tipo: 'CLIENTE',
+                        slug: (resEmp.cliente.slug || resEmp.cliente.user || '').toLowerCase().trim(),
+                        empleadoId: resEmp.empleado.id,
+                        empleadoUser: (resEmp.empleado.user || '').toLowerCase().trim()
+                    }));
+                    window.setUltimaActividadTimestamp();
+                    window.cargarDatosDelComercioActivo();
+                    document.getElementById('vista-login').classList.add('hidden');
+                    document.getElementById('bottom-bar-gerencial').classList.add('hidden');
+                    window.abrirPanelClientePrivadoDirecto();
+                    return;
+                }
             }
 
             alert("⚠️ Credenciales inválidas.");
@@ -6166,6 +6398,7 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
                     window.mostrarMensajeCuentaBloqueada(checkVigCli.motivo, checkVigCli.esDemo);
                     return;
                 }
+                window.empleadoActivoSesion = null;
                 window.clienteActivoSesion = cliente;
                 window.tclSafeSetItem('tcl_sesion_persistente_2026', JSON.stringify({ tipo: 'CLIENTE', slug: (cliente.slug || cliente.user || '').toLowerCase().trim() }));
                 window.setUltimaActividadTimestamp();
@@ -6178,6 +6411,41 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
                     window.abrirPanelClientePrivadoDirecto();
                 }
             } else {
+                if (typeof window.autenticarEmpleadoEnComercios === 'function') {
+                    const resEmpG = await window.autenticarEmpleadoEnComercios(userIngresado, passIngresada, passHashIngresada);
+                    if (resEmpG && resEmpG.bloqueado) {
+                        alert("🔒 " + resEmpG.motivo);
+                        return;
+                    }
+                    if (resEmpG && resEmpG.cliente && resEmpG.empleado) {
+                        const checkVigEG = window.comprobarVigenciaComercio(resEmpG.cliente);
+                        if (!checkVigEG.valido) {
+                            window.mostrarMensajeCuentaBloqueada(checkVigEG.motivo, checkVigEG.esDemo);
+                            return;
+                        }
+                        if (!resEmpG.cliente.contratoAceptado) {
+                            alert("⚠️ El dueño del comercio debe ingresar primero con su usuario principal para activar la licencia.");
+                            return;
+                        }
+                        window.esMasterLogueado = false;
+                        window.clienteActivoSesion = resEmpG.cliente;
+                        window.empleadoActivoSesion = resEmpG.empleado;
+                        window.cajeroActual = (resEmpG.empleado.nombre || resEmpG.empleado.user || '').toUpperCase();
+                        try { sessionStorage.setItem("tcl_cajero_turno", window.cajeroActual); } catch (e) {}
+                        window.tclSafeSetItem('tcl_sesion_persistente_2026', JSON.stringify({
+                            tipo: 'CLIENTE',
+                            slug: (resEmpG.cliente.slug || resEmpG.cliente.user || '').toLowerCase().trim(),
+                            empleadoId: resEmpG.empleado.id,
+                            empleadoUser: (resEmpG.empleado.user || '').toLowerCase().trim()
+                        }));
+                        window.setUltimaActividadTimestamp();
+                        window.cargarDatosDelComercioActivo();
+                        document.getElementById('modal-auth-panel-privado').classList.add('hidden');
+                        document.getElementById('bottom-bar-gerencial').classList.add('hidden');
+                        window.abrirPanelClientePrivadoDirecto();
+                        return;
+                    }
+                }
                 alert("⚠️ Usuario ID o Contraseña incorrectos.");
             }
         };
@@ -6194,6 +6462,12 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
             if (bfc) { bfc.classList.add('hidden'); bfc.style.display = 'none'; }
             window.esMasterLogueado = false;
             window.clienteActivoSesion = null;
+            window.empleadoActivoSesion = null;
+            window.cajeroActual = '';
+            try { sessionStorage.removeItem("tcl_cajero_turno"); } catch (e) {}
+            if (typeof window.restaurarInputsResponsableDesbloqueados === 'function') {
+                window.restaurarInputsResponsableDesbloqueados();
+            }
             window.dbInventario = [];
             window.dbVentas = [];
             window.dbGastos = [];
@@ -6229,6 +6503,7 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
 
         window.regresarAlPanelMaster = function() {
             if (!window.esMasterLogueado) return;
+            window.empleadoActivoSesion = null;
             window.activarVistaPrincipal('vista-master-admin');
             if (typeof window.aplicarTasasMasterAInputs === 'function') window.aplicarTasasMasterAInputs();
             if (typeof window.recalcularTarifasSaasModal === 'function') window.recalcularTarifasSaasModal();
@@ -6599,10 +6874,16 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
             }
             window.actualizarBadgeTotalInventario();
             window.actualizarKPIsPanelCliente();
+            if (typeof window.actualizarBadgeEmpleadosPanel === 'function') {
+                window.actualizarBadgeEmpleadosPanel();
+            }
+            if (typeof window.aplicarPermisosEmpleadoUI === 'function') {
+                window.aplicarPermisosEmpleadoUI();
+            }
 
             // Disparo automático de Apertura de Turno, Tasas del Día, Verificación de Cierre y Fondo de Caja Chica al ingresar al Panel
             setTimeout(() => {
-                if (typeof window.verificarTasaAperturaDia === 'function') {
+                if (typeof window.verificarTasaAperturaDia === 'function' && (!window.empleadoActivoSesion || window.tienePermiso('tasa'))) {
                     window.verificarTasaAperturaDia();
                 }
                 if (typeof window.verificarNovedadesSistemaCliente === 'function') {
@@ -6759,10 +7040,16 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
 
         window._presupuestoOrigenPOSId = '';
         window.abrirModuloPOS = function() {
+            if (typeof window.exigirPermiso === 'function' && !window.exigirPermiso('pos', 'Facturación POS')) return;
             window._presupuestoOrigenPOSId = '';
             window.mostrarAnimacionConexionServidor("Conectando al Servidor", () => {
-                if (!window.cajeroActual) window.cajeroActual = sessionStorage.getItem("tcl_cajero_turno") || "";
+                if (window.empleadoActivoSesion && window.empleadoActivoSesion.nombre) {
+                    window.cajeroActual = window.empleadoActivoSesion.nombre.toUpperCase();
+                } else if (!window.cajeroActual) {
+                    window.cajeroActual = sessionStorage.getItem("tcl_cajero_turno") || "";
+                }
                 if (window.cajeroActual && document.getElementById('pos-input-cajero')) document.getElementById('pos-input-cajero').value = window.cajeroActual;
+                if (typeof window.bloquearResponsableSiEmpleado === 'function') window.bloquearResponsableSiEmpleado('pos-input-cajero');
                 window.carritoPOS = [];
                 window.desgloseMixto = null;
                 document.getElementById('pos-busqueda-input').value = '';
@@ -6776,6 +7063,7 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
                 window.activarVistaPrincipal('vista-pos-fullscreen');
                 const bbg = document.getElementById('bottom-bar-gerencial');
                 if (bbg) { bbg.classList.remove('hidden'); bbg.style.removeProperty('display'); } // VISIBLE SOLO EN POS
+                if (typeof window.aplicarPermisosEmpleadoUI === 'function') window.aplicarPermisosEmpleadoUI();
                 
                 window.seleccionarMonedaCargaPOS('USD');
                 window.seleccionarMonedaPagoVuelto('USD');
@@ -6796,7 +7084,8 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
                 const hoyStrCheck = window.obtenerFechaLocalISO();
                 const slugCheck = (window.clienteActivoSesion && (window.clienteActivoSesion.slug || window.clienteActivoSesion.user)) ? (window.clienteActivoSesion.slug || window.clienteActivoSesion.user).toLowerCase().trim() : 'demo';
                 const fijadaCheck = localStorage.getItem(`tcl_tenant_${slugCheck}_tasa_fijada_fecha`);
-                if (fijadaCheck !== hoyStrCheck) {
+                const puedeFijarTasa = (typeof window.tienePermiso === 'function') ? window.tienePermiso('tasa') : true;
+                if (fijadaCheck !== hoyStrCheck && puedeFijarTasa) {
                     window._abrirSelectorMonedaTrasApertura = true;
                     window.verificarTasaAperturaDia();
                 } else {
@@ -6895,6 +7184,7 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
         // CONTROL DEDICADO DE FIADOS Y ABONOS (ACCESO ESTILO TREINTA)
         // -------------------------------------------------------------
         window.abrirModalFiadosYAbonos = function() {
+            if (typeof window.exigirPermiso === 'function' && !window.exigirPermiso('fiados', 'Fiados y Abonos')) return;
             const inp = document.getElementById('busqueda-fiados-input');
             if (inp) inp.value = '';
             window.renderizarListaFiadosYAbonos();
@@ -7714,12 +8004,18 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
         };
 
         window.filtrarCategoriaPOS = function(cat) {
+            window.limiteItemsPOSRender = 40;
             if (cat === 'TODOS' && window.categoriaActivaPOS === 'TODOS') {
                 window.categoriaActivaPOS = '';
             } else {
                 window.categoriaActivaPOS = cat;
             }
             window.renderizarBarraCategoriasPOS();
+            window.renderizarInventarioPOS();
+        };
+
+        window.verMasProductosPOS = function() {
+            window.limiteItemsPOSRender = (window.limiteItemsPOSRender || 40) + 40;
             window.renderizarInventarioPOS();
         };
 
@@ -7811,7 +8107,13 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
                 return;
             }
 
-            container.innerHTML = filtrados.map(p => {
+            if (!window.limiteItemsPOSRender || window.limiteItemsPOSRender < 40) {
+                window.limiteItemsPOSRender = 40;
+            }
+            const visiblesPOS = filtrados.slice(0, window.limiteItemsPOSRender);
+            const restantesPOS = Math.max(0, filtrados.length - visiblesPOS.length);
+
+            const htmlCardsPOS = visiblesPOS.map(p => {
                 const pfPos = window.obtenerPreciosFijosProducto(p);
                 const ventaUSD = pfPos.usd;
                 let precioDisplay = `$${ventaUSD.toFixed(2)} USD`;
@@ -7861,6 +8163,16 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
                     </div>
                 `;
             }).join('');
+
+            const btnMasPOS = restantesPOS > 0
+                ? `<div class="col-span-1 sm:col-span-2 md:col-span-3 pt-1">
+                        <button type="button" onclick="window.verMasProductosPOS()" class="w-full bg-slate-900 hover:bg-slate-800 text-amber-300 font-black py-2.5 px-4 rounded-xl text-[10.5px] uppercase tracking-wide shadow-sm active:scale-95 transition-all">
+                            ⬇️ Mostrar más productos (${restantesPOS} restantes de ${filtrados.length})
+                        </button>
+                   </div>`
+                : '';
+
+            container.innerHTML = htmlCardsPOS + btnMasPOS;
         };
 
         window.solicitarCantidadPOS = function(id, nombre, stock, unidad = 'UND') {
@@ -8284,24 +8596,43 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
         };
 
         window.abrirModuloHistorialVentas = function() {
+            if (typeof window.tienePermiso === 'function' && !window.tienePermiso('pos') && !window.tienePermiso('reporteZ') && !window.tienePermiso('anularEliminar')) {
+                alert('🔒 Acceso restringido: Tu usuario no tiene permiso para consultar el Historial de Notas.');
+                return;
+            }
             document.getElementById('busqueda-historial-input').value = '';
+            window.limiteItemsHistorialRender = 40;
             window.renderizarHistorialVentas();
             document.getElementById('modal-historial-ventas').classList.remove('hidden');
+        };
+
+        window.verMasNotasHistorial = function() {
+            window.limiteItemsHistorialRender = (window.limiteItemsHistorialRender || 40) + 40;
+            window.renderizarHistorialVentas();
         };
 
         window.renderizarHistorialVentas = function() {
             const container = document.getElementById('contenedor-lista-ventas');
             const busq = document.getElementById('busqueda-historial-input').value.toLowerCase().trim();
             
-            const filtrados = window.dbVentas.filter(n => 
-                !busq || n.correlativo.includes(busq) || n.cajero.toLowerCase().includes(busq) || n.cliente.toLowerCase().includes(busq)
+            const filtrados = (window.dbVentas || []).filter(n => 
+                !busq ||
+                String(n.correlativo || '').toLowerCase().includes(busq) ||
+                String(n.cajero || '').toLowerCase().includes(busq) ||
+                String(n.cliente || '').toLowerCase().includes(busq)
             );
 
             if (filtrados.length === 0) {
                 container.innerHTML = `<div class="text-center text-slate-400 py-8 font-bold text-xs uppercase">No hay notas registradas.</div>`; return;
             }
 
-            container.innerHTML = filtrados.map(n => {
+            if (!window.limiteItemsHistorialRender || window.limiteItemsHistorialRender < 40) {
+                window.limiteItemsHistorialRender = 40;
+            }
+            const visiblesHist = filtrados.slice(0, window.limiteItemsHistorialRender);
+            const restantesHist = Math.max(0, filtrados.length - visiblesHist.length);
+
+            const htmlNotas = visiblesHist.map(n => {
                 const isAnulada = n.estado === 'ANULADA';
                 const d = new Date(n.fechaMs);
                 const hrs = `${d.getDate()}/${d.getMonth()+1} ${d.getHours()}:${d.getMinutes().toString().padStart(2,'0')}`;
@@ -8326,6 +8657,16 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
                     </div>
                 `;
             }).join('');
+
+            const btnMasHist = restantesHist > 0
+                ? `<div class="pt-2">
+                        <button type="button" onclick="window.verMasNotasHistorial()" class="w-full bg-slate-900 hover:bg-slate-800 text-amber-300 font-black py-3 px-4 rounded-xl text-[10.5px] uppercase tracking-wide shadow-sm active:scale-95 transition-all">
+                            ⬇️ Cargar más notas (${restantesHist} restantes de ${filtrados.length})
+                        </button>
+                   </div>`
+                : '';
+
+            container.innerHTML = htmlNotas + btnMasHist;
         };
 
         window.gestionarNotaSubmodal = function(id) {
@@ -8336,7 +8677,8 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
             document.getElementById('lbl-gestion-nota-id').innerText = `#${n.correlativo}`;
 
             const btnAnular = document.getElementById('btn-anular-nota');
-            if (n.estado === 'ANULADA') { btnAnular.classList.add('hidden'); } else { btnAnular.classList.remove('hidden'); }
+            const puedeAnular = (typeof window.tienePermiso === 'function') ? window.tienePermiso('anularEliminar') : true;
+            if (n.estado === 'ANULADA' || !puedeAnular) { btnAnular.classList.add('hidden'); } else { btnAnular.classList.remove('hidden'); }
 
             const btnBorrar = document.getElementById('btn-borrar-master');
             if (window.esMasterLogueado) { btnBorrar.classList.remove('hidden'); } else { btnBorrar.classList.add('hidden'); }
@@ -8498,6 +8840,7 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
         };
 
         window.anularNotaInventario = function() {
+            if (typeof window.exigirPermiso === 'function' && !window.exigirPermiso('anularEliminar', 'Anular Notas')) return;
             const id = document.getElementById('gestion-nota-real-id').value;
             const n = window.dbVentas.find(x => x.id === id);
             if (!n) return;
@@ -9903,7 +10246,7 @@ Las conversiones a Pesos (COP) y Bolívares (Bs) se sincronizaron con la tasa de
             }
         };
 
-        window.guardarInventarioEnStorage = function(omitirNube = false) {
+        window.guardarInventarioEnStorage = function(forzarSyncTotalNube = false) {
             const key = window.getTenantStorageKey('inventario');
             const ligero = (window.dbInventario || []).map(p => ({ ...p, foto: '', fotos: [] }));
             try {
@@ -9912,36 +10255,35 @@ Las conversiones a Pesos (COP) y Bolívares (Bs) se sincronizaron con la tasa de
                 console.warn("Aviso caché local ligera:", e);
             }
             window.actualizarBadgeTotalInventario();
-            
-            // Si hay conexión a Firestore, guardar producto por producto (para evitar sobreescribir la colección y borrar los existentes)
-            if (!omitirNube && window.dbNube && window.clienteActivoSesion) {
-                const slug = (window.clienteActivoSesion.slug || window.clienteActivoSesion.user || 'demo').toLowerCase().trim();
-                const tenantBase = window.dbNube.collection('comercios_saas').doc(slug);
-                const subCol = tenantBase.collection('inventario');
-                
-                // Subir cada producto atómicamente
-                (window.dbInventario || []).forEach(prod => {
-                    if (prod && prod.id) {
-                        try { subCol.doc(prod.id).set(prod, { merge: true }); } catch(errFs) {}
-                    }
-                });
+            // Optimización crítica Firebase: cada operación sincroniza SOLO el documento afectado.
+            // La sincronización completa únicamente se ejecuta al restaurar una copia de respaldo.
+            if (forzarSyncTotalNube === true && typeof window.sincronizarTenantConFirebase === 'function') {
+                window.sincronizarTenantConFirebase('inventario');
             }
         };
-        window.guardarVentasEnStorage = function() { 
-            window.tclSafeSetItem(window.getTenantStorageKey('ventas'), JSON.stringify(window.dbVentas));
-            if (typeof window.sincronizarTenantConFirebase === 'function') window.sincronizarTenantConFirebase('ventas');
+        window.guardarVentasEnStorage = function(forzarSyncTotalNube = false) { 
+            window.guardarCacheLocalAcotada(window.getTenantStorageKey('ventas'), window.dbVentas, 400);
+            if (forzarSyncTotalNube === true && typeof window.sincronizarTenantConFirebase === 'function') {
+                window.sincronizarTenantConFirebase('ventas');
+            }
         };
-        window.guardarGastosEnStorage = function() { 
-            window.tclSafeSetItem(window.getTenantStorageKey('gastos'), JSON.stringify(window.dbGastos));
-            if (typeof window.sincronizarTenantConFirebase === 'function') window.sincronizarTenantConFirebase('gastos');
+        window.guardarGastosEnStorage = function(forzarSyncTotalNube = false) { 
+            window.guardarCacheLocalAcotada(window.getTenantStorageKey('gastos'), window.dbGastos, 400);
+            if (forzarSyncTotalNube === true && typeof window.sincronizarTenantConFirebase === 'function') {
+                window.sincronizarTenantConFirebase('gastos');
+            }
         };
-        window.guardarProveedoresEnStorage = function() { 
-            window.tclSafeSetItem(window.getTenantStorageKey('proveedores'), JSON.stringify(window.dbProveedores));
-            if (typeof window.sincronizarTenantConFirebase === 'function') window.sincronizarTenantConFirebase('proveedores');
+        window.guardarProveedoresEnStorage = function(forzarSyncTotalNube = false) { 
+            window.guardarCacheLocalAcotada(window.getTenantStorageKey('proveedores'), window.dbProveedores, 300);
+            if (forzarSyncTotalNube === true && typeof window.sincronizarTenantConFirebase === 'function') {
+                window.sincronizarTenantConFirebase('proveedores');
+            }
         };
-        window.guardarCierresEnStorage = function() { 
-            window.tclSafeSetItem(window.getTenantStorageKey('cierres'), JSON.stringify(window.dbCierres));
-            if (typeof window.sincronizarTenantConFirebase === 'function') window.sincronizarTenantConFirebase('cierres');
+        window.guardarCierresEnStorage = function(forzarSyncTotalNube = false) { 
+            window.guardarCacheLocalAcotada(window.getTenantStorageKey('cierres'), window.dbCierres, 200);
+            if (forzarSyncTotalNube === true && typeof window.sincronizarTenantConFirebase === 'function') {
+                window.sincronizarTenantConFirebase('cierres');
+            }
         };
 
         // Compatibilidad retroactiva
@@ -10868,6 +11210,7 @@ $${(item.precioUSD * item.cant).toFixed(2)} USD
                                 <p class="text-[10.5px] text-slate-600 leading-snug break-words whitespace-pre-line">${window.escapeHTML(p.desc || 'Sin descripción')}</p>
                             </div>
                         </div>
+                        ${(typeof window.tienePermiso !== 'function' || window.tienePermiso('costosGanancias')) ? `
                         <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 grid grid-cols-3 gap-1.5 text-center font-mono text-[10px]">
                             <div class="min-w-0 border-r border-slate-200/70 pr-1">
                                 <span class="text-slate-400 font-bold block">P. Costo</span>
@@ -10888,7 +11231,14 @@ $${(item.precioUSD * item.cant).toFixed(2)} USD
                                 <span class="text-[8px] text-slate-400 font-bold block truncate">${margenRef2}</span>
                             </div>
                         </div>
-                        ${esServicio ? `
+                        ` : `
+                        <div class="bg-blue-50/70 p-2.5 rounded-xl border border-blue-200 text-center font-mono text-[10px]">
+                            <span class="text-blue-800 font-black uppercase text-[9px] block">Precio de Venta al Público</span>
+                            <span class="text-blue-700 font-black text-sm block">${ventaTxt}</span>
+                            <span class="text-[9px] text-slate-600 font-bold block">${ventaRef1} | ${ventaRef2}</span>
+                        </div>
+                        `}
+                        ${(typeof window.tienePermiso !== 'function' || window.tienePermiso('editarInv')) ? (esServicio ? `
                         <div class="grid grid-cols-2 gap-1.5 pt-1">
                             <button onclick="window.abrirSubmodalEdicion('${p.id}')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-black py-2 rounded-xl text-[9.5px] flex items-center justify-center gap-1"><i class="fa-solid fa-pen text-[9px]"></i> Editar</button>
                             <button onclick="window.eliminarProductoInventario('${p.id}')" class="bg-red-100 hover:bg-red-200 text-red-700 font-black py-2 rounded-xl text-[9.5px] flex items-center justify-center gap-1"><i class="fa-solid fa-trash text-[9px]"></i> Eliminar</button>
@@ -10901,7 +11251,7 @@ $${(item.precioUSD * item.cant).toFixed(2)} USD
                             <button onclick="window.abrirSubmodalEdicion('${p.id}')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-black py-2 px-1.5 rounded-xl text-[9px] whitespace-nowrap flex items-center justify-center gap-1"><i class="fa-solid fa-pen text-[9px] shrink-0"></i> <span>Editar</span></button>
                             <button onclick="window.eliminarProductoInventario('${p.id}')" class="col-span-2 sm:col-span-2 bg-red-100 hover:bg-red-200 text-red-700 font-black py-2 px-1.5 rounded-xl text-[9px] whitespace-nowrap flex items-center justify-center gap-1"><i class="fa-solid fa-trash text-[9px] shrink-0"></i> <span>Eliminar</span></button>
                         </div>
-                        `}
+                        `) : ''}
                     </div>
                 `;
             }).join('') + btnMostrarMasInvHtml;
@@ -10954,6 +11304,7 @@ $${(item.precioUSD * item.cant).toFixed(2)} USD
         };
 
         window.abrirModalAjusteInventario = function(modoInicial = 'MENU') {
+            if (typeof window.exigirPermiso === 'function' && !window.exigirPermiso('editarInv', 'Ajuste de Inventario')) return;
             const modal = document.getElementById('modal-ajuste-inventario-2mod');
             if (!modal) return;
             window.carritoDescargaInv = [];
@@ -10961,6 +11312,7 @@ $${(item.precioUSD * item.cant).toFixed(2)} USD
             const inpBusq = document.getElementById('aj2-input-busqueda');
             const inpMot = document.getElementById('aj2-input-motivo');
             if (inpResp) inpResp.value = (document.getElementById('pos-input-cajero')?.value || window.cajeroActual || '').trim().toUpperCase();
+            if (typeof window.bloquearResponsableSiEmpleado === 'function') window.bloquearResponsableSiEmpleado('aj2-input-responsable');
             if (inpBusq) inpBusq.value = '';
             if (inpMot) inpMot.value = '';
             window.renderizarCarritoDescargaInv();
@@ -11184,6 +11536,12 @@ $${(item.precioUSD * item.cant).toFixed(2)} USD
         };
 
         window.abrirModalInventarioCompleto = function() {
+            if (typeof window.tienePermiso === 'function' && !window.tienePermiso('verInv') && !window.tienePermiso('editarInv')) {
+                alert('🔒 Acceso restringido: Tu usuario no tiene permiso para ver el Inventario.');
+                return;
+            }
+            if (typeof window.aplicarPermisosEmpleadoUI === 'function') window.aplicarPermisosEmpleadoUI();
+            if (typeof window.bloquearResponsableSiEmpleado === 'function') window.bloquearResponsableSiEmpleado('inv-input-responsable');
             document.getElementById('busqueda-inventario-input').value = '';
             window.filtroStockInventarioActual = 'TODOS';
             const bTodos = document.getElementById('btn-filtro-inv-todos');
@@ -12284,9 +12642,9 @@ Se borraron ventas, compras, gastos, fiados, abonos, apartados, cotizaciones y c
                     ${datos.totalAbonosDiaUSD > 0 ? `<p style="margin: 1px 0;"><strong>• INCLUYE ABONOS HOY (${datos.abonosDia.length}):</strong> ${f3(datos.totalAbonosDiaUSD)}</p>` : ''}
                     ${datos.totalSaldoFiadoHoyUSD > 0 ? `<p style="margin: 1px 0;"><strong>⏳ FIADO AÚN POR COBRAR:</strong> ${f3(datos.totalSaldoFiadoHoyUSD)}</p>` : ''}
                     <div style="border-top: 1px dashed #000; border-bottom: 1px dashed #000; padding: 3px 0; margin: 4px 0;">
-                        <p style="margin: 1px 0;"><strong>2. REPONER MERCANCÍA:</strong> ${f3(datos.costoReposicionUSD || 0)}</p>
-                        <p style="margin: 1px 0;"><strong>3. GASTOS OPERATIVOS:</strong> ${f3(datos.totalGastosUSD, '-')}</p>
-                        <p style="margin: 2px 0 0 0; font-weight: 900; font-size: 9.5px;">4. GANANCIA LIBRE: ${f3(datos.gananciaLibreUSD || 0)}</p>
+                        ${(typeof window.tienePermiso !== 'function' || window.tienePermiso('costosGanancias')) ? `<p style="margin: 1px 0;"><strong>2. REPONER MERCANCÍA:</strong> ${f3(datos.costoReposicionUSD || 0)}</p>` : ''}
+                        <p style="margin: 1px 0;"><strong>GASTOS OPERATIVOS:</strong> ${f3(datos.totalGastosUSD, '-')}</p>
+                        ${(typeof window.tienePermiso !== 'function' || window.tienePermiso('costosGanancias')) ? `<p style="margin: 2px 0 0 0; font-weight: 900; font-size: 9.5px;">4. GANANCIA LIBRE: ${f3(datos.gananciaLibreUSD || 0)}</p>` : ''}
                     </div>
                     <p style="margin: 1px 0;"><strong>EFECTIVO EN GAVETA:</strong> ${f3(datos.efectivoEsperadoGaveta || 0)}</p>
                     `;
@@ -12371,6 +12729,9 @@ Se borraron ventas, compras, gastos, fiados, abonos, apartados, cotizaciones y c
             };
             window.dbCierres.unshift(registro);
             window.guardarCierresEnStorage();
+            if (typeof window.sincronizarTenantConFirebase === 'function') {
+                window.sincronizarTenantConFirebase('cierres', registro);
+            }
 
             const totalCOP = window.calcularPesosDesdeUSD(datos.totalVentasUSD);
             const totalBs = window.calcularBsDesdeUSD(datos.totalVentasUSD);
@@ -12396,9 +12757,13 @@ Se borraron ventas, compras, gastos, fiados, abonos, apartados, cotizaciones y c
                 if (datos.totalSaldoFiadoHoyUSD > 0) {
                     msj += `• ⏳ *Fiados Aún por Cobrar (No entra en caja):* ${fmt3WA(datos.totalSaldoFiadoHoyUSD)}\n`;
                 }
-                msj += `• 📦 *Reponer Mercancía:* ${fmt3WA(datos.costoReposicionUSD || 0)}\n`;
+                if (typeof window.tienePermiso !== 'function' || window.tienePermiso('costosGanancias')) {
+                    msj += `• 📦 *Reponer Mercancía:* ${fmt3WA(datos.costoReposicionUSD || 0)}\n`;
+                }
                 msj += `• 📉 *Gastos del Día:* -${fmt3WA(datos.totalGastosUSD)}\n`;
-                msj += `• 💎 *GANANCIA LIBRE:* ${fmt3WA(datos.gananciaLibreUSD || 0)}\n`;
+                if (typeof window.tienePermiso !== 'function' || window.tienePermiso('costosGanancias')) {
+                    msj += `• 💎 *GANANCIA LIBRE:* ${fmt3WA(datos.gananciaLibreUSD || 0)}\n`;
+                }
                 msj += `• 🗄️ *Efectivo Esperado en Gaveta:* ${fmt3WA(datos.efectivoEsperadoGaveta || 0)}\n`;
                 if (datos.arqueoMonedas) {
                     msj += `------------------------------------\n`;
@@ -12432,6 +12797,7 @@ Se borraron ventas, compras, gastos, fiados, abonos, apartados, cotizaciones y c
             alert(`🔒 ¡Cierre Diario de Caja archivado en Bóveda Cierres!\n\nLa pantalla del Cierre del Día quedó en CERO (0) lista para nuevas operaciones.`);
         };
 window.abrirModalReporteZ = function() {
+            if (typeof window.exigirPermiso === 'function' && !window.exigirPermiso('reporteZ', 'Cierre del Día (Reporte Z)')) return;
             const hoyStr = window.obtenerFechaLocalISO();
             document.getElementById('filtro-fecha-reporte-z').value = hoyStr;
             window.generarReporteZDia();
@@ -12757,6 +13123,7 @@ window.abrirModalReporteZ = function() {
                             </span>
                             <span class="text-[9px] text-slate-400 font-bold">${ordenHeader}</span>
                         </div>
+                        ${(typeof window.tienePermiso !== 'function' || window.tienePermiso('costosGanancias')) ? `
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center font-mono">
                             <div class="bg-slate-50 p-2 rounded-xl border border-slate-200 space-y-0.5">
                                 <span class="text-[8px] text-slate-500 block font-black uppercase">1. Total Cobrado Hoy</span>
@@ -12775,6 +13142,18 @@ window.abrirModalReporteZ = function() {
                                 ${window.formatearCardTrioMonedas(datos.gananciaLibreUSD, monDomDia, 'text-xs sm:text-sm font-black text-white', 'text-emerald-100')}
                             </div>
                         </div>
+                        ` : `
+                        <div class="grid grid-cols-2 gap-2 text-center font-mono">
+                            <div class="bg-slate-50 p-2 rounded-xl border border-slate-200 space-y-0.5">
+                                <span class="text-[8px] text-slate-500 block font-black uppercase">1. Total Cobrado Hoy</span>
+                                ${window.formatearCardTrioMonedas(datos.recaudoRealHoyUSD, monDomDia, 'text-xs sm:text-sm font-black text-slate-900', 'text-slate-600')}
+                            </div>
+                            <div class="bg-rose-50 p-2 rounded-xl border border-rose-200 space-y-0.5">
+                                <span class="text-[8px] text-rose-800 block font-black uppercase">2. Gastos del Día</span>
+                                ${window.formatearCardTrioMonedas(datos.totalGastosUSD, monDomDia, 'text-xs sm:text-sm font-black text-rose-600', 'text-rose-700', '-')}
+                            </div>
+                        </div>
+                        `}
 
                         ${datos.totalAbonosDiaUSD > 0 ? `
                             <div class="bg-emerald-50 border border-emerald-300 rounded-xl px-2.5 py-2 text-[10px] text-emerald-950 font-sans space-y-1">
@@ -12884,9 +13263,11 @@ window.abrirModalReporteZ = function() {
         };
 
         window.abrirModalGastos = function() {
+            if (typeof window.exigirPermiso === 'function' && !window.exigirPermiso('gastos', 'Registrar Gastos y Salidas')) return;
             window.seleccionarMonedaGasto('USD');
             const inpRespG = document.getElementById('gasto-input-responsable');
             if (inpRespG) inpRespG.value = (document.getElementById('pos-input-cajero')?.value || window.cajeroActual || '').trim().toUpperCase();
+            if (typeof window.bloquearResponsableSiEmpleado === 'function') window.bloquearResponsableSiEmpleado('gasto-input-responsable');
             window.renderizarListaGastos();
             document.getElementById('modal-gastos-egresos').classList.remove('hidden');
         };
@@ -12950,6 +13331,7 @@ window.abrirModalReporteZ = function() {
         };
 
         window.eliminarGastoRegistro = async function(id) {
+            if (typeof window.exigirPermiso === 'function' && !window.exigirPermiso('anularEliminar', 'Eliminar Gastos')) return;
             if (!id) return;
             if (!confirm("⚠️ ¿Desea eliminar este gasto / egreso del registro?")) return;
             window.dbGastos = (window.dbGastos || []).filter(g => g.id !== id);
@@ -12998,7 +13380,7 @@ window.abrirModalReporteZ = function() {
                                 ${detalleMoneda}
                             </div>
                             <button onclick="window.abrirAuditoriaDetallada('GASTO', '${g.id}')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-black px-2 py-1.5 rounded-lg text-[9.5px] uppercase"><i class="fa-solid fa-eye"></i> Ver</button>
-                            <button onclick="window.eliminarGastoRegistro('${g.id}')" class="bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 px-2 py-1.5 rounded-lg text-[9.5px] font-black" title="Eliminar egreso"><i class="fa-solid fa-trash-can"></i></button>
+                            ${(typeof window.tienePermiso !== 'function' || window.tienePermiso('anularEliminar')) ? `<button onclick="window.eliminarGastoRegistro('${g.id}')" class="bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 px-2 py-1.5 rounded-lg text-[9.5px] font-black" title="Eliminar egreso"><i class="fa-solid fa-trash-can"></i></button>` : ''}
                         </div>
                     </div>
                 `;
@@ -13972,27 +14354,27 @@ window.abrirModalReporteZ = function() {
 
                     if (Array.isArray(data.inventario)) {
                         window.dbInventario = data.inventario;
-                        window.guardarInventarioEnStorage();
+                        window.guardarInventarioEnStorage(true);
                     }
 
                     if (Array.isArray(data.ventas)) {
                         window.dbVentas = data.ventas;
-                        window.guardarVentasEnStorage();
+                        window.guardarVentasEnStorage(true);
                     }
 
                     if (Array.isArray(data.gastos)) {
                         window.dbGastos = data.gastos;
-                        window.guardarGastosEnStorage();
+                        window.guardarGastosEnStorage(true);
                     }
 
                     if (Array.isArray(data.proveedores)) {
                         window.dbProveedores = data.proveedores;
-                        window.guardarProveedoresEnStorage();
+                        window.guardarProveedoresEnStorage(true);
                     }
 
                     if (Array.isArray(data.cierres)) {
                         window.dbCierres = data.cierres;
-                        window.guardarCierresEnStorage();
+                        window.guardarCierresEnStorage(true);
                     }
 
                     if (data.tasasConfig) {
@@ -14022,7 +14404,9 @@ window.abrirModalReporteZ = function() {
         };
 
         window.abrirModalRecepcionProveedor = function() {
+            if (typeof window.exigirPermiso === 'function' && !window.exigirPermiso('compras', 'Compras y Proveedores')) return;
             window.carritoCompras = [];
+            if (typeof window.bloquearResponsableSiEmpleado === 'function') window.bloquearResponsableSiEmpleado('prov-input-encargado');
             window.seleccionarMonedaCargaCompra('USD');
             window.renderizarCarritoCompras();
             const badge = document.getElementById('badge-cnt-compras-hist');
@@ -14330,10 +14714,8 @@ window.abrirModalReporteZ = function() {
                     }
                 });
                 
-                // Forzar guardado local
-                const slugLimpio = (window.clienteActivoSesion && (window.clienteActivoSesion.slug || window.clienteActivoSesion.user)) ? (window.clienteActivoSesion.slug || window.clienteActivoSesion.user).toLowerCase().trim() : 'demo';
-                const keyInv = `tcl_tenant_${slugLimpio}_inventario_2026`;
-                try { localStorage.setItem(keyInv, JSON.stringify(window.dbInventario || [])); } catch(e) {}
+                // Guardar caché local ligera (sin fotos pesadas)
+                window.guardarInventarioEnStorage();
                 
                 window.actualizarDatalistsCategorias();
                 if (typeof window.renderizarBarraCategoriasPOS === 'function') window.renderizarBarraCategoriasPOS();
@@ -14398,6 +14780,7 @@ window.abrirModalReporteZ = function() {
 
         // CIERRE DE PERÍODO GERENCIAL RENOVADO (RECÁLCULO AUTOMÁTICO EN TIEMPO REAL)
         window.abrirModalCierrePeriodo = function() {
+            if (typeof window.exigirPermiso === 'function' && !window.exigirPermiso('costosGanancias', 'Cierre del Mes y Ganancias')) return;
             document.getElementById('modal-cierre-periodo').classList.remove('hidden');
             if (typeof window.aplicarRangoRapidoPeriodo === 'function') {
                 window.aplicarRangoRapidoPeriodo('MES');
@@ -15563,7 +15946,7 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
         // -------------------------------------------------------------
         // INICIALIZACIÓN AUTOMÁTICA DEL SISTEMA Y ENRUTADOR DE URL
         // -------------------------------------------------------------
-        window.TCL_APP_BUILD_ID = 'v2026.11.29.27';
+        window.TCL_APP_BUILD_ID = 'v2026.11.29.31';
 
         window.hayTrabajoEnCursoSinGuardar = function() {
             if (Array.isArray(window.carritoPOS) && window.carritoPOS.length > 0) return true;
@@ -15784,11 +16167,15 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
                             if (sesStr && diffMin < (window.limiteInactividadMinutos || 20)) {
                                 const ses = JSON.parse(sesStr);
                                 if (ses.tipo === 'CLIENTE' && ses.slug === slugLimpio) {
-                                    window.setUltimaActividadTimestamp();
-                                    window.cargarDatosDelComercioActivo();
-                                    if (!cli.contratoAceptado) window.mostrarContratoDirecto(cli);
-                                    else window.abrirPanelClientePrivadoDirecto();
-                                    return;
+                                    if (typeof window.restaurarEmpleadoDesdeSesion === 'function' && !window.restaurarEmpleadoDesdeSesion(cli, ses)) {
+                                        localStorage.removeItem('tcl_sesion_persistente_2026');
+                                    } else {
+                                        window.setUltimaActividadTimestamp();
+                                        window.cargarDatosDelComercioActivo();
+                                        if (!cli.contratoAceptado) window.mostrarContratoDirecto(cli);
+                                        else window.abrirPanelClientePrivadoDirecto();
+                                        return;
+                                    }
                                 } else {
                                     localStorage.removeItem('tcl_sesion_persistente_2026');
                                 }
@@ -15917,15 +16304,19 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
                                 if (cliRestaurado) {
                                     const checkVig = window.comprobarVigenciaComercio(cliRestaurado);
                                     if (checkVig.valido) {
-                                        window.clienteActivoSesion = cliRestaurado;
-                                        window.setUltimaActividadTimestamp();
-                                        window.cargarDatosDelComercioActivo();
-                                        if (!cliRestaurado.contratoAceptado) {
-                                            window.mostrarContratoDirecto(cliRestaurado);
+                                        if (typeof window.restaurarEmpleadoDesdeSesion === 'function' && !window.restaurarEmpleadoDesdeSesion(cliRestaurado, ses)) {
+                                            localStorage.removeItem('tcl_sesion_persistente_2026');
                                         } else {
-                                            window.abrirPanelClientePrivadoDirecto();
+                                            window.clienteActivoSesion = cliRestaurado;
+                                            window.setUltimaActividadTimestamp();
+                                            window.cargarDatosDelComercioActivo();
+                                            if (!cliRestaurado.contratoAceptado) {
+                                                window.mostrarContratoDirecto(cliRestaurado);
+                                            } else {
+                                                window.abrirPanelClientePrivadoDirecto();
+                                            }
+                                            return;
                                         }
-                                        return;
                                     }
                                 }
                             }
@@ -16280,8 +16671,15 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
                     const secPresN = document.getElementById('sec-presupuesto-nuevo');
                     if (secPresN) secPresN.scrollTop = 0;
                 } else if (window._contextoSelectorMonedaRapida === 'POS') {
+                    try { window.scrollTo(0, 0); } catch (e) {}
+                    if (document.documentElement) document.documentElement.scrollTop = 0;
+                    if (document.body) document.body.scrollTop = 0;
+                    const vpPos = document.getElementById('vista-pos-fullscreen');
+                    if (vpPos) vpPos.scrollTop = 0;
                     const el = document.getElementById('pos-busqueda-input');
-                    if (el) el.focus();
+                    if (el) {
+                        try { el.focus({ preventScroll: true }); } catch (eF) {}
+                    }
                 }
             }, 80);
         };
@@ -16744,11 +17142,15 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
                     if (ses.tipo === 'CLIENTE' && ses.slug) {
                         const cli = (window.dbClientesSaaS || []).find(c => (c.slug && c.slug.toLowerCase() === ses.slug) || (c.user && c.user.toLowerCase() === ses.slug));
                         if (cli) {
-                            window.clienteActivoSesion = cli;
-                            window.setUltimaActividadTimestamp();
-                            window.cargarDatosDelComercioActivo();
-                            window.abrirPanelClientePrivadoDirecto();
-                            return;
+                            if (typeof window.restaurarEmpleadoDesdeSesion === 'function' && !window.restaurarEmpleadoDesdeSesion(cli, ses)) {
+                                localStorage.removeItem('tcl_sesion_persistente_2026');
+                            } else {
+                                window.clienteActivoSesion = cli;
+                                window.setUltimaActividadTimestamp();
+                                window.cargarDatosDelComercioActivo();
+                                window.abrirPanelClientePrivadoDirecto();
+                                return;
+                            }
                         }
                     }
                 }
@@ -16981,7 +17383,8 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
             const bannerMor = document.getElementById('banner-alerta-morosos-panel');
             if (bannerMor && typeof window.obtenerResumenMorososActivos === 'function') {
                 const resMor = window.obtenerResumenMorososActivos();
-                if (resMor.totalAlertas > 0) {
+                const puedeVerFiados = (typeof window.tienePermiso === 'function') ? window.tienePermiso('fiados') : true;
+                if (puedeVerFiados && resMor.totalAlertas > 0) {
                     const partes = [];
                     if (resMor.vencidos > 0) partes.push(`${resMor.vencidos} vencido${resMor.vencidos > 1 ? 's' : ''}`);
                     if (resMor.porVencer > 0) partes.push(`${resMor.porVencer} por vencer`);
@@ -17966,6 +18369,7 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
         };
 
         window.sumarStockRapido = function(id) {
+            if (typeof window.exigirPermiso === 'function' && !window.exigirPermiso('editarInv', 'Cargar Stock')) return;
             const prod = (window.dbInventario || []).find(p => p.id === id);
             if (!prod || prod.esServicio) return;
             const stActual = Math.max(0, Number(prod.stock) || 0);
@@ -18059,6 +18463,7 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
         };
 
         window.abrirModalDescargarStock = function(prodId) {
+            if (typeof window.exigirPermiso === 'function' && !window.exigirPermiso('editarInv', 'Descargar Stock')) return;
             const prod = (window.dbInventario || []).find(p => p.id === prodId);
             if (!prod || prod.esServicio) return;
             const stActual = Math.max(0, Number(prod.stock) || 0);
@@ -18371,6 +18776,7 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
 
         window._presupuestoOrigenApartadoId = '';
         window.abrirModalApartados = async function() {
+            if (typeof window.exigirPermiso === 'function' && !window.exigirPermiso('apartadosPres', 'Apartados y Presupuestos')) return;
             window._presupuestoOrigenApartadoId = '';
             if (typeof window.actualizarDatalistClientesFrecuentes === 'function') window.actualizarDatalistClientesFrecuentes();
             window.obtenerApartadosLocal();
@@ -20701,6 +21107,7 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
         window.carritoPresupuestoNuevo = [];
 
         window.abrirModalPresupuestosModulo = function(tabInicial = 'NUEVO') {
+            if (typeof window.exigirPermiso === 'function' && !window.exigirPermiso('apartadosPres', 'Apartados y Presupuestos')) return;
             if (typeof window.actualizarDatalistClientesFrecuentes === 'function') window.actualizarDatalistClientesFrecuentes();
             window.poblarSelectorInventarioPresupuesto();
             window.seleccionarMonedaPresupuesto(window.monedaCargaPOS || 'COP');
@@ -21550,19 +21957,28 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
         window.excelFilasProcesadas = [];
 
         window.abrirModalImportarExcelInventario = function() {
+            if (typeof window.exigirPermiso === 'function' && !window.exigirPermiso('editarInv', 'Importar Excel / CSV')) return;
             window.excelFilasCrudas = [];
             window.excelFilasProcesadas = [];
+            window.excelInfoDeteccion = { filaHeader: 1, totalFilasLeidas: 0 };
+            window._importExcelEnProceso = false;
             const inp = document.getElementById('imp-excel-file-input');
             if (inp) inp.value = '';
             const box = document.getElementById('box-preview-import-excel');
             if (box) box.classList.add('hidden');
+            const infoBox = document.getElementById('imp-info-header-detectado');
+            if (infoBox) infoBox.classList.add('hidden');
             const btn = document.getElementById('btn-confirmar-import-excel');
-            if (btn) btn.disabled = true;
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '✅ Confirmar e Importar Todo';
+            }
             const modal = document.getElementById('modal-importar-excel-inv');
             if (modal) modal.classList.remove('hidden');
         };
 
         window.cerrarModalImportarExcelInventario = function() {
+            if (window._importExcelEnProceso) return;
             const modal = document.getElementById('modal-importar-excel-inv');
             if (modal) modal.classList.add('hidden');
         };
@@ -21593,19 +22009,158 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
             }
         };
 
-        window.parsearCSVNativo = function(texto) {
-            const lineas = texto.split(/\r?\n/).filter(l => l.trim().length > 0);
-            if (lineas.length < 2) return [];
-            const sep = (lineas[0].split(';').length > lineas[0].split(',').length) ? ';' : ',';
-            const headers = lineas[0].split(sep).map(h => h.replace(/^"|"$/g, '').trim());
-            const res = [];
-            for (let i = 1; i < lineas.length; i++) {
-                const cols = lineas[i].split(sep).map(c => c.replace(/^"|"$/g, '').trim());
-                const obj = {};
-                headers.forEach((h, idx) => { obj[h] = cols[idx] !== undefined ? cols[idx] : ''; });
-                res.push(obj);
+        window.normalizarClaveColumnaExcel = function(k) {
+            return String(k || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toUpperCase()
+                .replace(/[\t\r\n]+/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+        };
+
+        window.limpiarNumeroExcel = function(val, moneda = 'USD') {
+            if (val === undefined || val === null || val === '') return 0;
+            if (typeof val === 'number') return isFinite(val) ? val : 0;
+            let str = String(val).trim();
+            if (!str) return 0;
+            // Remover símbolos monetarios, textos (USD, COP, Bs, $) y espacios
+            str = str.replace(/[^0-9.,-]/g, '');
+            if (!str || str === '-' || str === '.' || str === ',') return 0;
+            const m = String(moneda || 'USD').toUpperCase();
+
+            if (str.includes('.') && str.includes(',')) {
+                if (str.lastIndexOf(',') > str.lastIndexOf('.')) {
+                    str = str.replace(/\./g, '').replace(',', '.');
+                } else {
+                    str = str.replace(/,/g, '');
+                }
+            } else if (str.includes(',')) {
+                const partesC = str.split(',');
+                if (partesC.length > 2) {
+                    str = str.replace(/,/g, '');
+                } else if (m === 'COP' && partesC[1].length === 3 && partesC[0].length <= 3) {
+                    str = str.replace(/,/g, '');
+                } else {
+                    str = str.replace(',', '.');
+                }
+            } else if (str.includes('.')) {
+                const partesP = str.split('.');
+                if (partesP.length > 2) {
+                    str = str.replace(/\./g, '');
+                } else if (partesP[1].length === 3 && partesP[0].length <= 3) {
+                    // En COP (ej: 4.500) el punto es separador de miles; en USD/Bs (ej: 1.500) suele ser decimal
+                    if (m === 'COP') {
+                        str = str.replace(/\./g, '');
+                    }
+                }
             }
-            return res;
+            const num = parseFloat(str);
+            return isFinite(num) ? num : 0;
+        };
+
+        window.parsearLineaCSVInteligente = function(linea, sep) {
+            const cols = [];
+            let cur = '';
+            let inQuotes = false;
+            for (let i = 0; i < linea.length; i++) {
+                const ch = linea[i];
+                if (ch === '"') {
+                    if (inQuotes && linea[i + 1] === '"') {
+                        cur += '"';
+                        i++;
+                    } else {
+                        inQuotes = !inQuotes;
+                    }
+                } else if (ch === sep && !inQuotes) {
+                    cols.push(cur.trim());
+                    cur = '';
+                } else {
+                    cur += ch;
+                }
+            }
+            cols.push(cur.trim());
+            return cols;
+        };
+
+        window.parsearCSVAMatriz = function(texto) {
+            const limpio = String(texto || '').replace(/^\uFEFF/, '');
+            const lineas = limpio.split(/\r?\n/).filter(l => l.trim().length > 0);
+            if (lineas.length < 2) return [];
+            const muestra = lineas.slice(0, 10).join('\n');
+            const cntSemi = (muestra.match(/;/g) || []).length;
+            const cntComma = (muestra.match(/,/g) || []).length;
+            const cntTab = (muestra.match(/\t/g) || []).length;
+            let sep = ',';
+            if (cntTab > cntSemi && cntTab > cntComma) sep = '\t';
+            else if (cntSemi >= cntComma) sep = ';';
+            return lineas.map(l => window.parsearLineaCSVInteligente(l, sep));
+        };
+
+        window.EXCEL_SINONIMOS = {
+            NOMBRE: ['NOMBRE', 'PRODUCTO', 'ARTICULO', 'DESCRIPCION', 'DESCRIPCION CORTA', 'ITEM', 'NOMBRE PRODUCTO', 'NOMBRE DEL PRODUCTO', 'MERCANCIA', 'CONCEPTO', 'DETALLE'],
+            CODIGO: ['CODIGO', 'COD', 'COD.', 'BARRAS', 'CODIGO DE BARRAS', 'CODIGO BARRA', 'COD BARRA', 'COD. BARRA', 'CODIGO BARRAS', 'EAN', 'UPC', 'SKU', 'REFERENCIA', 'REF', 'REF.', 'PLU', 'ID'],
+            CATEGORIA: ['CATEGORIA', 'DEPARTAMENTO', 'DPTO', 'DEPTO', 'RUBRO', 'LINEA', 'GRUPO', 'FAMILIA', 'SECCION', 'CLASIFICACION'],
+            MONEDA: ['MONEDA', 'DIVISA', 'TIPO MONEDA'],
+            COSTO: ['COSTO', 'PRECIO COSTO', 'P. COSTO', 'P COSTO', 'COSTO UNITARIO', 'COSTO ($)', 'COSTO USD', 'COSTO COP', 'COMPRA', 'ULTIMO COSTO', 'COSTO UNIT'],
+            VENTA: ['VENTA', 'PRECIO', 'PRECIO VENTA', 'P. VENTA', 'P VENTA', 'PVP', 'PRECIO 1', 'PRECIO1', 'PRECIO UNITARIO', 'PRECIO ($)', 'PRECIO USD', 'PRECIO COP', 'PRECIO BS', 'PRECIO PUBLICO', 'PRECIO AL PUBLICO', 'VALOR', 'PRECIO UNIT'],
+            STOCK: ['STOCK', 'EXISTENCIA', 'EXISTENCIAS', 'CANTIDAD', 'CANT', 'CANT.', 'INVENTARIO', 'DISPONIBLE', 'SALDO', 'UNIDADES', 'EXIST'],
+            UNIDAD: ['UNIDAD', 'UND', 'MEDIDA', 'TIPO', 'PRESENTACION', 'U.M.', 'UM', 'UND.'],
+            DESC_EXTRA: ['DESCRIPCION LARGA', 'DESCRIPCION VITRINA', 'OBSERVACION', 'OBSERVACIONES', 'NOTA', 'NOTAS']
+        };
+
+        window.extraerFilasConEncabezadoInteligente = function(matriz) {
+            if (!Array.isArray(matriz) || matriz.length === 0) {
+                return { rows: [], filaHeader: 1 };
+            }
+            const todasClaves = new Set(Object.values(window.EXCEL_SINONIMOS).flat());
+            let bestRowIdx = 0;
+            let bestScore = -1;
+            const maxScan = Math.min(matriz.length, 20);
+
+            for (let r = 0; r < maxScan; r++) {
+                const fila = matriz[r];
+                if (!Array.isArray(fila)) continue;
+                let score = 0;
+                const seen = new Set();
+                fila.forEach(cell => {
+                    const nk = window.normalizarClaveColumnaExcel(cell);
+                    if (!nk || seen.has(nk)) return;
+                    if (todasClaves.has(nk)) {
+                        score += 3;
+                        seen.add(nk);
+                    } else if (
+                        nk.includes('PRODUCTO') || nk.includes('NOMBRE') || nk.includes('DESCRIPCION') ||
+                        nk.includes('PRECIO') || nk.includes('VENTA') || nk.includes('COSTO') ||
+                        nk.includes('STOCK') || nk.includes('EXIST') || nk.includes('CODIGO') || nk.includes('BARRA')
+                    ) {
+                        score += 2;
+                        seen.add(nk);
+                    }
+                });
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestRowIdx = r;
+                }
+            }
+
+            const rawHeaders = (matriz[bestRowIdx] || []).map((h, idx) => {
+                const clean = String(h || '').trim();
+                return clean || `COL_${idx + 1}`;
+            });
+            const rows = [];
+            for (let i = bestRowIdx + 1; i < matriz.length; i++) {
+                const fila = matriz[i];
+                if (!Array.isArray(fila)) continue;
+                const tieneAlgo = fila.some(v => v !== null && v !== undefined && String(v).trim() !== '');
+                if (!tieneAlgo) continue;
+                const obj = {};
+                rawHeaders.forEach((h, cIdx) => {
+                    obj[h] = fila[cIdx] !== undefined ? fila[cIdx] : '';
+                });
+                rows.push(obj);
+            }
+            return { rows, filaHeader: bestRowIdx + 1 };
         };
 
         window.procesarArchivoExcelInventario = function(input) {
@@ -21616,19 +22171,21 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
 
             reader.onload = function(e) {
                 try {
-                    let rows = [];
+                    let matriz = [];
                     if (!esCSV && typeof XLSX !== 'undefined') {
                         const data = new Uint8Array(e.target.result);
                         const wb = XLSX.read(data, { type: 'array' });
                         const firstSheet = wb.Sheets[wb.SheetNames[0]];
-                        rows = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
+                        matriz = XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: '', raw: true });
                     } else {
                         const txt = typeof e.target.result === 'string'
                             ? e.target.result
                             : new TextDecoder('utf-8').decode(new Uint8Array(e.target.result));
-                        rows = window.parsearCSVNativo(txt);
+                        matriz = window.parsearCSVAMatriz(txt);
                     }
+                    const { rows, filaHeader } = window.extraerFilasConEncabezadoInteligente(matriz);
                     window.excelFilasCrudas = rows;
+                    window.excelInfoDeteccion = { filaHeader, totalFilasLeidas: rows.length };
                     window.reprocesarPreviewExcelImport();
                 } catch (err) {
                     console.error('Error leyendo archivo Excel/CSV:', err);
@@ -21638,15 +22195,17 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
             reader.readAsArrayBuffer(file);
         };
 
-        window.normalizarClaveColumnaExcel = function(k) {
-            return String(k || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().trim();
-        };
-
-        window.obtenerCampoFilaExcel = function(row, posibles) {
+        window.obtenerCampoFilaExcel = function(row, posibles, palabrasParciales = []) {
             const entries = Object.entries(row || {});
             for (const [k, v] of entries) {
                 const nk = window.normalizarClaveColumnaExcel(k);
                 if (posibles.includes(nk)) return v;
+            }
+            if (palabrasParciales.length > 0) {
+                for (const [k, v] of entries) {
+                    const nk = window.normalizarClaveColumnaExcel(k);
+                    if (palabrasParciales.some(p => nk.includes(p))) return v;
+                }
             }
             return '';
         };
@@ -21664,42 +22223,84 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
             const monDef = (document.getElementById('imp-excel-moneda-def') || {}).value || 'USD';
             const catDef = ((document.getElementById('imp-excel-cat-def') || {}).value || 'GENERAL').trim().toUpperCase() || 'GENERAL';
             const modoDup = (document.getElementById('imp-excel-modo-dup') || {}).value || 'SUMAR_ACTUALIZAR';
+            const permitirCero = !!(document.getElementById('imp-excel-permitir-cero') ? document.getElementById('imp-excel-permitir-cero').checked : true);
 
             const invActual = window.dbInventario || [];
             const procesadas = [];
+            const mapaArchivo = new Map();
             const catsSet = new Set();
             let cntNuevos = 0;
             let cntRepetidos = 0;
+            let cntDuplicadosInternos = 0;
+            let cntSinPrecio = 0;
+            let cntDescartadosSinPrecio = 0;
+
+            const S = window.EXCEL_SINONIMOS;
+            const normCod = (c) => (typeof window.normalizarCodigoBarra === 'function') ? window.normalizarCodigoBarra(c) : String(c || '').trim().toLowerCase();
 
             rows.forEach(r => {
-                const nombreRaw = String(window.obtenerCampoFilaExcel(r, ['NOMBRE', 'PRODUCTO', 'ARTICULO', 'DESCRIPCION', 'ITEM']) || '').trim();
+                const nombreRaw = String(window.obtenerCampoFilaExcel(r, S.NOMBRE, ['PRODUCTO', 'ARTICULO', 'NOMBRE', 'DESCRIPCION']) || '').trim();
                 if (!nombreRaw) return;
 
-                const codigo = String(window.obtenerCampoFilaExcel(r, ['CODIGO', 'COD', 'BARRAS', 'CODIGO DE BARRAS', 'SKU']) || '').trim();
-                const catRaw = String(window.obtenerCampoFilaExcel(r, ['CATEGORIA', 'DEPARTAMENTO', 'RUBRO', 'LINEA', 'GRUPO']) || '').trim().toUpperCase();
+                const codigo = String(window.obtenerCampoFilaExcel(r, S.CODIGO, ['BARRA', 'CODIGO', 'SKU']) || '').trim();
+                const catRaw = String(window.obtenerCampoFilaExcel(r, S.CATEGORIA, ['CATEGORIA', 'DEPTO', 'DEPARTAMENTO', 'RUBRO']) || '').trim().toUpperCase();
                 const categoria = catRaw || catDef;
 
-                const monRaw = String(window.obtenerCampoFilaExcel(r, ['MONEDA', 'DIVISA']) || '').trim().toUpperCase();
-                const moneda = (monRaw === 'COP' || monRaw === 'BS' || monRaw === 'USD') ? monRaw : monDef;
+                const monRaw = String(window.obtenerCampoFilaExcel(r, S.MONEDA, ['MONEDA', 'DIVISA']) || '').trim().toUpperCase();
+                let moneda = monDef;
+                if (monRaw.includes('COP') || monRaw.includes('PESO')) moneda = 'COP';
+                else if (monRaw === 'BS' || monRaw.includes('BOLIVAR') || monRaw.includes('VES')) moneda = 'BS';
+                else if (monRaw.includes('USD') || monRaw.includes('DOLAR') || monRaw === '$') moneda = 'USD';
 
-                const costoVal = window.limpiarMontoManual(window.obtenerCampoFilaExcel(r, ['COSTO', 'PRECIO COSTO', 'P. COSTO', 'COMPRA'])) || 0;
-                const ventaVal = window.limpiarMontoManual(window.obtenerCampoFilaExcel(r, ['VENTA', 'PRECIO', 'PRECIO VENTA', 'P. VENTA', 'PVP'])) || 0;
-                if (ventaVal <= 0) return;
+                const costoRaw = window.obtenerCampoFilaExcel(r, S.COSTO, ['COSTO', 'COMPRA']);
+                const ventaRaw = window.obtenerCampoFilaExcel(r, S.VENTA, ['VENTA', 'PRECIO', 'PVP']);
+                const costoVal = Math.max(0, window.limpiarNumeroExcel(costoRaw, moneda));
+                const ventaVal = Math.max(0, window.limpiarNumeroExcel(ventaRaw, moneda));
 
-                const stockVal = window.limpiarMontoManual(window.obtenerCampoFilaExcel(r, ['STOCK', 'EXISTENCIA', 'CANTIDAD', 'CANT', 'INVENTARIO'])) || 0;
-                const unidRaw = String(window.obtenerCampoFilaExcel(r, ['UNIDAD', 'UND', 'MEDIDA', 'TIPO']) || '').trim().toUpperCase();
-                const unidad = (unidRaw === 'KG' || unidRaw === 'KILO' || unidRaw === 'KILOGRAMO') ? 'KG' : 'UND';
+                if (ventaVal <= 0) {
+                    if (!permitirCero) {
+                        cntDescartadosSinPrecio++;
+                        return;
+                    }
+                    cntSinPrecio++;
+                }
+
+                const stockRaw = window.obtenerCampoFilaExcel(r, S.STOCK, ['STOCK', 'EXIST', 'CANT']);
+                const stockVal = Math.max(0, window.limpiarNumeroExcel(stockRaw, 'USD'));
+                const unidRaw = String(window.obtenerCampoFilaExcel(r, S.UNIDAD, ['UNIDAD', 'MEDIDA']) || '').trim().toUpperCase();
+                const unidad = (unidRaw === 'KG' || unidRaw.includes('KILO')) ? 'KG' : 'UND';
+                const descExtra = String(window.obtenerCampoFilaExcel(r, S.DESC_EXTRA) || '').trim();
+
+                const codNorm = normCod(codigo);
+                const nomNorm = nombreRaw.toLowerCase();
+                const claveArchivo = codNorm ? ('COD:' + codNorm) : ('NOM:' + nomNorm);
+
+                // Detección de duplicados DENTRO del mismo archivo Excel
+                if (mapaArchivo.has(claveArchivo)) {
+                    cntDuplicadosInternos++;
+                    const prevFile = mapaArchivo.get(claveArchivo);
+                    if (modoDup === 'SUMAR_ACTUALIZAR') {
+                        prevFile.stockVal = Number(((Number(prevFile.stockVal) || 0) + stockVal).toFixed(3));
+                        if (ventaVal > 0) prevFile.ventaVal = ventaVal;
+                        if (costoVal > 0) prevFile.costoVal = costoVal;
+                    } else if (modoDup === 'REEMPLAZAR_STOCK') {
+                        prevFile.stockVal = stockVal;
+                        if (ventaVal > 0) prevFile.ventaVal = ventaVal;
+                        if (costoVal > 0) prevFile.costoVal = costoVal;
+                    }
+                    return;
+                }
 
                 const existente = invActual.find(p =>
-                    (codigo && p.codigo && p.codigo.toLowerCase() === codigo.toLowerCase()) ||
-                    ((p.nombre || '').trim().toLowerCase() === nombreRaw.toLowerCase())
+                    (codNorm && p.codigo && normCod(p.codigo) === codNorm) ||
+                    ((p.nombre || '').trim().toLowerCase() === nomNorm)
                 );
 
                 if (existente) cntRepetidos++;
                 else cntNuevos++;
                 catsSet.add(categoria);
 
-                procesadas.push({
+                const itemProc = {
                     codigo,
                     nombre: nombreRaw,
                     categoria,
@@ -21708,8 +22309,11 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
                     ventaVal,
                     stockVal,
                     unidad,
+                    desc: descExtra,
                     existenteId: existente ? existente.id : null
-                });
+                };
+                mapaArchivo.set(claveArchivo, itemProc);
+                procesadas.push(itemProc);
             });
 
             window.excelFilasProcesadas = procesadas;
@@ -21725,6 +22329,17 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
             if (elRep) elRep.innerText = cntRepetidos;
             if (elCat) elCat.innerText = catsSet.size;
 
+            const infoBox = document.getElementById('imp-info-header-detectado');
+            if (infoBox) {
+                const det = window.excelInfoDeteccion || { filaHeader: 1 };
+                const partes = [`🔎 Encabezados detectados automáticamente en la fila #${det.filaHeader}`];
+                if (cntDuplicadosInternos > 0) partes.push(`🔁 ${cntDuplicadosInternos} repetido(s) dentro del mismo Excel consolidados`);
+                if (cntSinPrecio > 0) partes.push(`⚠️ ${cntSinPrecio} producto(s) con precio 0 (listos para editar luego)`);
+                if (cntDescartadosSinPrecio > 0) partes.push(`⏭️ ${cntDescartadosSinPrecio} omitido(s) por precio 0`);
+                infoBox.innerText = partes.join(' • ');
+                infoBox.classList.remove('hidden');
+            }
+
             const chipsBox = document.getElementById('imp-lista-categorias-chips');
             if (chipsBox) {
                 chipsBox.innerHTML = Array.from(catsSet).map(c =>
@@ -21735,19 +22350,27 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
             const tbody = document.getElementById('imp-tabla-preview-body');
             if (tbody) {
                 if (procesadas.length === 0) {
-                    tbody.innerHTML = `<div class="p-4 text-center text-rose-700 font-bold">⚠️ No se detectaron filas con Nombre y Precio de Venta mayor a 0. Revisa las columnas de tu archivo.</div>`;
+                    tbody.innerHTML = `<div class="p-4 text-center text-rose-700 font-bold">⚠️ No se detectaron filas válidas. Verifica que el archivo tenga una columna de Nombre/Producto.</div>`;
                 } else {
                     tbody.innerHTML = procesadas.slice(0, 30).map(item => {
-                        const badgeEst = item.existenteId
-                            ? (modoDup === 'OMITIR'
-                                ? `<span class="bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded text-[9px] font-black">Omitir</span>`
-                                : `<span class="bg-amber-100 text-amber-900 px-1.5 py-0.5 rounded text-[9px] font-black">+${item.stockVal} Stock</span>`)
-                            : `<span class="bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded text-[9px] font-black">Nuevo</span>`;
+                        let badgeEst = `<span class="bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded text-[9px] font-black">Nuevo</span>`;
+                        if (item.existenteId) {
+                            if (modoDup === 'OMITIR') {
+                                badgeEst = `<span class="bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded text-[9px] font-black">Omitir</span>`;
+                            } else if (modoDup === 'REEMPLAZAR_STOCK') {
+                                badgeEst = `<span class="bg-blue-100 text-blue-900 px-1.5 py-0.5 rounded text-[9px] font-black">Stock = ${item.stockVal}</span>`;
+                            } else {
+                                badgeEst = `<span class="bg-amber-100 text-amber-900 px-1.5 py-0.5 rounded text-[9px] font-black">+${item.stockVal} Stock</span>`;
+                            }
+                        }
+                        const badgeCero = item.ventaVal <= 0
+                            ? `<span class="bg-rose-100 text-rose-800 px-1.5 py-0.5 rounded text-[8.5px] font-black ml-1">⚠️ Sin precio</span>`
+                            : '';
                         return `
                             <div class="px-3 py-2 flex items-center justify-between gap-2">
                                 <div class="min-w-0 flex-1">
                                     <strong class="text-slate-900 block truncate">${window.escapeHTML(item.nombre)}</strong>
-                                    <span class="text-[9px] text-slate-600">${window.escapeHTML(item.categoria)} • ${item.moneda} ${item.ventaVal} • Stock: ${item.stockVal} ${item.unidad}</span>
+                                    <span class="text-[9px] text-slate-600">${window.escapeHTML(item.categoria)} • ${item.moneda} ${item.ventaVal} • Stock: ${item.stockVal} ${item.unidad}${badgeCero}</span>
                                 </div>
                                 <div class="shrink-0">${badgeEst}</div>
                             </div>`;
@@ -21757,85 +22380,115 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
         };
 
         window.confirmarImportacionExcelInventario = async function() {
+            if (window._importExcelEnProceso) return;
             const items = window.excelFilasProcesadas || [];
             if (!items.length) return;
-            const modoDup = (document.getElementById('imp-excel-modo-dup') || {}).value || 'SUMAR_ACTUALIZAR';
 
-            let creados = 0;
-            let actualizados = 0;
-            let omitidos = 0;
+            window._importExcelEnProceso = true;
+            const btn = document.getElementById('btn-confirmar-import-excel');
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '⏳ Subiendo a la nube...';
+            }
 
-            items.forEach((it, idx) => {
-                let costoUSD = it.costoVal;
-                let ventaUSD = it.ventaVal;
-                if (it.moneda === 'COP') {
-                    costoUSD = window.calcularUSDDesdeCOP(it.costoVal);
-                    ventaUSD = window.calcularUSDDesdeCOP(it.ventaVal);
-                } else if (it.moneda === 'BS') {
-                    costoUSD = window.calcularUSDDesdeBs(it.costoVal);
-                    ventaUSD = window.calcularUSDDesdeBs(it.ventaVal);
-                }
+            try {
+                const modoDup = (document.getElementById('imp-excel-modo-dup') || {}).value || 'SUMAR_ACTUALIZAR';
+                let creados = 0;
+                let actualizados = 0;
+                let omitidos = 0;
+                const itemsParaSubir = [];
+                const ahoraBase = Date.now();
 
-                if (it.existenteId) {
-                    if (modoDup === 'OMITIR') {
-                        omitidos++;
-                        return;
+                items.forEach((it, idx) => {
+                    let costoUSD = it.costoVal;
+                    let ventaUSD = it.ventaVal;
+                    if (it.moneda === 'COP') {
+                        costoUSD = window.calcularUSDDesdeCOP(it.costoVal);
+                        ventaUSD = window.calcularUSDDesdeCOP(it.ventaVal);
+                    } else if (it.moneda === 'BS') {
+                        costoUSD = window.calcularUSDDesdeBs(it.costoVal);
+                        ventaUSD = window.calcularUSDDesdeBs(it.ventaVal);
                     }
-                    const pos = window.dbInventario.findIndex(p => p.id === it.existenteId);
-                    if (pos !== -1) {
-                        const prev = window.dbInventario[pos];
-                        window.dbInventario[pos] = {
-                            ...prev,
-                            codigo: it.codigo || prev.codigo || '',
-                            categoria: it.categoria || prev.categoria || 'GENERAL',
-                            precioCosto: costoUSD > 0 ? costoUSD : prev.precioCosto,
+
+                    if (it.existenteId) {
+                        if (modoDup === 'OMITIR') {
+                            omitidos++;
+                            return;
+                        }
+                        const pos = window.dbInventario.findIndex(p => p.id === it.existenteId);
+                        if (pos !== -1) {
+                            const prev = window.dbInventario[pos];
+                            const stockFinal = (modoDup === 'REEMPLAZAR_STOCK')
+                                ? (Number(it.stockVal) || 0)
+                                : Number(((Number(prev.stock) || 0) + (Number(it.stockVal) || 0)).toFixed(3));
+                            const actualizado = {
+                                ...prev,
+                                codigo: it.codigo || prev.codigo || '',
+                                categoria: it.categoria || prev.categoria || 'GENERAL',
+                                desc: it.desc || prev.desc || '',
+                                precioCosto: costoUSD > 0 ? costoUSD : prev.precioCosto,
+                                precioVenta: ventaUSD > 0 ? ventaUSD : prev.precioVenta,
+                                monedaOriginal: it.moneda,
+                                precioCostoOriginal: it.costoVal > 0 ? it.costoVal : prev.precioCostoOriginal,
+                                precioVentaOriginal: it.ventaVal > 0 ? it.ventaVal : prev.precioVentaOriginal,
+                                stock: stockFinal,
+                                unidad: it.unidad || prev.unidad || 'UND',
+                                actualizadoMs: ahoraBase + idx
+                            };
+                            window.dbInventario[pos] = actualizado;
+                            itemsParaSubir.push(actualizado);
+                            actualizados++;
+                        }
+                    } else {
+                        const nuevoProd = {
+                            id: 'prod_' + ahoraBase + '_' + idx + '_' + Math.random().toString(36).substr(2, 4),
+                            codigo: it.codigo || '',
+                            nombre: it.nombre,
+                            categoria: it.categoria || 'GENERAL',
+                            desc: it.desc || '',
+                            precioCosto: costoUSD,
                             precioVenta: ventaUSD,
                             monedaOriginal: it.moneda,
-                            precioCostoOriginal: it.costoVal > 0 ? it.costoVal : prev.precioCostoOriginal,
+                            precioCostoOriginal: it.costoVal,
                             precioVentaOriginal: it.ventaVal,
-                            stock: (Number(prev.stock) || 0) + (Number(it.stockVal) || 0),
-                            unidad: it.unidad || prev.unidad || 'UND',
-                            actualizadoMs: Date.now()
+                            stock: Number(it.stockVal) || 0,
+                            unidad: it.unidad || 'UND',
+                            esServicio: false,
+                            foto: '',
+                            fotos: [],
+                            actualizadoMs: ahoraBase + idx
                         };
-                        actualizados++;
+                        window.dbInventario.unshift(nuevoProd);
+                        itemsParaSubir.push(nuevoProd);
+                        creados++;
                     }
-                } else {
-                    window.dbInventario.unshift({
-                        id: 'prod_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).substr(2, 4),
-                        codigo: it.codigo || '',
-                        nombre: it.nombre,
-                        categoria: it.categoria || 'GENERAL',
-                        desc: 'Importado desde Excel/CSV',
-                        precioCosto: costoUSD,
-                        precioVenta: ventaUSD,
-                        monedaOriginal: it.moneda,
-                        precioCostoOriginal: it.costoVal,
-                        precioVentaOriginal: it.ventaVal,
-                        stock: Number(it.stockVal) || 0,
-                        unidad: it.unidad || 'UND',
-                        esServicio: false,
-                        foto: '',
-                        fotos: [],
-                        actualizadoMs: Date.now()
-                    });
-                    creados++;
+                });
+
+                window.guardarInventarioEnStorage();
+                if (itemsParaSubir.length > 0 && typeof window.sincronizarLoteItemsFirebase === 'function') {
+                    await window.sincronizarLoteItemsFirebase('inventario', itemsParaSubir);
                 }
-            });
+                window.actualizarDatalistsCategorias();
+                if (typeof window.renderizarBarraCategoriasPOS === 'function') window.renderizarBarraCategoriasPOS();
+                if (typeof window.renderizarBarraCategoriasVitrina === 'function') window.renderizarBarraCategoriasVitrina();
+                if (typeof window.renderizarTablaModalInventario === 'function') window.renderizarTablaModalInventario();
+                if (typeof window.renderizarProductosVitrina === 'function') window.renderizarProductosVitrina();
+                if (typeof window.actualizarBadgeTotalInventario === 'function') window.actualizarBadgeTotalInventario();
+                if (typeof window.actualizarKPIsPanelCliente === 'function') window.actualizarKPIsPanelCliente();
 
-            window.guardarInventarioEnStorage();
-            if (typeof window.sincronizarTenantConFirebase === 'function') {
-                await window.sincronizarTenantConFirebase('inventario');
+                window._importExcelEnProceso = false;
+                window.cerrarModalImportarExcelInventario();
+                alert(`✅ Importación Completada:\n• Productos nuevos: ${creados}\n• Productos actualizados: ${actualizados}\n• Omitidos: ${omitidos}`);
+            } catch (errImp) {
+                console.error('Error durante importación Excel:', errImp);
+                alert('⚠️ Ocurrió un inconveniente al subir algunos registros. Verifica tu conexión e inténtalo de nuevo.');
+            } finally {
+                window._importExcelEnProceso = false;
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '✅ Confirmar e Importar Todo';
+                }
             }
-            window.actualizarDatalistsCategorias();
-            if (typeof window.renderizarBarraCategoriasPOS === 'function') window.renderizarBarraCategoriasPOS();
-            if (typeof window.renderizarBarraCategoriasVitrina === 'function') window.renderizarBarraCategoriasVitrina();
-            if (typeof window.renderizarTablaModalInventario === 'function') window.renderizarTablaModalInventario();
-            if (typeof window.renderizarProductosVitrina === 'function') window.renderizarProductosVitrina();
-            if (typeof window.actualizarBadgeTotalInventario === 'function') window.actualizarBadgeTotalInventario();
-            if (typeof window.actualizarKPIsPanelCliente === 'function') window.actualizarKPIsPanelCliente();
-
-            window.cerrarModalImportarExcelInventario();
-            alert(`✅ Importación Completada:\n• Productos nuevos: ${creados}\n• Productos actualizados: ${actualizados}\n• Omitidos: ${omitidos}`);
         };
 
         // --- DIRECTORIO DE CLIENTES & SEGUIMIENTO WHATSAPP ---
@@ -21899,6 +22552,7 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
         };
 
         window.abrirModalDirectorioClientes = function() {
+            if (typeof window.exigirPermiso === 'function' && !window.exigirPermiso('vitrinaClientes', 'Directorio de Clientes y Vitrina')) return;
             window.filtroDirectorioClientesActual = 'TODOS';
             const inp = document.getElementById('busqueda-directorio-clientes');
             if (inp) inp.value = '';
@@ -22203,8 +22857,15 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
                         <label class="text-[9.5px] text-slate-700 uppercase font-black block mb-1">Si el producto ya existe</label>
                         <select id="imp-excel-modo-dup" onchange="window.reprocesarPreviewExcelImport()" class="input-clean font-bold text-xs">
                             <option value="SUMAR_ACTUALIZAR">🔄 Actualizar precio y sumar stock</option>
+                            <option value="REEMPLAZAR_STOCK">📌 Actualizar precio y reemplazar stock</option>
                             <option value="OMITIR">⏭️ Omitir repetidos (solo nuevos)</option>
                         </select>
+                    </div>
+                    <div class="sm:col-span-3 pt-1 border-t border-slate-200/80">
+                        <label class="flex items-center gap-2 cursor-pointer select-none text-[10.5px] font-bold text-slate-700">
+                            <input type="checkbox" id="imp-excel-permitir-cero" checked onchange="window.reprocesarPreviewExcelImport()" class="accent-blue-600 w-4 h-4 rounded">
+                            <span>Permitir importar productos con precio 0 (quedan marcados para colocar precio luego)</span>
+                        </label>
                     </div>
                 </div>
 
@@ -22235,6 +22896,7 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
                         </div>
                     </div>
 
+                    <div id="imp-info-header-detectado" class="hidden bg-blue-50 border border-blue-200 rounded-xl px-3 py-2 text-[10px] font-mono text-blue-900 font-bold leading-snug"></div>
                     <div id="imp-lista-categorias-chips" class="flex items-center gap-1.5 flex-wrap text-[9.5px] font-mono"></div>
 
                     <div class="border border-slate-200 rounded-2xl overflow-hidden">
@@ -22257,6 +22919,737 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
             </div>
         </div>
     </div>
+
+    <!-- MODAL GESTIÓN DE USUARIOS / EMPLEADOS CON PERMISOS POR CHULITOS (SOLO DUEÑO / MÁSTER) -->
+    <div id="modal-empleados-comercio" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-[135] p-1.5 sm:p-3 flex items-center justify-center hidden no-print" onclick="if(event.target === this) window.cerrarModalEmpleadosComercio()">
+        <div class="bg-white border border-slate-200 w-full max-w-3xl rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[94vh] text-xs font-bold">
+            <div class="bg-slate-900 px-4 sm:px-5 py-3.5 text-white flex justify-between items-center shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-amber-400/20 text-amber-300 border border-amber-400/30 flex items-center justify-center text-base shrink-0">
+                        <i class="fa-solid fa-user-gear"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-black text-xs sm:text-sm uppercase tracking-wider leading-tight">Usuarios / Empleados y Permisos</h3>
+                        <p class="text-[9.5px] font-mono text-slate-300">Crea accesos individuales y marca con chulito (☑) qué puede ver y hacer cada empleado</p>
+                    </div>
+                </div>
+                <button type="button" onclick="window.cerrarModalEmpleadosComercio()" class="bg-slate-800 hover:bg-rose-600 text-white border border-slate-700/80 px-2.5 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wide flex items-center gap-1 shrink-0 transition-colors" title="Salir"><i class="fa-solid fa-arrow-left text-[10px]"></i><span>Salir</span></button>
+            </div>
+
+            <div class="p-4 overflow-y-auto space-y-4 no-scrollbar flex-grow bg-slate-50/70">
+                <!-- FORMULARIO CREAR / EDITAR EMPLEADO -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 space-y-3 shadow-2xs">
+                    <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
+                        <span id="lbl-titulo-form-empleado" class="text-[11px] font-black uppercase text-slate-900 flex items-center gap-1.5">
+                            <i class="fa-solid fa-user-plus text-blue-600"></i> <span>Nuevo Usuario / Empleado</span>
+                        </span>
+                        <button type="button" id="btn-cancelar-edit-empleado" onclick="window.limpiarFormularioEmpleado()" class="hidden text-[10px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1 rounded-lg font-black uppercase">Cancelar edición</button>
+                    </div>
+
+                    <input type="hidden" id="emp-edit-id" value="">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="text-[9.5px] text-slate-600 uppercase font-black block mb-1">Nombre del Empleado *</label>
+                            <input type="text" id="emp-input-nombre" placeholder="Ej: María Pérez" class="input-clean uppercase">
+                        </div>
+                        <div>
+                            <label class="text-[9.5px] text-slate-600 uppercase font-black block mb-1">WhatsApp (Opcional — para enviar acceso)</label>
+                            <input type="tel" id="emp-input-wa" placeholder="Ej: 0424-0000000" class="input-clean font-mono">
+                        </div>
+                        <div>
+                            <label class="text-[9.5px] text-slate-600 uppercase font-black block mb-1">Usuario de Acceso *</label>
+                            <input type="text" id="emp-input-user" oninput="this.value = this.value.toLowerCase().replace(/[^a-z0-9._-]/g, '')" placeholder="Ej: caja1 o maria.caja" class="input-clean font-mono text-blue-700">
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="text-[9.5px] text-slate-600 uppercase font-black">Clave de Acceso *</label>
+                                <button type="button" onclick="window.toggleVisibilidadPassField('emp-input-pass')" class="text-[9.5px] text-blue-600 hover:text-blue-800 font-black uppercase">👁️ Ver/Ocultar</button>
+                            </div>
+                            <input type="password" id="emp-input-pass" placeholder="Mínimo 4 caracteres" class="input-clean font-mono font-black text-emerald-700">
+                        </div>
+                    </div>
+
+                    <!-- PERFILES RÁPIDOS DE 1 TOQUE -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+                            <span class="text-[10px] font-black uppercase text-slate-800 flex items-center gap-1.5">
+                                <i class="fa-solid fa-list-check text-blue-600"></i> <span>Permisos del Empleado (Marca con ☑)</span>
+                            </span>
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <button type="button" onclick="window.aplicarPlantillaPermisosEmpleado('CAJERO')" class="bg-blue-600 hover:bg-blue-500 text-white px-2.5 py-1 rounded-lg text-[9.5px] font-black uppercase shadow-2xs active:scale-95 transition-all">⚡ Perfil Cajero</button>
+                                <button type="button" onclick="window.aplicarPlantillaPermisosEmpleado('ENCARGADO')" class="bg-indigo-600 hover:bg-indigo-500 text-white px-2.5 py-1 rounded-lg text-[9.5px] font-black uppercase shadow-2xs active:scale-95 transition-all">⭐ Perfil Encargado</button>
+                                <button type="button" onclick="window.aplicarPlantillaPermisosEmpleado('LIMPIAR')" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 px-2 py-1 rounded-lg text-[9.5px] font-black uppercase">Desmarcar</button>
+                            </div>
+                        </div>
+
+                        <!-- BLOQUE 1: CAJA Y ATENCIÓN DIARIA -->
+                        <div class="space-y-1.5">
+                            <span class="text-[9px] font-mono font-black uppercase text-emerald-800 block">💵 Caja y Atención Diaria</span>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[10.5px]">
+                                <label class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-2.5 py-2 cursor-pointer hover:border-blue-400">
+                                    <input type="checkbox" id="chk-emp-perm-pos" class="accent-blue-600 w-4 h-4 rounded shrink-0">
+                                    <span><strong>Facturación POS</strong> (vender, escanear y cobrar)</span>
+                                </label>
+                                <label class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-2.5 py-2 cursor-pointer hover:border-blue-400">
+                                    <input type="checkbox" id="chk-emp-perm-fiados" class="accent-blue-600 w-4 h-4 rounded shrink-0">
+                                    <span><strong>Fiados y Abonos</strong> (consultar y cobrar créditos)</span>
+                                </label>
+                                <label class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-2.5 py-2 cursor-pointer hover:border-blue-400">
+                                    <input type="checkbox" id="chk-emp-perm-apartadosPres" class="accent-blue-600 w-4 h-4 rounded shrink-0">
+                                    <span><strong>Apartados y Presupuestos</strong></span>
+                                </label>
+                                <label class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-2.5 py-2 cursor-pointer hover:border-blue-400">
+                                    <input type="checkbox" id="chk-emp-perm-gastos" class="accent-blue-600 w-4 h-4 rounded shrink-0">
+                                    <span><strong>Registrar Gastos y Salidas</strong> (sin borrar)</span>
+                                </label>
+                                <label class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-2.5 py-2 cursor-pointer hover:border-blue-400 sm:col-span-2">
+                                    <input type="checkbox" id="chk-emp-perm-reporteZ" class="accent-blue-600 w-4 h-4 rounded shrink-0">
+                                    <span><strong>Ver Cierre del Día (Reporte Z)</strong> (cuadre de caja del turno)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- BLOQUE 2: INVENTARIO Y COMPRAS -->
+                        <div class="space-y-1.5 pt-1 border-t border-slate-200/70">
+                            <span class="text-[9px] font-mono font-black uppercase text-blue-800 block">📦 Inventario y Compras</span>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[10.5px]">
+                                <label class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-2.5 py-2 cursor-pointer hover:border-blue-400">
+                                    <input type="checkbox" id="chk-emp-perm-verInv" onchange="window.sincronizarLogicaChulitosEmpleado('verInv')" class="accent-blue-600 w-4 h-4 rounded shrink-0">
+                                    <span><strong>Ver Inventario</strong> (stock y precios de venta)</span>
+                                </label>
+                                <label class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-2.5 py-2 cursor-pointer hover:border-blue-400">
+                                    <input type="checkbox" id="chk-emp-perm-editarInv" onchange="window.sincronizarLogicaChulitosEmpleado('editarInv')" class="accent-blue-600 w-4 h-4 rounded shrink-0">
+                                    <span><strong>Crear, Editar, Borrar, Ajustar y Excel</strong></span>
+                                </label>
+                                <label class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-2.5 py-2 cursor-pointer hover:border-blue-400 sm:col-span-2">
+                                    <input type="checkbox" id="chk-emp-perm-compras" class="accent-blue-600 w-4 h-4 rounded shrink-0">
+                                    <span><strong>Compras y Proveedores</strong> (cargar facturas de mercancía)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- BLOQUE 3: CONTROL AVANZADO -->
+                        <div class="space-y-1.5 pt-1 border-t border-slate-200/70">
+                            <span class="text-[9px] font-mono font-black uppercase text-amber-800 block">🔐 Control Avanzado (Encargado / Supervisor)</span>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[10.5px]">
+                                <label class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-2.5 py-2 cursor-pointer hover:border-amber-400">
+                                    <input type="checkbox" id="chk-emp-perm-costosGanancias" class="accent-amber-600 w-4 h-4 rounded shrink-0">
+                                    <span><strong>Ver Costos, Ganancias y Cierre del Mes</strong></span>
+                                </label>
+                                <label class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-2.5 py-2 cursor-pointer hover:border-amber-400">
+                                    <input type="checkbox" id="chk-emp-perm-anularEliminar" class="accent-amber-600 w-4 h-4 rounded shrink-0">
+                                    <span><strong>Anular Notas y Eliminar Gastos</strong></span>
+                                </label>
+                                <label class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-2.5 py-2 cursor-pointer hover:border-amber-400">
+                                    <input type="checkbox" id="chk-emp-perm-tasa" class="accent-amber-600 w-4 h-4 rounded shrink-0">
+                                    <span><strong>Ajustar Tasa del Día</strong></span>
+                                </label>
+                                <label class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-2.5 py-2 cursor-pointer hover:border-amber-400">
+                                    <input type="checkbox" id="chk-emp-perm-vitrinaClientes" class="accent-amber-600 w-4 h-4 rounded shrink-0">
+                                    <span><strong>Vitrina Web y Directorio de Clientes</strong></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="window.guardarEmpleadoComercio()" class="btn-brand w-full py-3 text-xs shadow-md flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-floppy-disk"></i> <span id="lbl-btn-guardar-empleado">Guardar Usuario / Empleado</span>
+                    </button>
+                </div>
+
+                <!-- LISTA DE EMPLEADOS CREADOS -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between px-1">
+                        <span class="text-[10px] font-mono font-black uppercase text-slate-700">Empleados Registrados en tu Comercio</span>
+                        <span id="lbl-total-empleados-lista" class="text-[9.5px] font-mono font-black text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">0 usuarios</span>
+                    </div>
+                    <div id="lista-empleados-comercio-body" class="space-y-2.5"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =============================================================
+        // MÓDULO USUARIOS / EMPLEADOS CON PERMISOS POR CHULITOS (☑)
+        // =============================================================
+        window.PERMISOS_EMPLEADO_LISTA = [
+            { key: 'pos', label: 'Facturación POS' },
+            { key: 'fiados', label: 'Fiados y Abonos' },
+            { key: 'apartadosPres', label: 'Apartados y Presupuestos' },
+            { key: 'gastos', label: 'Registrar Gastos' },
+            { key: 'reporteZ', label: 'Cierre del Día (Z)' },
+            { key: 'verInv', label: 'Ver Inventario' },
+            { key: 'editarInv', label: 'Editar/Ajustar Inv. y Excel' },
+            { key: 'compras', label: 'Compras y Proveedores' },
+            { key: 'costosGanancias', label: 'Costos, Ganancias y Mes' },
+            { key: 'anularEliminar', label: 'Anular Notas / Borrar Gastos' },
+            { key: 'tasa', label: 'Ajustar Tasa del Día' },
+            { key: 'vitrinaClientes', label: 'Vitrina Web y Clientes' }
+        ];
+
+        window.esDuenoOMaster = function() {
+            return !!window.esMasterLogueado || !window.empleadoActivoSesion;
+        };
+
+        window.tienePermiso = function(clave) {
+            if (window.esMasterLogueado || !window.empleadoActivoSesion) return true;
+            const p = window.empleadoActivoSesion.permisos || {};
+            if (clave === 'verInv' && p.editarInv) return true;
+            return !!p[clave];
+        };
+
+        window.exigirPermiso = function(clave, nombreFuncion = 'esta sección') {
+            if (window.tienePermiso(clave)) return true;
+            alert(`🔒 Acceso restringido: Tu usuario no tiene permiso para "${nombreFuncion}". Solicítalo al dueño del comercio.`);
+            return false;
+        };
+
+        window.abrirModalFijarTasaManual = function() {
+            if (!window.exigirPermiso('tasa', 'Ajustar Tasa del Día')) return;
+            const inpCop = document.getElementById('apertura-tasa-cop');
+            const inpBs = document.getElementById('apertura-tasa-bs');
+            if (inpCop) inpCop.value = window.tasasConfig.cop || 3600;
+            if (inpBs) inpBs.value = window.tasasConfig.paridadBs || 3.3;
+            const modal = document.getElementById('modal-fijar-tasa-dia');
+            if (modal) modal.classList.remove('hidden');
+        };
+
+        window.bloquearResponsableSiEmpleado = function(inputId) {
+            const el = document.getElementById(inputId);
+            if (!el) return;
+            if (window.empleadoActivoSesion && !window.esMasterLogueado) {
+                el.value = (window.empleadoActivoSesion.nombre || window.empleadoActivoSesion.user || '').toUpperCase();
+                el.readOnly = true;
+                el.classList.add('bg-slate-100', 'cursor-not-allowed');
+                el.title = 'Responsable fijo según tu usuario de empleado';
+            } else {
+                el.readOnly = false;
+                el.classList.remove('bg-slate-100', 'cursor-not-allowed');
+                el.title = '';
+            }
+        };
+
+        window.restaurarInputsResponsableDesbloqueados = function() {
+            ['pos-input-cajero', 'gasto-input-responsable', 'inv-input-responsable', 'sub-input-responsable', 'aj2-input-responsable', 'prov-input-encargado'].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.readOnly = false;
+                el.classList.remove('bg-slate-100', 'cursor-not-allowed');
+            });
+        };
+
+        window.restaurarEmpleadoDesdeSesion = function(clienteObj, ses) {
+            if (!ses || (!ses.empleadoId && !ses.empleadoUser)) {
+                window.empleadoActivoSesion = null;
+                return true;
+            }
+            const emps = Array.isArray(clienteObj && clienteObj.empleados) ? clienteObj.empleados : [];
+            const emp = emps.find(e => e && (
+                (ses.empleadoId && e.id === ses.empleadoId) ||
+                (ses.empleadoUser && e.user && e.user.toLowerCase() === ses.empleadoUser.toLowerCase())
+            ));
+            if (!emp || emp.activo === false) {
+                window.empleadoActivoSesion = null;
+                return false;
+            }
+            window.empleadoActivoSesion = emp;
+            window.cajeroActual = (emp.nombre || emp.user || '').toUpperCase();
+            try { sessionStorage.setItem("tcl_cajero_turno", window.cajeroActual); } catch (e) {}
+            return true;
+        };
+
+        window.autenticarEmpleadoEnComercios = async function(usrRaw, passRaw, passHash) {
+            const usr = String(usrRaw || '').trim().toLowerCase();
+            if (!usr || !passRaw) return null;
+
+            const revisarComercio = (cli) => {
+                if (!cli || !Array.isArray(cli.empleados) || cli.empleados.length === 0) return null;
+                const emp = cli.empleados.find(e =>
+                    e && e.user && String(e.user).trim().toLowerCase() === usr &&
+                    (e.pass === passRaw || (e.passHash && passHash && e.passHash === passHash))
+                );
+                if (!emp) return null;
+                if (emp.activo === false) {
+                    return { bloqueado: true, motivo: 'Tu usuario de empleado se encuentra PAUSADO por el dueño del comercio.' };
+                }
+                return { cliente: cli, empleado: emp };
+            };
+
+            // 1. Si ya hay un comercio en contexto (ej. ?comercio=slug&modo=admin o Vitrina), refrescarlo desde Firestore primero
+            if (window.dbNube && window.clienteActivoSesion) {
+                const slugCtx = (window.clienteActivoSesion.slug || window.clienteActivoSesion.user || '').toLowerCase().trim();
+                if (slugCtx) {
+                    try {
+                        const docCtx = await window.dbNube.collection('comercios_saas').doc(slugCtx).get({ source: 'server' })
+                            .catch(() => window.dbNube.collection('comercios_saas').doc(slugCtx).get());
+                        if (docCtx && docCtx.exists) {
+                            const cliFresh = { ...window.clienteActivoSesion, ...docCtx.data() };
+                            const rCtx = revisarComercio(cliFresh);
+                            if (rCtx) return rCtx;
+                        }
+                    } catch (eCtx) {}
+                }
+            }
+
+            // 2. Buscar en Firestore en cualquier comercio que tenga ese usuario en su índice usuariosEmpleados
+            if (window.dbNube) {
+                try {
+                    const snapEmp = await window.dbNube.collection('comercios_saas').where('usuariosEmpleados', 'array-contains', usr).get({ source: 'server' })
+                        .catch(() => window.dbNube.collection('comercios_saas').where('usuariosEmpleados', 'array-contains', usr).get());
+                    if (snapEmp && !snapEmp.empty) {
+                        for (const d of snapEmp.docs) {
+                            const cliNube = d.data();
+                            const rNube = revisarComercio(cliNube);
+                            if (rNube) {
+                                if (rNube.cliente) {
+                                    if (!Array.isArray(window.dbClientesSaaS)) window.dbClientesSaaS = [];
+                                    const slugN = (rNube.cliente.slug || rNube.cliente.user || '').toLowerCase().trim();
+                                    const idxL = window.dbClientesSaaS.findIndex(x => (x.slug || x.user || '').toLowerCase().trim() === slugN);
+                                    if (idxL === -1) window.dbClientesSaaS.push(rNube.cliente);
+                                    else window.dbClientesSaaS[idxL] = rNube.cliente;
+                                    window.guardarClientesEnStorage();
+                                }
+                                return rNube;
+                            }
+                        }
+                    }
+                } catch (eNubeEmp) {
+                    console.warn("Aviso búsqueda empleado nube:", eNubeEmp);
+                }
+            }
+
+            // 3. Fallback local en memoria
+            if (window.clienteActivoSesion) {
+                const rLocCtx = revisarComercio(window.clienteActivoSesion);
+                if (rLocCtx) return rLocCtx;
+            }
+            for (const cli of (window.dbClientesSaaS || [])) {
+                const rLoc = revisarComercio(cli);
+                if (rLoc) return rLoc;
+            }
+            return null;
+        };
+
+        window.actualizarBadgeEmpleadosPanel = function() {
+            const b = document.getElementById('badge-cnt-empleados-com');
+            if (!b) return;
+            const emps = (window.clienteActivoSesion && Array.isArray(window.clienteActivoSesion.empleados)) ? window.clienteActivoSesion.empleados : [];
+            b.innerText = emps.length;
+        };
+
+        window.aplicarPermisosEmpleadoUI = function() {
+            const esDueno = window.esDuenoOMaster();
+            const setVis = (id, show) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (show) el.classList.remove('hidden');
+                else el.classList.add('hidden');
+            };
+
+            // 1. Cabecera del Panel Cliente
+            const badgeEmp = document.getElementById('badge-sesion-empleado-panel');
+            const lblEmp = document.getElementById('lbl-sesion-empleado-panel');
+            if (badgeEmp && lblEmp) {
+                if (!esDueno && window.empleadoActivoSesion) {
+                    lblEmp.innerText = `USUARIO: ${(window.empleadoActivoSesion.nombre || window.empleadoActivoSesion.user || 'EMPLEADO').toUpperCase()}`;
+                    badgeEmp.classList.remove('hidden');
+                } else {
+                    badgeEmp.classList.add('hidden');
+                }
+            }
+            setVis('btn-panel-clave-cliente', esDueno);
+            setVis('caja-contador-cobertura-cliente', esDueno);
+            setVis('btn-panel-ajustar-tasa', window.tienePermiso('tasa'));
+            setVis('btn-pos-ajustar-tasa', window.tienePermiso('tasa'));
+
+            // 2. KPIs superiores
+            const verVentasKpi = window.tienePermiso('pos') || window.tienePermiso('reporteZ') || window.tienePermiso('costosGanancias');
+            const verNotasKpi = window.tienePermiso('pos') || window.tienePermiso('reporteZ') || window.tienePermiso('anularEliminar');
+            const verFiadosKpi = window.tienePermiso('fiados');
+            setVis('kpi-card-ventas-hoy', verVentasKpi);
+            setVis('kpi-card-notas-hoy', verNotasKpi);
+            setVis('kpi-card-por-cobrar', verFiadosKpi);
+            const gridKpis = document.getElementById('grid-kpis-panel-cliente');
+            if (gridKpis) {
+                const cntKpis = [verVentasKpi, verNotasKpi, verFiadosKpi].filter(Boolean).length;
+                if (cntKpis === 0) gridKpis.classList.add('hidden');
+                else {
+                    gridKpis.classList.remove('hidden');
+                    gridKpis.style.gridTemplateColumns = `repeat(${cntKpis}, minmax(0, 1fr))`;
+                }
+            }
+            if (!verFiadosKpi) setVis('banner-alerta-morosos-panel', false);
+
+            // 3. Botón POS y Operación Diaria
+            setVis('btn-panel-facturar-pos', window.tienePermiso('pos'));
+            const verHist = window.tienePermiso('pos') || window.tienePermiso('reporteZ') || window.tienePermiso('anularEliminar');
+            const verInv = window.tienePermiso('verInv') || window.tienePermiso('editarInv');
+            const verFia = window.tienePermiso('fiados');
+            const verGas = window.tienePermiso('gastos');
+            const verRZ = window.tienePermiso('reporteZ');
+            setVis('btn-panel-historial-notas', verHist);
+            setVis('btn-panel-inventario', verInv);
+            setVis('btn-panel-fiados', verFia);
+            setVis('btn-panel-gastos', verGas);
+            setVis('btn-panel-reporte-z', verRZ);
+            setVis('sec-operacion-diaria-panel', verHist || verInv || verFia || verGas || verRZ);
+
+            // 4. Herramientas Avanzadas
+            const verComp = window.tienePermiso('compras');
+            const verMes = window.tienePermiso('costosGanancias');
+            const verAptPres = window.tienePermiso('apartadosPres');
+            const verVitCli = window.tienePermiso('vitrinaClientes');
+            setVis('btn-panel-compras', verComp);
+            setVis('btn-panel-cierre-mes', verMes);
+            setVis('btn-panel-apartados', verAptPres);
+            setVis('btn-panel-presupuestos', verAptPres);
+            setVis('btn-panel-directorio-clientes', verVitCli);
+            setVis('btn-panel-usuarios-empleados', esDueno);
+            setVis('card-herramientas-avanzadas-panel', verComp || verMes || verAptPres || verVitCli || esDueno);
+
+            // 5. Catálogo Web en Línea
+            setVis('card-vitrina-web-panel', verVitCli);
+
+            // 6. Barra Inferior Neón en POS
+            const bbg = document.getElementById('bottom-bar-gerencial');
+            if (bbg) {
+                const neonMap = [
+                    { id: 'btn-neon-rz', ok: verRZ },
+                    { id: 'btn-neon-gastos', ok: verGas },
+                    { id: 'btn-neon-inv', ok: verInv },
+                    { id: 'btn-neon-compras', ok: verComp },
+                    { id: 'btn-neon-cierres', ok: verMes }
+                ];
+                let cntNeon = 0;
+                neonMap.forEach(item => {
+                    setVis(item.id, item.ok);
+                    if (item.ok) cntNeon++;
+                });
+                if (cntNeon > 0) {
+                    bbg.style.gridTemplateColumns = `repeat(${cntNeon}, minmax(0, 1fr))`;
+                } else {
+                    bbg.classList.add('hidden');
+                }
+            }
+
+            // 7. Controles internos de Inventario General
+            const puedeEditInv = window.tienePermiso('editarInv');
+            const puedeCostos = window.tienePermiso('costosGanancias');
+            setVis('btn-inv-ajuste', puedeEditInv);
+            setVis('btn-inv-importar-excel', puedeEditInv);
+            setVis('btn-inv-exportar-wrap', verInv);
+            setVis('btn-inv-movimientos', puedeEditInv || puedeCostos);
+            setVis('box-valorizacion-inventario', puedeCostos);
+        };
+
+        window.sincronizarLogicaChulitosEmpleado = function(origen) {
+            const cVer = document.getElementById('chk-emp-perm-verInv');
+            const cEd = document.getElementById('chk-emp-perm-editarInv');
+            if (!cVer || !cEd) return;
+            if (origen === 'editarInv' && cEd.checked) {
+                cVer.checked = true;
+            } else if (origen === 'verInv' && !cVer.checked) {
+                cEd.checked = false;
+            }
+        };
+
+        window.aplicarPlantillaPermisosEmpleado = function(perfil) {
+            const mapa = {};
+            if (perfil === 'CAJERO') {
+                Object.assign(mapa, {
+                    pos: true, fiados: true, apartadosPres: true, gastos: true, reporteZ: true,
+                    verInv: true, editarInv: false, compras: false,
+                    costosGanancias: false, anularEliminar: false, tasa: false, vitrinaClientes: false
+                });
+            } else if (perfil === 'ENCARGADO') {
+                Object.assign(mapa, {
+                    pos: true, fiados: true, apartadosPres: true, gastos: true, reporteZ: true,
+                    verInv: true, editarInv: true, compras: true,
+                    costosGanancias: false, anularEliminar: false, tasa: true, vitrinaClientes: true
+                });
+            }
+            window.PERMISOS_EMPLEADO_LISTA.forEach(p => {
+                const chk = document.getElementById(`chk-emp-perm-${p.key}`);
+                if (chk) chk.checked = !!mapa[p.key];
+            });
+        };
+
+        window.limpiarFormularioEmpleado = function() {
+            const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+            setV('emp-edit-id', '');
+            setV('emp-input-nombre', '');
+            setV('emp-input-wa', '');
+            setV('emp-input-user', '');
+            setV('emp-input-pass', '');
+            const inpPass = document.getElementById('emp-input-pass');
+            if (inpPass) inpPass.type = 'password';
+            const tit = document.getElementById('lbl-titulo-form-empleado');
+            if (tit) tit.innerHTML = `<i class="fa-solid fa-user-plus text-blue-600"></i> <span>Nuevo Usuario / Empleado</span>`;
+            const btnSave = document.getElementById('lbl-btn-guardar-empleado');
+            if (btnSave) btnSave.innerText = 'Guardar Usuario / Empleado';
+            const btnCanc = document.getElementById('btn-cancelar-edit-empleado');
+            if (btnCanc) btnCanc.classList.add('hidden');
+            window.aplicarPlantillaPermisosEmpleado('CAJERO');
+        };
+
+        window.abrirModalEmpleadosComercio = function() {
+            if (!window.esDuenoOMaster()) {
+                alert("🔒 Solo el dueño del comercio puede crear o modificar usuarios empleados.");
+                return;
+            }
+            window.limpiarFormularioEmpleado();
+            window.renderizarListaEmpleadosComercio();
+            const modal = document.getElementById('modal-empleados-comercio');
+            if (modal) modal.classList.remove('hidden');
+        };
+
+        window.cerrarModalEmpleadosComercio = function() {
+            const modal = document.getElementById('modal-empleados-comercio');
+            if (modal) modal.classList.add('hidden');
+        };
+
+        window.persistirEmpleadosEnComercio = async function(listaEmpleados) {
+            if (!window.clienteActivoSesion) return;
+            const slug = (window.clienteActivoSesion.slug || window.clienteActivoSesion.user || 'demo').toLowerCase().trim();
+            const usuariosEmpleados = listaEmpleados.map(e => String(e.user || '').toLowerCase().trim()).filter(Boolean);
+
+            window.clienteActivoSesion.empleados = listaEmpleados;
+            window.clienteActivoSesion.usuariosEmpleados = usuariosEmpleados;
+
+            if (Array.isArray(window.dbClientesSaaS)) {
+                const idxC = window.dbClientesSaaS.findIndex(c => (c.slug || c.user || '').toLowerCase().trim() === slug);
+                if (idxC !== -1) {
+                    window.dbClientesSaaS[idxC].empleados = listaEmpleados;
+                    window.dbClientesSaaS[idxC].usuariosEmpleados = usuariosEmpleados;
+                }
+            }
+            window.guardarClientesEnStorage();
+            window.actualizarBadgeEmpleadosPanel();
+
+            if (window.dbNube) {
+                try {
+                    const docKeys = new Set([
+                        window.clienteActivoSesion.id,
+                        window.clienteActivoSesion._docId,
+                        slug,
+                        (window.clienteActivoSesion.user || '').toLowerCase().trim()
+                    ].filter(Boolean));
+                    for (const dk of docKeys) {
+                        await window.dbNube.collection('comercios_saas').doc(String(dk)).set({
+                            empleados: listaEmpleados,
+                            usuariosEmpleados: usuariosEmpleados,
+                            empleadosActualizadosMs: Date.now()
+                        }, { merge: true });
+                    }
+                } catch (eEmpCloud) {
+                    console.warn("Aviso sincronización empleados nube:", eEmpCloud);
+                }
+            }
+        };
+
+        window.guardarEmpleadoComercio = async function() {
+            if (!window.esDuenoOMaster() || !window.clienteActivoSesion) return;
+            const editId = (document.getElementById('emp-edit-id')?.value || '').trim();
+            const nombre = (document.getElementById('emp-input-nombre')?.value || '').trim().toUpperCase();
+            const wa = (document.getElementById('emp-input-wa')?.value || '').trim();
+            const user = (document.getElementById('emp-input-user')?.value || '').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
+            const pass = (document.getElementById('emp-input-pass')?.value || '').trim();
+
+            if (!nombre || !user || !pass) {
+                alert("⚠️ Completa el Nombre, Usuario y Clave de acceso del empleado.");
+                return;
+            }
+            if (pass.length < 4) {
+                alert("⚠️ La clave del empleado debe tener al menos 4 caracteres.");
+                return;
+            }
+            const userDueno = (window.clienteActivoSesion.user || window.clienteActivoSesion.slug || '').toLowerCase().trim();
+            if (user === userDueno || user === 'tucocel') {
+                alert("⚠️ Ese nombre de usuario está reservado. Elige un usuario distinto para tu empleado (ej: caja1).");
+                return;
+            }
+
+            const permisos = {};
+            let cntMarcados = 0;
+            window.PERMISOS_EMPLEADO_LISTA.forEach(p => {
+                const chk = document.getElementById(`chk-emp-perm-${p.key}`);
+                const val = !!(chk && chk.checked);
+                permisos[p.key] = val;
+                if (val) cntMarcados++;
+            });
+            if (permisos.editarInv) permisos.verInv = true;
+            if (cntMarcados === 0) {
+                alert("⚠️ Marca al menos un permiso con chulito (☑) para que el empleado pueda usar el sistema.");
+                return;
+            }
+
+            const lista = Array.isArray(window.clienteActivoSesion.empleados) ? [...window.clienteActivoSesion.empleados] : [];
+            const duplicado = lista.find(e => e && e.id !== editId && String(e.user || '').toLowerCase() === user);
+            if (duplicado) {
+                alert("⚠️ Ya existe otro empleado con ese usuario. Elige uno diferente.");
+                return;
+            }
+
+            const passHash = (typeof window.calcularHashSHA256 === 'function') ? await window.calcularHashSHA256(pass) : '';
+            if (editId) {
+                const idx = lista.findIndex(e => e && e.id === editId);
+                if (idx !== -1) {
+                    lista[idx] = {
+                        ...lista[idx],
+                        nombre,
+                        wa,
+                        user,
+                        pass,
+                        passHash,
+                        permisos,
+                        actualizadoMs: Date.now()
+                    };
+                }
+            } else {
+                lista.unshift({
+                    id: 'emp_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4),
+                    nombre,
+                    wa,
+                    user,
+                    pass,
+                    passHash,
+                    activo: true,
+                    permisos,
+                    creadoMs: Date.now(),
+                    actualizadoMs: Date.now()
+                });
+            }
+
+            await window.persistirEmpleadosEnComercio(lista);
+            window.limpiarFormularioEmpleado();
+            window.renderizarListaEmpleadosComercio();
+            alert(editId ? "✅ Usuario empleado actualizado y sincronizado en vivo." : "✅ Nuevo usuario empleado creado con éxito.");
+        };
+
+        window.editarEmpleadoComercio = function(empId) {
+            if (!window.esDuenoOMaster() || !window.clienteActivoSesion) return;
+            const lista = Array.isArray(window.clienteActivoSesion.empleados) ? window.clienteActivoSesion.empleados : [];
+            const emp = lista.find(e => e && e.id === empId);
+            if (!emp) return;
+
+            document.getElementById('emp-edit-id').value = emp.id;
+            document.getElementById('emp-input-nombre').value = emp.nombre || '';
+            document.getElementById('emp-input-wa').value = emp.wa || '';
+            document.getElementById('emp-input-user').value = emp.user || '';
+            document.getElementById('emp-input-pass').value = emp.pass || '';
+
+            const p = emp.permisos || {};
+            window.PERMISOS_EMPLEADO_LISTA.forEach(item => {
+                const chk = document.getElementById(`chk-emp-perm-${item.key}`);
+                if (chk) chk.checked = !!p[item.key];
+            });
+
+            const tit = document.getElementById('lbl-titulo-form-empleado');
+            if (tit) tit.innerHTML = `<i class="fa-solid fa-pen-to-square text-amber-600"></i> <span>Editando a ${window.escapeHTML(emp.nombre)}</span>`;
+            const btnSave = document.getElementById('lbl-btn-guardar-empleado');
+            if (btnSave) btnSave.innerText = 'Actualizar Permisos y Datos';
+            const btnCanc = document.getElementById('btn-cancelar-edit-empleado');
+            if (btnCanc) btnCanc.classList.remove('hidden');
+
+            const bodyEl = document.querySelector('#modal-empleados-comercio .overflow-y-auto');
+            if (bodyEl) bodyEl.scrollTop = 0;
+        };
+
+        window.toggleEstadoEmpleadoComercio = async function(empId) {
+            if (!window.esDuenoOMaster() || !window.clienteActivoSesion) return;
+            const lista = Array.isArray(window.clienteActivoSesion.empleados) ? [...window.clienteActivoSesion.empleados] : [];
+            const idx = lista.findIndex(e => e && e.id === empId);
+            if (idx === -1) return;
+            lista[idx] = { ...lista[idx], activo: (lista[idx].activo === false), actualizadoMs: Date.now() };
+            await window.persistirEmpleadosEnComercio(lista);
+            window.renderizarListaEmpleadosComercio();
+        };
+
+        window.eliminarEmpleadoComercio = async function(empId) {
+            if (!window.esDuenoOMaster() || !window.clienteActivoSesion) return;
+            const lista = Array.isArray(window.clienteActivoSesion.empleados) ? window.clienteActivoSesion.empleados : [];
+            const emp = lista.find(e => e && e.id === empId);
+            if (!emp) return;
+            if (!confirm(`⚠️ ¿Eliminar definitivamente al usuario "${emp.nombre}" (${emp.user})?`)) return;
+            const nueva = lista.filter(e => e && e.id !== empId);
+            await window.persistirEmpleadosEnComercio(nueva);
+            window.renderizarListaEmpleadosComercio();
+        };
+
+        window.enviarAccesoEmpleadoWhatsApp = function(empId) {
+            if (!window.clienteActivoSesion) return;
+            const lista = Array.isArray(window.clienteActivoSesion.empleados) ? window.clienteActivoSesion.empleados : [];
+            const emp = lista.find(e => e && e.id === empId);
+            if (!emp) return;
+
+            const slug = (window.clienteActivoSesion.slug || window.clienteActivoSesion.user || '').toLowerCase().trim();
+            const nomComercio = (window.clienteActivoSesion.nombre || 'NUESTRO COMERCIO').toUpperCase();
+            let baseUrl = window.location.href.split('?')[0].split('#')[0];
+            if (!baseUrl.startsWith('http')) baseUrl = 'https://tucocel.github.io/tclcomercioweb/';
+            const linkAcceso = `${baseUrl}?comercio=${slug}&modo=admin`;
+
+            const activos = window.PERMISOS_EMPLEADO_LISTA
+                .filter(item => emp.permisos && emp.permisos[item.key])
+                .map(item => `✅ ${item.label}`);
+
+            const msj = `👋 *¡Hola ${emp.nombre}!*\n` +
+                `Aquí tienes tu acceso personal al sistema de *${nomComercio}*:\n\n` +
+                `🔗 *Enlace de acceso:* ${linkAcceso}\n` +
+                `👤 *Usuario:* ${emp.user}\n` +
+                `🔑 *Clave:* ${emp.pass}\n\n` +
+                `📋 *Funciones habilitadas para tu turno:*\n${activos.join('\n')}\n\n` +
+                `_Sistema TCL Comercio Web — TUCOCEL C.A._`;
+
+            const tel = (emp.wa || '').replace(/[^0-9]/g, '');
+            window.despacharWhatsApp(tel, msj);
+        };
+
+        window.renderizarListaEmpleadosComercio = function() {
+            const box = document.getElementById('lista-empleados-comercio-body');
+            const lblTot = document.getElementById('lbl-total-empleados-lista');
+            const lista = (window.clienteActivoSesion && Array.isArray(window.clienteActivoSesion.empleados)) ? window.clienteActivoSesion.empleados : [];
+            if (lblTot) lblTot.innerText = `${lista.length} ${lista.length === 1 ? 'usuario' : 'usuarios'}`;
+            if (!box) return;
+
+            if (lista.length === 0) {
+                box.innerHTML = `<div class="bg-white border border-dashed border-slate-300 rounded-2xl p-6 text-center text-slate-500 text-xs font-semibold">Aún no has creado empleados. Llena el formulario arriba, marca los chulitos (☑) de lo que podrá usar y guarda.</div>`;
+                return;
+            }
+
+            box.innerHTML = lista.map(emp => {
+                const estaActivo = emp.activo !== false;
+                const permisosActivos = window.PERMISOS_EMPLEADO_LISTA.filter(item => emp.permisos && emp.permisos[item.key]);
+                const chipsHtml = permisosActivos.map(item =>
+                    `<span class="bg-blue-50 text-blue-800 border border-blue-200 px-1.5 py-0.5 rounded-md text-[8.5px] font-black">☑ ${window.escapeHTML(item.label)}</span>`
+                ).join('');
+                return `
+                    <div class="bg-white border ${estaActivo ? 'border-slate-200' : 'border-rose-300 bg-rose-50/40 opacity-85'} rounded-2xl p-3 space-y-2.5 shadow-2xs">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0 flex-1 space-y-0.5">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <strong class="text-xs sm:text-sm font-black text-slate-900 uppercase">${window.escapeHTML(emp.nombre)}</strong>
+                                    <span class="${estaActivo ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-rose-100 text-rose-800 border-rose-300'} border px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase">${estaActivo ? '🟢 Activo' : '⏸️ Pausado'}</span>
+                                </div>
+                                <div class="text-[10px] font-mono text-slate-600 flex items-center gap-2 flex-wrap">
+                                    <span>👤 Usuario: <strong class="text-blue-700">${window.escapeHTML(emp.user)}</strong></span>
+                                    <span>🔑 Clave: <strong class="text-slate-900">${window.escapeHTML(emp.pass || '••••')}</strong></span>
+                                    ${emp.wa ? `<span>📞 ${window.escapeHTML(emp.wa)}</span>` : ''}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-1">${chipsHtml}</div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-1.5 border-t border-slate-100">
+                            <button type="button" onclick="window.enviarAccesoEmpleadoWhatsApp('${window.escapeHTML(emp.id)}')" class="bg-emerald-600 hover:bg-emerald-500 text-white py-2 px-2 rounded-xl text-[9.5px] font-black uppercase flex items-center justify-center gap-1"><i class="fa-brands fa-whatsapp"></i> <span>WhatsApp</span></button>
+                            <button type="button" onclick="window.editarEmpleadoComercio('${window.escapeHTML(emp.id)}')" class="bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 py-2 px-2 rounded-xl text-[9.5px] font-black uppercase flex items-center justify-center gap-1"><i class="fa-solid fa-pen text-[9px]"></i> <span>Editar</span></button>
+                            <button type="button" onclick="window.toggleEstadoEmpleadoComercio('${window.escapeHTML(emp.id)}')" class="bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 py-2 px-2 rounded-xl text-[9.5px] font-black uppercase flex items-center justify-center gap-1"><i class="fa-solid ${estaActivo ? 'fa-pause' : 'fa-play'} text-[9px]"></i> <span>${estaActivo ? 'Pausar' : 'Activar'}</span></button>
+                            <button type="button" onclick="window.eliminarEmpleadoComercio('${window.escapeHTML(emp.id)}')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 py-2 px-2 rounded-xl text-[9.5px] font-black uppercase flex items-center justify-center gap-1"><i class="fa-solid fa-trash-can text-[9px]"></i> <span>Eliminar</span></button>
+                        </div>
+                    </div>`;
+            }).join('');
+        };
+    </script>
 
     <!-- MODAL DIRECTORIO DE CLIENTES & SEGUIMIENTO WHATSAPP -->
     <div id="modal-directorio-clientes" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md z-[85] p-1.5 sm:p-3 flex items-center justify-center hidden no-print">
