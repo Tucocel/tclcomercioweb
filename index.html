@@ -3712,7 +3712,7 @@
             return parseInt(localStorage.getItem('tcl_ultima_actividad_ts') || '0', 10);
         };
         window.setUltimaActividadTimestamp = function() {
-            localStorage.setItem('tcl_ultima_actividad_ts', Date.now().toString());
+            try { localStorage.setItem('tcl_ultima_actividad_ts', Date.now().toString()); } catch (e) {}
         };
 
         window.resetTimerInactividad = function() {
@@ -4876,6 +4876,7 @@ Ingrese monto abonado ($ USD):`, saldoActual.toFixed(2))) || 0;
         // CONTROL SWITCH ON / OFF DE VITRINA WEB
         // -------------------------------------------------------------
         window.conmutarEstadoVitrinaWeb = async function() {
+            if (typeof window.exigirPermiso === 'function' && !window.exigirPermiso('vitrinaClientes', 'Controlar Vitrina Web')) return;
             window.vitrinaPrendida = !window.vitrinaPrendida;
             if (window.clienteActivoSesion) {
                 window.clienteActivoSesion.vitrinaPrendida = window.vitrinaPrendida;
@@ -4966,6 +4967,7 @@ Ingrese monto abonado ($ USD):`, saldoActual.toFixed(2))) || 0;
         };
 
         window.abrirModalResenaComercio = function() {
+            if (typeof window.exigirPermiso === 'function' && !window.exigirPermiso('vitrinaClientes', 'Editar Reseña de Vitrina')) return;
             const resena = (window.clienteActivoSesion && window.clienteActivoSesion.resenaComercio)
                 ? String(window.clienteActivoSesion.resenaComercio).trim().slice(0, 160)
                 : '';
@@ -4995,6 +4997,7 @@ Ingrese monto abonado ($ USD):`, saldoActual.toFixed(2))) || 0;
         };
 
         window.guardarResenaComercio = async function() {
+            if (typeof window.exigirPermiso === 'function' && !window.exigirPermiso('vitrinaClientes', 'Guardar Reseña de Vitrina')) return;
             if (!window.clienteActivoSesion) return;
             const ta = document.getElementById('textarea-resena-comercio');
             const textoLimpio = (ta ? ta.value : '').replace(/\s+/g, ' ').trim().slice(0, 160);
@@ -5036,6 +5039,7 @@ Ingrese monto abonado ($ USD):`, saldoActual.toFixed(2))) || 0;
         };
 
         window.actualizarMonedasVisiblesVitrina = async function() {
+            if (typeof window.exigirPermiso === 'function' && !window.exigirPermiso('vitrinaClientes', 'Configurar Monedas de Vitrina')) return;
             const cUsd = document.getElementById('chk-vitrina-moneda-usd');
             const cCop = document.getElementById('chk-vitrina-moneda-cop');
             const cBs = document.getElementById('chk-vitrina-moneda-bs');
@@ -5349,7 +5353,12 @@ Ingrese monto abonado ($ USD):`, saldoActual.toFixed(2))) || 0;
             }
             const prodObj = (window.dbInventario || []).find(p => p.id === id);
             const nomProdElim = prodObj ? prodObj.nombre : 'este producto';
-            if (!confirm(`⚠️ ¿Desea eliminar definitivamente "${nomProdElim}" del inventario?\nResponsable: ${responsableElim}`)) return;
+            const msgConfElim =
+                `⚠️ Estás a punto de borrar "${nomProdElim}" del inventario y de la nube.\n\n` +
+                `Esta acción es bajo tu responsabilidad: si deseas tenerlo nuevamente después, tendrás que volver a crearlo.\n\n` +
+                `Responsable: ${responsableElim}\n` +
+                `¿Deseas continuar y eliminarlo de la nube?`;
+            if (!confirm(msgConfElim)) return;
             const slug = (window.clienteActivoSesion && (window.clienteActivoSesion.slug || window.clienteActivoSesion.user)) ? (window.clienteActivoSesion.slug || window.clienteActivoSesion.user).toLowerCase().trim() : 'demo';
 
             // 1. Borrado atómico directo en Firebase Firestore
@@ -5378,6 +5387,7 @@ Ingrese monto abonado ($ USD):`, saldoActual.toFixed(2))) || 0;
         };
 
         window.guardarEdicionRapidaSubmodal = function() {
+            if (typeof window.exigirPermiso === 'function' && !window.exigirPermiso('editarInv', 'Editar Productos')) return;
             const id = document.getElementById('sub-edit-id').value;
             const subCod = document.getElementById('sub-input-codigo');
             const codigo = subCod ? subCod.value.trim() : '';
@@ -5847,7 +5857,7 @@ Ingrese monto abonado ($ USD):`, saldoActual.toFixed(2))) || 0;
                 totalBs: totalMomentoBs
             };
 
-            window.notaPendiente.items.forEach(async (it) => {
+            await Promise.all(window.notaPendiente.items.map(async (it) => {
                 if (!it.id.startsWith('libre_')) {
                     const prod = window.dbInventario.find(p => p.id === it.id);
                     if (prod && !prod.esServicio) {
@@ -5856,11 +5866,11 @@ Ingrese monto abonado ($ USD):`, saldoActual.toFixed(2))) || 0;
                         prod.actualizadoMs = Date.now();
                         const okAtomic = await window.ajustarStockAtomicoFirebase(slug, prod.id, -cantRestar, 0);
                         if (!okAtomic && typeof window.sincronizarTenantConFirebase === 'function') {
-                            window.sincronizarTenantConFirebase('inventario', prod);
+                            await window.sincronizarTenantConFirebase('inventario', prod);
                         }
                     }
                 }
-            });
+            }));
             window.guardarInventarioEnStorage();
             window.renderizarTablaModalInventario();
             window.renderizarProductosVitrina();
@@ -5874,9 +5884,9 @@ Ingrese monto abonado ($ USD):`, saldoActual.toFixed(2))) || 0;
                 window.eliminarPresupuestoConvertidoSilencioso(idPresPOS);
             }
 
-            // 8. Sincronizar documento individual por transacción en Firestore
+            // 8. Sincronizar documento individual por transacción en Firestore y esperar confirmación
             if (typeof window.sincronizarTenantConFirebase === 'function') {
-                window.sincronizarTenantConFirebase('ventas', window.notaPendiente);
+                await window.sincronizarTenantConFirebase('ventas', window.notaPendiente);
             }
 
             const totalCOP = totalMomentoCOP;
@@ -7132,8 +7142,8 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
             if (copCli) copCli.value = nuevoCop;
             if (bsCli) bsCli.value = nuevoBs;
 
-            localStorage.setItem(`tcl_tenant_${slug}_tasa_fijada_fecha`, hoyStr);
-            localStorage.setItem(`tcl_tenant_${slug}_base_caja_inicial_${hoyStr}`, nuevaBase.toString());
+            window.tclSafeSetItem(`tcl_tenant_${slug}_tasa_fijada_fecha`, hoyStr);
+            window.tclSafeSetItem(`tcl_tenant_${slug}_base_caja_inicial_${hoyStr}`, nuevaBase.toString());
             window.persistirTasasComercioActivo();
 
             document.getElementById('modal-fijar-tasa-dia').classList.add('hidden');
@@ -8843,7 +8853,7 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
             }
         };
 
-        window.anularNotaInventario = function() {
+        window.anularNotaInventario = async function() {
             if (typeof window.exigirPermiso === 'function' && !window.exigirPermiso('anularEliminar', 'Anular Notas')) return;
             const id = document.getElementById('gestion-nota-real-id').value;
             const n = window.dbVentas.find(x => x.id === id);
@@ -8858,8 +8868,8 @@ El inventario será restaurado.`)) {
                 const slugAnul = (window.clienteActivoSesion && (window.clienteActivoSesion.slug || window.clienteActivoSesion.user))
                     ? (window.clienteActivoSesion.slug || window.clienteActivoSesion.user).toLowerCase().trim()
                     : 'demo';
-                n.items.forEach(async (it) => {
-                    if (!it.id.startsWith('libre_')) {
+                await Promise.all((n.items || []).map(async (it) => {
+                    if (it && it.id && !it.id.startsWith('libre_')) {
                         const p = window.dbInventario.find(inv => inv.id === it.id);
                         if (p && !p.esServicio) {
                             const cantDev = Number(it.cant) || 0;
@@ -8867,18 +8877,18 @@ El inventario será restaurado.`)) {
                             p.actualizadoMs = Date.now();
                             const okInc = await window.ajustarStockAtomicoFirebase(slugAnul, p.id, cantDev, 0);
                             if (!okInc && typeof window.sincronizarTenantConFirebase === 'function') {
-                                window.sincronizarTenantConFirebase('inventario', p);
+                                await window.sincronizarTenantConFirebase('inventario', p);
                             }
                         }
                     }
-                });
+                }));
                 n.estado = 'ANULADA';
                 n.actualizadoMs = Date.now();
                 
                 window.guardarInventarioEnStorage();
                 window.guardarVentasEnStorage();
                 if (typeof window.sincronizarTenantConFirebase === 'function') {
-                    window.sincronizarTenantConFirebase('ventas', n);
+                    await window.sincronizarTenantConFirebase('ventas', n);
                 }
                 if (typeof window.actualizarKPIsPanelCliente === 'function') {
                     window.actualizarKPIsPanelCliente();
@@ -10392,6 +10402,7 @@ Las conversiones a Pesos (COP) y Bolívares (Bs) se sincronizaron con la tasa de
 
         window._guardInvEnProceso = false;
         window.guardarProductoInventario = function() {
+            if (typeof window.exigirPermiso === 'function' && !window.exigirPermiso('editarInv', 'Guardar Productos')) return;
             if (window._guardInvEnProceso) return;
             window._guardInvEnProceso = true;
             setTimeout(() => { window._guardInvEnProceso = false; }, 2000);
@@ -12201,7 +12212,7 @@ Se borraron ventas, compras, gastos, fiados, abonos, apartados, cotizaciones y c
                 // 1 visita única diaria por visitante/navegador (evita inflar por recargas)
                 if (localStorage.getItem(keyDia) === '1') return;
 
-                localStorage.setItem(keyDia, '1');
+                try { localStorage.setItem(keyDia, '1'); } catch (eVis) {}
                 const inc = (typeof firebase !== 'undefined' && firebase.firestore && firebase.firestore.FieldValue)
                     ? firebase.firestore.FieldValue.increment(1)
                     : 1;
@@ -13278,6 +13289,7 @@ window.abrirModalReporteZ = function() {
 
         window._gastoEnProceso = false;
         window.guardarNuevoGasto = function() {
+            if (typeof window.exigirPermiso === 'function' && !window.exigirPermiso('gastos', 'Registrar Gastos y Salidas')) return;
             if (window._gastoEnProceso) return;
             window._gastoEnProceso = true;
             setTimeout(() => { window._gastoEnProceso = false; }, 2000);
@@ -14175,7 +14187,7 @@ window.abrirModalReporteZ = function() {
                 window.directorioProveedores.unshift({ nombre: nombreClean, tel: tel || '', dir: dir || '' });
             }
             window.dbDirectorioProveedores = window.directorioProveedores;
-            localStorage.setItem(window.getDirectorioProvTenantKey(), JSON.stringify(window.directorioProveedores));
+            window.tclSafeSetItem(window.getDirectorioProvTenantKey(), JSON.stringify(window.directorioProveedores));
             window.actualizarDatalistProveedores();
         };
 
@@ -15950,7 +15962,7 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
         // -------------------------------------------------------------
         // INICIALIZACIÓN AUTOMÁTICA DEL SISTEMA Y ENRUTADOR DE URL
         // -------------------------------------------------------------
-        window.TCL_APP_BUILD_ID = 'v2026.11.29.32';
+        window.TCL_APP_BUILD_ID = 'v2026.11.29.34';
 
         window.hayTrabajoEnCursoSinGuardar = function() {
             if (Array.isArray(window.carritoPOS) && window.carritoPOS.length > 0) return true;
@@ -16213,12 +16225,15 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
                                 });
                                 if (prodsServidor.length > 0) {
                                     window.dbInventario = prodsServidor;
-                                    window.tclSafeSetItem(window.getTenantStorageKey('inventario'), JSON.stringify(window.dbInventario));
+                                    const invLigeroPublico = prodsServidor.map(p => ({ ...p, foto: '', fotos: [] }));
+                                    try { localStorage.setItem(window.getTenantStorageKey('inventario'), JSON.stringify(invLigeroPublico)); } catch (eCachePub) {}
                                     if (typeof window.renderizarBarraCategoriasVitrina === 'function') window.renderizarBarraCategoriasVitrina();
                                     window.renderizarProductosVitrina();
+                                    if (typeof window.actualizarBadgeTotalInventario === 'function') window.actualizarBadgeTotalInventario();
                                     if (prodDeepId && prodsServidor.some(x => x.id === prodDeepId)) {
                                         window.abrirDetalleProductoVitrina(prodDeepId);
                                     }
+                                    console.log(`⚡ Vitrina pública cargada en lectura única (${prodsServidor.length} ítems, caché ligera sin fotos).`);
                                 }
                             }
                         } catch(eFetchInv) {
@@ -16251,25 +16266,8 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
                                     }
                                 });
                             window.listenersFirestoreActivos.push(unsubPublicComercio);
-
-                            const unsubPublicInv = window.dbNube.collection('comercios_saas').doc(docIdReal).collection('inventario')
-                                .onSnapshot((snapshot) => {
-                                    if (snapshot && !snapshot.empty) {
-                                        const prodsEnVivo = [];
-                                        snapshot.forEach(d => {
-                                            const dt = d.data();
-                                            if (dt && dt.id) prodsEnVivo.push(dt);
-                                        });
-                                        if (prodsEnVivo.length > 0) {
-                                            window.dbInventario = prodsEnVivo;
-                                            window.tclSafeSetItem(window.getTenantStorageKey('inventario'), JSON.stringify(window.dbInventario));
-                                            if (typeof window.renderizarBarraCategoriasVitrina === 'function') window.renderizarBarraCategoriasVitrina();
-                                            window.renderizarProductosVitrina();
-                                            window.actualizarBadgeTotalInventario();
-                                        }
-                                    }
-                                }, (errSnap) => console.warn("Aviso snapshot en vivo:", errSnap));
-                            window.listenersFirestoreActivos.push(unsubPublicInv);
+                            // Optimización de cuota Firebase: en la vitrina pública NO se abre onSnapshot sobre toda
+                            // la colección 'inventario' para evitar doble lectura en cada visita (solo 1 .get() + listener ligero de perfil).
                         } catch(eSnap) {}
                     }
                 } else {
@@ -17299,7 +17297,12 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
             const inp = document.getElementById('busqueda-cotizaciones-input');
             if (inp) inp.value = '';
             window.renderizarListaCotizaciones();
-            document.getElementById('modal-cotizaciones-pos').classList.remove('hidden');
+            const modCotPos = document.getElementById('modal-cotizaciones-pos');
+            if (modCotPos) {
+                modCotPos.classList.remove('hidden');
+            } else if (typeof window.abrirModalPresupuestosModulo === 'function') {
+                window.abrirModalPresupuestosModulo();
+            }
         };
 
         window.renderizarListaCotizaciones = function() {
@@ -19425,6 +19428,7 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
         };
 
         window._ejecutarGuardadoNuevoApartado = async function(viaSalida = 'SOLO_GUARDAR', incluirBs = false) {
+            if (typeof window.exigirPermiso === 'function' && !window.exigirPermiso('apartadosPres', 'Apartados y Reservas')) return;
             const cliente = (document.getElementById('apt-input-cliente').value || '').trim().toUpperCase();
             const cedula = (document.getElementById('apt-input-cedula').value || '').trim() || 'N/A';
             const telefono = (document.getElementById('apt-input-telefono').value || '').trim();
@@ -19495,7 +19499,7 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
             const slugAptSeq = (window.clienteActivoSesion && (window.clienteActivoSesion.slug || window.clienteActivoSesion.user))
                 ? (window.clienteActivoSesion.slug || window.clienteActivoSesion.user).toLowerCase().trim()
                 : 'demo';
-            itemsGuardar.forEach(async (it) => {
+            await Promise.all(itemsGuardar.map(async (it) => {
                 if (!it.esServicio && it.productoId) {
                     const prodRef = (window.dbInventario || []).find(p => p.id === it.productoId);
                     if (prodRef && !prodRef.esServicio) {
@@ -19505,11 +19509,11 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
                         prodRef.actualizadoMs = Date.now();
                         const okAptStk = await window.ajustarStockAtomicoFirebase(slugAptSeq, prodRef.id, -cantApt, cantApt);
                         if (!okAptStk && typeof window.sincronizarTenantConFirebase === 'function') {
-                            window.sincronizarTenantConFirebase('inventario', prodRef);
+                            await window.sincronizarTenantConFirebase('inventario', prodRef);
                         }
                     }
                 }
-            });
+            }));
             window.guardarInventarioEnStorage();
 
             const numApt = await window.obtenerSiguienteCorrelativoEntidad(slugAptSeq, 'ultimoApartado', 'APT-', 4, window.obtenerApartadosLocal());
@@ -20023,6 +20027,7 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
 
         window._cancAptEnProceso = false;
         window.cancelarApartadoDevolverStock = async function(aptId) {
+            if (typeof window.exigirPermiso === 'function' && !window.exigirPermiso('apartadosPres', 'Cancelar Apartados')) return;
             if (window._cancAptEnProceso) return;
             const apt = window.obtenerApartadosLocal().find(a => a.id === aptId);
             if (!apt || apt.estado !== 'ACTIVO') return;
@@ -20036,7 +20041,7 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
             const slugCancApt = (window.clienteActivoSesion && (window.clienteActivoSesion.slug || window.clienteActivoSesion.user))
                 ? (window.clienteActivoSesion.slug || window.clienteActivoSesion.user).toLowerCase().trim()
                 : 'demo';
-            window.obtenerItemsApartado(apt).forEach(async (it) => {
+            await Promise.all(window.obtenerItemsApartado(apt).map(async (it) => {
                 if (!it.esServicio && it.productoId) {
                     const prod = (window.dbInventario || []).find(p => p.id === it.productoId);
                     if (prod && !prod.esServicio) {
@@ -20045,11 +20050,11 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
                         prod.stockApartado = Math.max(0, Number(((Number(prod.stockApartado) || 0) - cantDev).toFixed(3)));
                         const okCancStk = await window.ajustarStockAtomicoFirebase(slugCancApt, prod.id, cantDev, -cantDev);
                         if (!okCancStk && typeof window.sincronizarTenantConFirebase === 'function') {
-                            window.sincronizarTenantConFirebase('inventario', prod);
+                            await window.sincronizarTenantConFirebase('inventario', prod);
                         }
                     }
                 }
-            });
+            }));
             window.guardarInventarioEnStorage();
 
             if (window.dbNube && window.clienteActivoSesion) {
@@ -21524,7 +21529,10 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
             const totalOrigExact = itemsGuardar.reduce((acc, it) => acc + (Number(it.precioUnitOrig) * Number(it.cant)), 0);
             const totalUSD = Number(itemsGuardar.reduce((acc, it) => acc + (Number(it.precioUSD) * Number(it.cant)), 0).toFixed(2));
             const ahora = Date.now();
-            const numCot = 'PRES-' + ((window.dbCotizaciones || []).length + 1).toString().padStart(4, '0');
+            const slugPresSeq = (window.clienteActivoSesion && (window.clienteActivoSesion.slug || window.clienteActivoSesion.user))
+                ? (window.clienteActivoSesion.slug || window.clienteActivoSesion.user).toLowerCase().trim()
+                : 'demo';
+            const numCot = await window.obtenerSiguienteCorrelativoEntidad(slugPresSeq, 'ultimoPres', 'PRES-', 4, window.dbCotizaciones || []);
             const cajero = (document.getElementById('pos-input-cajero')?.value || window.cajeroActual || 'ADMIN').trim().toUpperCase();
 
             const nuevaCot = {
@@ -22384,6 +22392,7 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
         };
 
         window.confirmarImportacionExcelInventario = async function() {
+            if (typeof window.exigirPermiso === 'function' && !window.exigirPermiso('editarInv', 'Importar Excel / CSV')) return;
             if (window._importExcelEnProceso) return;
             const items = window.excelFilasProcesadas || [];
             if (!items.length) return;
