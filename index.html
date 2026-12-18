@@ -2550,7 +2550,7 @@
                     <!-- GALERÍA OPCIONAL DE HASTA 3 FOTOS DEL PRODUCTO EN COMPRA -->
                     <div class="bg-white p-2.5 rounded-xl border border-slate-200 space-y-2 shadow-sm">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="text-[9.5px] font-black text-slate-700 uppercase block">📷 Fotos del Producto (Opcional — 1 a 3 fotos)</span>
+                            <span class="text-[9.5px] font-black text-slate-700 uppercase block">📷 Foto del Producto (Opcional — 1 foto ligera ~50 KB)</span>
                             <span id="lbl-status-foto-compra" class="text-[8.5px] font-mono text-slate-400">Compresión HD ligera</span>
                         </div>
                         <input type="hidden" id="prov-prod-foto-base64" value="">
@@ -2978,7 +2978,7 @@
                 <!-- 3 SLOTS DE FOTOS OPCIONALES EN INVENTARIO + TÍTULO EXPLICATIVO -->
                 <div class="space-y-2">
                     <div class="flex items-center justify-between">
-                        <span class="text-[9.5px] font-black uppercase text-slate-700 tracking-wide">📷 Subir fotos del producto (Opcional — 1 a 3 fotos)</span>
+                        <span class="text-[9.5px] font-black uppercase text-slate-700 tracking-wide">📷 Subir foto del producto (Opcional — 1 foto ligera ~50 KB)</span>
                     </div>
                     <div class="grid grid-cols-3 gap-2">
                         <div class="bg-white border border-slate-200 rounded-xl p-1.5 flex flex-col items-center gap-1 shadow-2xs">
@@ -3271,7 +3271,7 @@
                 <input type="text" id="sub-input-desc" readonly onclick="window.abrirEditorDescripcionAmpliada('sub-input-desc', 'Editar Descripción del Producto')" placeholder="Toca aquí para editar la descripción..." class="input-clean cursor-pointer">
             </div>
             <div class="bg-slate-50 border border-slate-200 rounded-2xl p-2.5 space-y-2">
-                <label class="text-[9.5px] text-slate-600 uppercase font-black block">Galería de Fotos (Hasta 3 fotos opcionales)</label>
+                <label class="text-[9.5px] text-slate-600 uppercase font-black block">Foto del Producto (Opcional — 1 foto ligera ~50 KB)</label>
                 <input type="hidden" id="sub-input-foto-base64" value="">
                 <input type="hidden" id="sub-input-foto-2-base64" value="">
                 <input type="hidden" id="sub-input-foto-3-base64" value="">
@@ -4243,6 +4243,16 @@
                     const dataPerfil = docSnap.data() || {};
                     if (window.clienteActivoSesion) {
                         window.clienteActivoSesion = { ...window.clienteActivoSesion, ...dataPerfil };
+                        try {
+                            const slugLiveSync = (window.clienteActivoSesion.slug || window.clienteActivoSesion.user || '').toLowerCase().trim();
+                            if (Array.isArray(window.dbClientesSaaS) && slugLiveSync) {
+                                const idxSync = window.dbClientesSaaS.findIndex(c => c && ((c.slug || c.user || '').toLowerCase().trim() === slugLiveSync || (window.clienteActivoSesion.id && c.id === window.clienteActivoSesion.id)));
+                                if (idxSync !== -1) {
+                                    window.dbClientesSaaS[idxSync] = { ...window.dbClientesSaaS[idxSync], ...dataPerfil };
+                                    if (typeof window.guardarClientesEnStorage === 'function') window.guardarClientesEnStorage();
+                                }
+                            }
+                        } catch (eSyncEmpCache) {}
                         if (dataPerfil.tasas && (dataPerfil.tasas.cop || dataPerfil.tasas.paridadBs)) {
                             const tsNube = Number(dataPerfil.ultimaTasaMs || dataPerfil.tasas.actualizadoMs || 0);
                             const tsActual = Number(window.tasasConfig.actualizadoMs || 0);
@@ -4351,6 +4361,16 @@
                     event.target.value = '';
                     window.renderizarInventarioPOS();
                     event.target.focus();
+                } else if (prod && !prod.esServicio && (Number(prod.stock) || 0) <= 0) {
+                    alert(`⚠️ Producto agotado en inventario: ${prod.nombre}`);
+                } else if (!prod && typeof window.pareceCodigoDeBarras === 'function' && window.pareceCodigoDeBarras(valor)) {
+                    event.target.value = '';
+                    window.renderizarInventarioPOS();
+                    if (typeof window.abrirModalCodigoNoEncontrado === 'function') {
+                        window.abrirModalCodigoNoEncontrado(valor, 'POS');
+                    } else {
+                        alert(`❌ Código de barras no registrado en inventario: ${valor}`);
+                    }
                 }
             }
         };
@@ -5435,7 +5455,7 @@ Ingrese monto abonado ($ USD):`, saldoActual.toFixed(2))) || 0;
                     monedaOriginal: monOrig,
                     precioCostoOriginal: valCostoOrig,
                     precioVentaOriginal: valVentaOrig,
-                    stock: stockFinalSub, desc, foto, fotos: fotosSub,
+                    stock: stockFinalSub, desc, foto, fotos: [],
                     actualizadoMs: Date.now()
                 };
                 window.guardarInventarioEnStorage();
@@ -10338,8 +10358,8 @@ Las conversiones a Pesos (COP) y Bolívares (Bs) se sincronizaron con la tasa de
         window.procesarSlotFoto = async function(contexto, slot, input) {
             if (!input || !input.files || !input.files[0]) return;
             try {
-                // Compresión HD ligera (~85 KB por foto para soportar hasta 3 fotos por producto sin saturar Firestore)
-                const { base64, pesoKB } = await window.comprimirImagenAdaptativa(input.files[0], 540, 90 * 1024);
+                // Compresión ligera (~50-60 KB) — 1 sola foto por producto sin duplicar en Firestore
+                const { base64, pesoKB } = await window.comprimirImagenAdaptativa(input.files[0], 480, 55 * 1024);
                 let hidId = '', boxId = '';
                 if (contexto === 'COMPRA') {
                     hidId = slot === 1 ? 'prov-prod-foto-base64' : `prov-prod-foto-${slot}-base64`;
@@ -10457,7 +10477,7 @@ Las conversiones a Pesos (COP) y Bolívares (Bs) se sincronizaron con la tasa de
                         precioVentaOriginal: valVenta,
                         stock, unidad, esServicio,
                         foto: fotosFinales[0] || '',
-                        fotos: fotosFinales
+                        fotos: []
                     };
                     itemFinal = window.dbInventario[idx];
                 }
@@ -10473,7 +10493,7 @@ Las conversiones a Pesos (COP) y Bolívares (Bs) se sincronizaron con la tasa de
                     precioVentaOriginal: valVenta,
                     stock, unidad, esServicio,
                     foto: fotoPrincipal,
-                    fotos: fotosArr
+                    fotos: []
                 };
                 window.dbInventario.push(itemFinal);
                 alert(esServicio ? "✅ Servicio registrado y publicado en tu catálogo." : "✅ Producto agregado al inventario.");
@@ -13537,6 +13557,15 @@ window.abrirModalReporteZ = function() {
                 return !!(el && !el.classList.contains('hidden'));
             };
 
+            // 0. Modal Código No Encontrado ya abierto: actualizar código mostrado
+            if (isVisible('modal-codigo-no-encontrado')) {
+                window._cneCodigoActual = cod;
+                const lblCne = document.getElementById('cne-lbl-codigo');
+                if (lblCne) lblCne.innerText = cod;
+                window.reproducirBeepEscaner();
+                return;
+            }
+
             // 1. Submodal Edición Rápida de Producto
             if (isVisible('submodal-edicion-rapida')) {
                 const inpSub = document.getElementById('sub-input-codigo');
@@ -13572,12 +13601,18 @@ window.abrirModalReporteZ = function() {
                     if (typeof window.setFiltroStockInventario === 'function') {
                         window.setFiltroStockInventario('TODOS');
                     }
-                    const inpBusqInv = document.getElementById('busqueda-inventario-input');
-                    if (inpBusqInv) {
-                        inpBusqInv.value = cod;
+                    const prodInvExist = (typeof window.buscarProductoPorCodigoONombre === 'function') ? window.buscarProductoPorCodigoONombre(cod) : null;
+                    if (!prodInvExist && typeof window.abrirModalCodigoNoEncontrado === 'function' && (window.puedeAsignarCodigoProductos() || (typeof window.tienePermiso === 'function' && window.tienePermiso('editarInv')))) {
                         window.reproducirBeepEscaner();
-                        if (typeof window.renderizarTablaModalInventario === 'function') {
-                            window.renderizarTablaModalInventario();
+                        window.abrirModalCodigoNoEncontrado(cod, 'INV');
+                    } else {
+                        const inpBusqInv = document.getElementById('busqueda-inventario-input');
+                        if (inpBusqInv) {
+                            inpBusqInv.value = cod;
+                            window.reproducirBeepEscaner();
+                            if (typeof window.renderizarTablaModalInventario === 'function') {
+                                window.renderizarTablaModalInventario();
+                            }
                         }
                     }
                 }
@@ -13662,7 +13697,11 @@ window.abrirModalReporteZ = function() {
                         inpPos.focus();
                     }
                 } else {
-                    alert(`❌ Código de barras no registrado en inventario: ${cod}`);
+                    if (typeof window.abrirModalCodigoNoEncontrado === 'function') {
+                        window.abrirModalCodigoNoEncontrado(cod, 'POS');
+                    } else {
+                        alert(`❌ Código de barras no registrado en inventario: ${cod}`);
+                    }
                 }
             }
         };
@@ -13811,6 +13850,9 @@ window.abrirModalReporteZ = function() {
                     } else {
                         window.cerrarEscanerCamara();
                     }
+                } else if (typeof window.abrirModalCodigoNoEncontrado === 'function' && (window.puedeAsignarCodigoProductos() || (typeof window.tienePermiso === 'function' && window.tienePermiso('editarInv')))) {
+                    window.cerrarEscanerCamara();
+                    window.abrirModalCodigoNoEncontrado(codLimpio, 'POS');
                 } else {
                     window.mostrarNotificacionEscanerFlotante(`❌ Código no registrado: ${codLimpio}`);
                 }
@@ -13838,6 +13880,12 @@ window.abrirModalReporteZ = function() {
             } else if (window.scannerDestino === 'BUSQUEDA_INV') {
                 if (typeof window.setFiltroStockInventario === 'function') {
                     window.setFiltroStockInventario('TODOS');
+                }
+                const prodInvCam = (typeof window.buscarProductoPorCodigoONombre === 'function') ? window.buscarProductoPorCodigoONombre(codLimpio) : null;
+                if (!prodInvCam && typeof window.abrirModalCodigoNoEncontrado === 'function' && (window.puedeAsignarCodigoProductos() || (typeof window.tienePermiso === 'function' && window.tienePermiso('editarInv')))) {
+                    window.cerrarEscanerCamara();
+                    window.abrirModalCodigoNoEncontrado(codLimpio, 'INV');
+                    return;
                 }
                 const inpBusq = document.getElementById('busqueda-inventario-input');
                 if (inpBusq) inpBusq.value = codLimpio;
@@ -13912,6 +13960,11 @@ window.abrirModalReporteZ = function() {
                 window.reproducirBeepEscaner();
                 if (typeof window.setFiltroStockInventario === 'function') {
                     window.setFiltroStockInventario('TODOS');
+                }
+                const prodInv = (typeof window.buscarProductoPorCodigoONombre === 'function') ? window.buscarProductoPorCodigoONombre(val) : null;
+                if (!prodInv && typeof window.pareceCodigoDeBarras === 'function' && window.pareceCodigoDeBarras(val) && typeof window.abrirModalCodigoNoEncontrado === 'function' && (window.puedeAsignarCodigoProductos() || (typeof window.tienePermiso === 'function' && window.tienePermiso('editarInv')))) {
+                    window.abrirModalCodigoNoEncontrado(val, 'INV');
+                    return;
                 }
                 if (typeof window.renderizarTablaModalInventario === 'function') {
                     window.renderizarTablaModalInventario();
@@ -14540,7 +14593,7 @@ window.abrirModalReporteZ = function() {
                     ventaOriginal: valVenta,
                     subtotalOriginal: cant * valCosto,
                     foto: fotoBase64 || '',
-                    fotos: fotosCompraArr
+                    fotos: []
                 });
             }
 
@@ -14722,7 +14775,7 @@ window.abrirModalReporteZ = function() {
                             stock: Number(it.cant) || 1,
                             unidad: it.unidad || 'UND',
                             foto: it.foto || '',
-                            fotos: Array.isArray(it.fotos) ? it.fotos : (it.foto ? [it.foto] : []),
+                            fotos: [],
                             actualizadoMs: Date.now()
                         };
                         window.dbInventario.push(nuevoProd);
@@ -15962,7 +16015,7 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
         // -------------------------------------------------------------
         // INICIALIZACIÓN AUTOMÁTICA DEL SISTEMA Y ENRUTADOR DE URL
         // -------------------------------------------------------------
-        window.TCL_APP_BUILD_ID = 'v2026.11.29.34';
+        window.TCL_APP_BUILD_ID = 'v2026.11.29.36';
 
         window.hayTrabajoEnCursoSinGuardar = function() {
             if (Array.isArray(window.carritoPOS) && window.carritoPOS.length > 0) return true;
@@ -23035,9 +23088,13 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
                                     <input type="checkbox" id="chk-emp-perm-editarInv" onchange="window.sincronizarLogicaChulitosEmpleado('editarInv')" class="accent-blue-600 w-4 h-4 rounded shrink-0">
                                     <span><strong>Crear, Editar, Borrar, Ajustar y Excel</strong></span>
                                 </label>
-                                <label class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-2.5 py-2 cursor-pointer hover:border-blue-400 sm:col-span-2">
+                                <label class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-2.5 py-2 cursor-pointer hover:border-blue-400">
                                     <input type="checkbox" id="chk-emp-perm-compras" class="accent-blue-600 w-4 h-4 rounded shrink-0">
                                     <span><strong>Compras y Proveedores</strong> (cargar facturas de mercancía)</span>
+                                </label>
+                                <label class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-2.5 py-2 cursor-pointer hover:border-blue-400">
+                                    <input type="checkbox" id="chk-emp-perm-asignarCodigo" class="accent-blue-600 w-4 h-4 rounded shrink-0">
+                                    <span><strong>Agregar código a producto existente</strong> (solo si no tiene código)</span>
                                 </label>
                             </div>
                         </div>
@@ -23095,6 +23152,7 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
             { key: 'reporteZ', label: 'Cierre del Día (Z)' },
             { key: 'verInv', label: 'Ver Inventario' },
             { key: 'editarInv', label: 'Editar/Ajustar Inv. y Excel' },
+            { key: 'asignarCodigo', label: 'Agregar código a prod.' },
             { key: 'compras', label: 'Compras y Proveedores' },
             { key: 'costosGanancias', label: 'Costos, Ganancias y Mes' },
             { key: 'anularEliminar', label: 'Anular Notas / Borrar Gastos' },
@@ -23110,6 +23168,7 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
             if (window.esMasterLogueado || !window.empleadoActivoSesion) return true;
             const p = window.empleadoActivoSesion.permisos || {};
             if (clave === 'verInv' && p.editarInv) return true;
+            if (clave === 'asignarCodigo' && p.editarInv) return true;
             return !!p[clave];
         };
 
@@ -23190,50 +23249,66 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
                 return { cliente: cli, empleado: emp };
             };
 
-            // 1. Si ya hay un comercio en contexto (ej. ?comercio=slug&modo=admin o Vitrina), refrescarlo desde Firestore primero
+            let nubeRespondioServidor = false;
+
+            const actualizarCacheClienteLocal = (cliObj) => {
+                if (!cliObj) return;
+                if (!Array.isArray(window.dbClientesSaaS)) window.dbClientesSaaS = [];
+                const slugN = (cliObj.slug || cliObj.user || '').toLowerCase().trim();
+                const idxL = window.dbClientesSaaS.findIndex(x => x && ((x.slug || x.user || '').toLowerCase().trim() === slugN || (cliObj.id && x.id === cliObj.id)));
+                if (idxL === -1) window.dbClientesSaaS.push(cliObj);
+                else window.dbClientesSaaS[idxL] = { ...window.dbClientesSaaS[idxL], ...cliObj };
+                if (typeof window.guardarClientesEnStorage === 'function') window.guardarClientesEnStorage();
+            };
+
+            // 1. Si ya hay un comercio en contexto (ej. ?comercio=slug&modo=admin o Vitrina), refrescarlo desde servidor Firestore
             if (window.dbNube && window.clienteActivoSesion) {
                 const slugCtx = (window.clienteActivoSesion.slug || window.clienteActivoSesion.user || '').toLowerCase().trim();
                 if (slugCtx) {
                     try {
-                        const docCtx = await window.dbNube.collection('comercios_saas').doc(slugCtx).get({ source: 'server' })
-                            .catch(() => window.dbNube.collection('comercios_saas').doc(slugCtx).get());
+                        const docCtx = await window.dbNube.collection('comercios_saas').doc(slugCtx).get({ source: 'server' });
+                        if (docCtx && (!docCtx.metadata || !docCtx.metadata.fromCache)) {
+                            nubeRespondioServidor = true;
+                        }
                         if (docCtx && docCtx.exists) {
                             const cliFresh = { ...window.clienteActivoSesion, ...docCtx.data() };
+                            actualizarCacheClienteLocal(cliFresh);
                             const rCtx = revisarComercio(cliFresh);
                             if (rCtx) return rCtx;
                         }
-                    } catch (eCtx) {}
+                    } catch (eCtx) {
+                        console.warn("Aviso validación contexto empleado servidor:", eCtx);
+                    }
                 }
             }
 
-            // 2. Buscar en Firestore en cualquier comercio que tenga ese usuario en su índice usuariosEmpleados
+            // 2. Buscar en servidor Firestore en cualquier comercio que tenga ese usuario en usuariosEmpleados
             if (window.dbNube) {
                 try {
-                    const snapEmp = await window.dbNube.collection('comercios_saas').where('usuariosEmpleados', 'array-contains', usr).get({ source: 'server' })
-                        .catch(() => window.dbNube.collection('comercios_saas').where('usuariosEmpleados', 'array-contains', usr).get());
+                    const snapEmp = await window.dbNube.collection('comercios_saas').where('usuariosEmpleados', 'array-contains', usr).get({ source: 'server' });
+                    if (snapEmp && (!snapEmp.metadata || !snapEmp.metadata.fromCache)) {
+                        nubeRespondioServidor = true;
+                    }
                     if (snapEmp && !snapEmp.empty) {
                         for (const d of snapEmp.docs) {
                             const cliNube = d.data();
+                            actualizarCacheClienteLocal(cliNube);
                             const rNube = revisarComercio(cliNube);
-                            if (rNube) {
-                                if (rNube.cliente) {
-                                    if (!Array.isArray(window.dbClientesSaaS)) window.dbClientesSaaS = [];
-                                    const slugN = (rNube.cliente.slug || rNube.cliente.user || '').toLowerCase().trim();
-                                    const idxL = window.dbClientesSaaS.findIndex(x => (x.slug || x.user || '').toLowerCase().trim() === slugN);
-                                    if (idxL === -1) window.dbClientesSaaS.push(rNube.cliente);
-                                    else window.dbClientesSaaS[idxL] = rNube.cliente;
-                                    window.guardarClientesEnStorage();
-                                }
-                                return rNube;
-                            }
+                            if (rNube) return rNube;
                         }
                     }
                 } catch (eNubeEmp) {
-                    console.warn("Aviso búsqueda empleado nube:", eNubeEmp);
+                    console.warn("Aviso búsqueda empleado servidor:", eNubeEmp);
                 }
             }
 
-            // 3. Fallback local en memoria
+            // BLINDAJE DE SEGURIDAD: si el servidor Firestore respondió correctamente y no encontró al empleado
+            // (o su clave cambió / fue eliminado), rechazar de inmediato sin consultar caché local antigua.
+            if (nubeRespondioServidor) {
+                return null;
+            }
+
+            // 3. Fallback local en memoria únicamente si NO hay conexión al servidor (modo sin red)
             if (window.clienteActivoSesion) {
                 const rLocCtx = revisarComercio(window.clienteActivoSesion);
                 if (rLocCtx) return rLocCtx;
@@ -23360,9 +23435,11 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
         window.sincronizarLogicaChulitosEmpleado = function(origen) {
             const cVer = document.getElementById('chk-emp-perm-verInv');
             const cEd = document.getElementById('chk-emp-perm-editarInv');
+            const cCod = document.getElementById('chk-emp-perm-asignarCodigo');
             if (!cVer || !cEd) return;
             if (origen === 'editarInv' && cEd.checked) {
                 cVer.checked = true;
+                if (cCod) cCod.checked = true;
             } else if (origen === 'verInv' && !cVer.checked) {
                 cEd.checked = false;
             }
@@ -23373,13 +23450,13 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
             if (perfil === 'CAJERO') {
                 Object.assign(mapa, {
                     pos: true, fiados: true, apartadosPres: true, gastos: true, reporteZ: true,
-                    verInv: true, editarInv: false, compras: false,
+                    verInv: true, editarInv: false, asignarCodigo: false, compras: false,
                     costosGanancias: false, anularEliminar: false, tasa: false, vitrinaClientes: false
                 });
             } else if (perfil === 'ENCARGADO') {
                 Object.assign(mapa, {
                     pos: true, fiados: true, apartadosPres: true, gastos: true, reporteZ: true,
-                    verInv: true, editarInv: true, compras: true,
+                    verInv: true, editarInv: true, asignarCodigo: true, compras: true,
                     costosGanancias: false, anularEliminar: false, tasa: true, vitrinaClientes: true
                 });
             }
@@ -23492,7 +23569,7 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
                 permisos[p.key] = val;
                 if (val) cntMarcados++;
             });
-            if (permisos.editarInv) permisos.verInv = true;
+            if (permisos.editarInv) { permisos.verInv = true; permisos.asignarCodigo = true; }
             if (cntMarcados === 0) {
                 alert("⚠️ Marca al menos un permiso con chulito (☑) para que el empleado pueda usar el sistema.");
                 return;
@@ -23556,7 +23633,7 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
             const p = emp.permisos || {};
             window.PERMISOS_EMPLEADO_LISTA.forEach(item => {
                 const chk = document.getElementById(`chk-emp-perm-${item.key}`);
-                if (chk) chk.checked = !!p[item.key];
+                if (chk) chk.checked = !!(p[item.key] || (item.key === 'asignarCodigo' && p.editarInv));
             });
 
             const tit = document.getElementById('lbl-titulo-form-empleado');
@@ -23661,6 +23738,487 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
                         </div>
                     </div>`;
             }).join('');
+        };
+    </script>
+
+
+    <!-- MODAL GUIADO: CÓDIGO DE BARRAS NO ENCONTRADO (ASIGNAR A EXISTENTE VS CREAR NUEVO) -->
+    <div id="modal-codigo-no-encontrado" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-[290] p-3 sm:p-4 flex items-center justify-center hidden no-print" onclick="if(event.target === this) window.cerrarModalCodigoNoEncontrado()">
+        <div class="bg-white border border-slate-200 w-full max-w-lg rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh] text-xs font-bold">
+            <div class="bg-slate-900 px-4 sm:px-5 py-3.5 text-white flex justify-between items-center shrink-0">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-amber-400/20 text-amber-300 border border-amber-400/35 flex items-center justify-center text-base shrink-0">
+                        <i class="fa-solid fa-barcode"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="font-black text-xs sm:text-sm uppercase tracking-wider leading-tight">Código no encontrado</h3>
+                        <p class="text-[9.5px] font-mono text-slate-300 truncate">No está registrado todavía en tu inventario</p>
+                    </div>
+                </div>
+                <button type="button" onclick="window.cerrarModalCodigoNoEncontrado()" class="bg-slate-800 hover:bg-rose-600 text-white border border-slate-700/80 px-2.5 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wide flex items-center gap-1 shrink-0 transition-colors" title="Salir"><i class="fa-solid fa-arrow-left text-[10px]"></i><span>Salir</span></button>
+            </div>
+
+            <!-- Código capturado -->
+            <div class="bg-amber-50 border-b border-amber-200 px-4 py-3 text-center shrink-0">
+                <span class="text-[9.5px] font-mono font-black uppercase text-amber-900 block">Código leído por el escáner</span>
+                <strong id="cne-lbl-codigo" class="text-lg sm:text-xl font-black font-mono text-slate-950 tracking-wider break-all select-all block mt-0.5">0000000000</strong>
+            </div>
+
+            <!-- VISTA 1: LAS 2 OPCIONES CLARAS -->
+            <div id="cne-vista-opciones" class="p-4 sm:p-5 space-y-3 overflow-y-auto no-scrollbar">
+                <p class="text-center text-xs sm:text-sm font-black text-slate-800">¿Qué deseas hacer con este código?</p>
+
+                <button type="button" id="cne-btn-asignar-existente" onclick="window.abrirBuscadorAsignarCodigoCNE()" class="w-full bg-blue-600 hover:bg-blue-500 text-white p-4 rounded-2xl shadow-md active:scale-[0.99] transition-all text-left flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-link"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <span class="text-xs sm:text-sm font-black block leading-tight">Agregar código a producto existente</span>
+                        <span class="text-[10.5px] text-blue-100 font-semibold block leading-snug mt-0.5">Ya está en tu lista; solo le falta el código de barras.</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-blue-200 text-xs shrink-0"></i>
+                </button>
+
+                <button type="button" id="cne-btn-crear-nuevo" onclick="window.crearProductoNuevoDesdeCodigoCNE()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white p-4 rounded-2xl shadow-md active:scale-[0.99] transition-all text-left flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-circle-plus"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <span class="text-xs sm:text-sm font-black block leading-tight">Crear nuevo producto</span>
+                        <span class="text-[10.5px] text-emerald-50 font-semibold block leading-snug mt-0.5">No está registrado; se cargará desde cero con este código.</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-emerald-200 text-xs shrink-0"></i>
+                </button>
+
+                <button type="button" onclick="window.cerrarModalCodigoNoEncontrado()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 py-3 rounded-xl text-xs font-black uppercase transition-all mt-1">
+                    Cancelar
+                </button>
+            </div>
+
+            <!-- VISTA 2: BUSCADOR RÁPIDO PARA ASIGNAR A PRODUCTO EXISTENTE -->
+            <div id="cne-vista-buscador" class="hidden flex-col flex-grow overflow-hidden">
+                <div class="p-3.5 bg-slate-100 border-b border-slate-200 space-y-2 shrink-0">
+                    <div class="flex items-center justify-between gap-2">
+                        <button type="button" onclick="window.volverAOpcionesCNE()" class="bg-white hover:bg-slate-200 text-slate-800 border border-slate-300 px-2.5 py-1.5 rounded-xl text-[10px] font-black uppercase flex items-center gap-1 shrink-0">
+                            <i class="fa-solid fa-arrow-left text-[9px]"></i> <span>Volver</span>
+                        </button>
+                        <span id="cne-lbl-regla-permiso" class="text-[9.5px] font-mono font-bold text-blue-800 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-lg truncate">Primero verás los Sin código</span>
+                    </div>
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-xs"></i>
+                        <input type="text" id="cne-input-busqueda" autocomplete="off" oninput="window.renderizarListaAsignarCodigoCNE()" placeholder="Escribe el nombre del producto..." class="input-clean pl-9 bg-white text-xs">
+                    </div>
+                </div>
+                <div id="cne-lista-productos" class="p-3 overflow-y-auto space-y-2 flex-grow no-scrollbar bg-slate-50/70 max-h-[52vh]"></div>
+            </div>
+
+            <!-- VISTA 3: CONFIRMACIÓN RÁPIDA (SOLO GUARDAR Y COBRAR VS GUARDAR Y EDITAR) -->
+            <div id="cne-vista-confirmar" class="hidden p-4 sm:p-5 space-y-3 overflow-y-auto no-scrollbar">
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-center space-y-1">
+                    <span class="text-[9.5px] font-mono uppercase text-slate-500 block">Producto seleccionado</span>
+                    <strong id="cne-conf-nombre" class="text-sm font-black text-slate-900 uppercase block leading-snug">PRODUCTO</strong>
+                    <span id="cne-conf-aviso" class="text-[10.5px] text-amber-800 font-semibold block leading-snug"></span>
+                </div>
+
+                <button type="button" id="cne-btn-conf-cobrar" onclick="window.ejecutarAsignarCodigoCNE(false)" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white p-4 rounded-2xl shadow-md active:scale-[0.99] transition-all text-left flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-check-double"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <span id="cne-lbl-btn-conf-cobrar" class="text-xs sm:text-sm font-black block leading-tight">Solo guardar código y cobrar</span>
+                        <span id="cne-sub-btn-conf-cobrar" class="text-[10px] text-emerald-50 font-semibold block leading-snug mt-0.5">Asigna el código y sigue facturando sin interrupciones.</span>
+                    </div>
+                </button>
+
+                <button type="button" id="cne-btn-conf-editar" onclick="window.ejecutarAsignarCodigoCNE(true)" class="w-full bg-blue-600 hover:bg-blue-500 text-white p-4 rounded-2xl shadow-md active:scale-[0.99] transition-all text-left flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <span class="text-xs sm:text-sm font-black block leading-tight">Guardar y editar (precio / categoría / foto)</span>
+                        <span class="text-[10px] text-blue-100 font-semibold block leading-snug mt-0.5">Guarda el código y abre Edición Rápida con este producto.</span>
+                    </div>
+                </button>
+
+                <button type="button" onclick="window.volverABuscadorDesdeConfirmarCNE()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 py-3 rounded-xl text-xs font-black uppercase transition-all">
+                    Volver atrás
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =============================================================
+        // FLUJO GUIADO: CÓDIGO DE BARRAS NO ENCONTRADO
+        // =============================================================
+        window._cneCodigoActual = '';
+        window._cneOrigenActual = 'POS';
+        window._cneGuardando = false;
+
+        window.pareceCodigoDeBarras = function(val) {
+            const s = String(val || '').trim();
+            if (s.length < 4 || /\s/.test(s)) return false;
+            return /^[0-9A-Za-z\-_.]{4,40}$/.test(s) && /\d/.test(s);
+        };
+
+        window.puedeAsignarCodigoProductos = function() {
+            return (typeof window.tienePermiso === 'function')
+                ? (window.tienePermiso('asignarCodigo') || window.tienePermiso('editarInv'))
+                : true;
+        };
+
+        window.abrirModalCodigoNoEncontrado = function(codigoRaw, origen = 'POS') {
+            const cod = String(codigoRaw || '').trim();
+            if (!cod) return;
+
+            const puedeAsignar = window.puedeAsignarCodigoProductos();
+            const puedeCrear = (typeof window.tienePermiso === 'function') ? window.tienePermiso('editarInv') : true;
+
+            if (!puedeAsignar && !puedeCrear) {
+                alert(`❌ Código de barras no registrado en inventario: ${cod}`);
+                return;
+            }
+
+            window._cneCodigoActual = cod;
+            window._cneOrigenActual = origen || 'POS';
+
+            const lblCod = document.getElementById('cne-lbl-codigo');
+            if (lblCod) lblCod.innerText = cod;
+
+            const btnAsignar = document.getElementById('cne-btn-asignar-existente');
+            const btnCrear = document.getElementById('cne-btn-crear-nuevo');
+            if (btnAsignar) btnAsignar.classList.toggle('hidden', !puedeAsignar);
+            if (btnCrear) btnCrear.classList.toggle('hidden', !puedeCrear);
+
+            const vOpc = document.getElementById('cne-vista-opciones');
+            const vBus = document.getElementById('cne-vista-buscador');
+            const vConf = document.getElementById('cne-vista-confirmar');
+            if (vOpc) vOpc.classList.remove('hidden');
+            if (vBus) {
+                vBus.classList.add('hidden');
+                vBus.classList.remove('flex');
+            }
+            if (vConf) vConf.classList.add('hidden');
+
+            const modal = document.getElementById('modal-codigo-no-encontrado');
+            if (modal) modal.classList.remove('hidden');
+        };
+
+        window.cerrarModalCodigoNoEncontrado = function() {
+            const modal = document.getElementById('modal-codigo-no-encontrado');
+            if (modal) modal.classList.add('hidden');
+            if (window._cneOrigenActual === 'POS') {
+                const inpPos = document.getElementById('pos-busqueda-input');
+                if (inpPos) setTimeout(() => { try { inpPos.focus(); } catch (e) {} }, 60);
+            } else if (window._cneOrigenActual === 'INV') {
+                const inpInv = document.getElementById('busqueda-inventario-input');
+                if (inpInv) setTimeout(() => { try { inpInv.focus(); } catch (e) {} }, 60);
+            }
+        };
+
+        window.volverAOpcionesCNE = function() {
+            const vOpc = document.getElementById('cne-vista-opciones');
+            const vBus = document.getElementById('cne-vista-buscador');
+            const vConf = document.getElementById('cne-vista-confirmar');
+            if (vOpc) vOpc.classList.remove('hidden');
+            if (vBus) {
+                vBus.classList.add('hidden');
+                vBus.classList.remove('flex');
+            }
+            if (vConf) vConf.classList.add('hidden');
+        };
+
+        window.abrirBuscadorAsignarCodigoCNE = function() {
+            if (!window.puedeAsignarCodigoProductos()) {
+                alert('🔒 Acceso restringido: Tu usuario no tiene permiso para agregar códigos a productos existentes.');
+                return;
+            }
+            const vOpc = document.getElementById('cne-vista-opciones');
+            const vBus = document.getElementById('cne-vista-buscador');
+            if (vOpc) vOpc.classList.add('hidden');
+            if (vBus) {
+                vBus.classList.remove('hidden');
+                vBus.classList.add('flex');
+            }
+            const puedeReemplazar = (typeof window.tienePermiso === 'function') ? window.tienePermiso('editarInv') : true;
+            const lblRegla = document.getElementById('cne-lbl-regla-permiso');
+            if (lblRegla) {
+                lblRegla.innerText = puedeReemplazar
+                    ? 'Primero aparecen los Sin código'
+                    : 'Solo puedes asignar a productos Sin código';
+            }
+            const inp = document.getElementById('cne-input-busqueda');
+            if (inp) {
+                inp.value = '';
+                setTimeout(() => { try { inp.focus(); } catch (e) {} }, 60);
+            }
+            window.renderizarListaAsignarCodigoCNE();
+        };
+
+        window.renderizarListaAsignarCodigoCNE = function() {
+            const box = document.getElementById('cne-lista-productos');
+            if (!box) return;
+            const q = String(document.getElementById('cne-input-busqueda')?.value || '').trim().toLowerCase();
+            const puedeReemplazar = (typeof window.tienePermiso === 'function') ? window.tienePermiso('editarInv') : true;
+            const inv = Array.isArray(window.dbInventario) ? window.dbInventario : [];
+
+            const filtrados = inv.filter(p => {
+                if (!p || !p.id) return false;
+                if (!q) return true;
+                const nom = String(p.nombre || '').toLowerCase();
+                const cat = String(p.categoria || '').toLowerCase();
+                const cod = String(p.codigo || '').toLowerCase();
+                return nom.includes(q) || cat.includes(q) || cod.includes(q);
+            });
+
+            // Orden: primero SIN CÓDIGO, luego los que ya tienen código (alfabético en cada grupo)
+            filtrados.sort((a, b) => {
+                const aSin = !(a.codigo && String(a.codigo).trim() !== '');
+                const bSin = !(b.codigo && String(b.codigo).trim() !== '');
+                if (aSin !== bSin) return aSin ? -1 : 1;
+                return String(a.nombre || '').localeCompare(String(b.nombre || ''), 'es');
+            });
+
+            if (filtrados.length === 0) {
+                box.innerHTML = `<div class="bg-white border border-dashed border-slate-300 rounded-2xl p-6 text-center text-slate-500 text-xs font-semibold">No se encontraron productos con "${window.escapeHTML(q)}".</div>`;
+                return;
+            }
+
+            const visibles = filtrados.slice(0, 60);
+            let htmlRows = visibles.map(p => {
+                const codActual = String(p.codigo || '').trim();
+                const sinCod = !codActual;
+                const bloqueado = !sinCod && !puedeReemplazar;
+                const pf = (typeof window.obtenerPreciosFijosProducto === 'function')
+                    ? window.obtenerPreciosFijosProducto(p)
+                    : { usd: Number(p.precioVenta || p.precioUSD || 0) };
+                const monOrig = (p.monedaOriginal || 'USD').toUpperCase();
+                const precioTxt = monOrig === 'COP'
+                    ? `${window.formatCOP(p.precioVentaOriginal !== undefined ? p.precioVentaOriginal : window.calcularPesosDesdeUSD(pf.usd))} COP`
+                    : (monOrig === 'BS'
+                        ? `${window.formatBS(p.precioVentaOriginal !== undefined ? p.precioVentaOriginal : window.calcularBsDesdeUSD(pf.usd))} Bs`
+                        : `$${window.formatUSD(pf.usd)} USD`);
+                const stockTxt = p.esServicio ? 'Servicio' : `Stock: ${Number(p.stock) || 0} ${p.unidad || 'UND'}`;
+                const badge = sinCod
+                    ? `<span class="bg-amber-100 text-amber-900 border border-amber-300 px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase shrink-0">Sin código</span>`
+                    : (bloqueado
+                        ? `<span class="bg-slate-200 text-slate-600 border border-slate-300 px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase shrink-0">🔒 Cód: ${window.escapeHTML(codActual)}</span>`
+                        : `<span class="bg-blue-50 text-blue-800 border border-blue-200 px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase shrink-0">Cód: ${window.escapeHTML(codActual)}</span>`);
+
+                return `
+                    <button type="button" ${bloqueado ? 'disabled' : `onclick="window.confirmarAsignarCodigoAProductoCNE('${window.escapeHTML(p.id)}')"`} class="w-full text-left bg-white border ${sinCod ? 'border-amber-300 hover:border-blue-500 hover:bg-blue-50/60' : (bloqueado ? 'border-slate-200 opacity-60 cursor-not-allowed' : 'border-slate-200 hover:border-blue-400 hover:bg-blue-50/40')} rounded-2xl p-3 transition-all flex items-center justify-between gap-2 shadow-2xs">
+                        <div class="min-w-0 flex-1 space-y-0.5">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <strong class="text-xs font-black text-slate-900 uppercase leading-snug break-words">${window.escapeHTML(p.nombre)}</strong>
+                                ${badge}
+                            </div>
+                            <div class="text-[9.5px] font-mono text-slate-600 flex items-center gap-2 flex-wrap">
+                                <span>${window.escapeHTML(p.categoria || 'GENERAL')}</span>
+                                <span>•</span>
+                                <span class="text-blue-700 font-black">${precioTxt}</span>
+                                <span>•</span>
+                                <span>${window.escapeHTML(stockTxt)}</span>
+                            </div>
+                        </div>
+                        <span class="text-[10px] font-black uppercase ${bloqueado ? 'text-slate-400' : 'text-blue-600'} shrink-0">${sinCod ? 'Elegir' : (bloqueado ? 'Bloq.' : 'Reemplazar')}</span>
+                    </button>`;
+            }).join('');
+
+            if (filtrados.length > visibles.length) {
+                htmlRows += `<p class="text-center text-[10px] font-mono text-slate-500 py-1.5">Mostrando ${visibles.length} de ${filtrados.length} productos. Escribe parte del nombre para filtrar mejor.</p>`;
+            }
+            box.innerHTML = htmlRows;
+        };
+
+        window.confirmarAsignarCodigoAProductoCNE = async function(prodId) {
+            if (window._cneGuardando) return;
+            const cod = String(window._cneCodigoActual || '').trim();
+            if (!cod || !prodId) return;
+
+            const prod = (window.dbInventario || []).find(p => p && p.id === prodId);
+            if (!prod) return;
+
+            const codActual = String(prod.codigo || '').trim();
+            const puedeReemplazar = (typeof window.tienePermiso === 'function') ? window.tienePermiso('editarInv') : true;
+
+            if (codActual && !puedeReemplazar) {
+                alert('🔒 Tu usuario solo puede agregar código a productos que todavía estén Sin código.');
+                return;
+            }
+
+            // Verificar que el código no esté ya asignado a otro producto
+            const otro = (window.dbInventario || []).find(p => p && p.id !== prod.id && p.codigo && String(p.codigo).trim().toLowerCase() === cod.toLowerCase());
+            if (otro) {
+                alert(`⚠️ El código "${cod}" ya pertenece a "${otro.nombre}".`);
+                return;
+            }
+
+            window._cneProdIdSeleccionado = prod.id;
+
+            // Si no tiene permiso editarInv, confirmación simple solo para productos Sin código
+            if (!puedeReemplazar) {
+                const okSimple = confirm(`¿Confirmas agregar el código "${cod}" al producto:\n"${prod.nombre}"?`);
+                if (!okSimple) return;
+                await window.ejecutarAsignarCodigoCNE(false);
+                return;
+            }
+
+            // Con permiso editarInv: mostrar vista clara de 2 botones (Solo guardar y cobrar vs Guardar y editar)
+            const vOpc = document.getElementById('cne-vista-opciones');
+            const vBus = document.getElementById('cne-vista-buscador');
+            const vConf = document.getElementById('cne-vista-confirmar');
+            if (vOpc) vOpc.classList.add('hidden');
+            if (vBus) { vBus.classList.add('hidden'); vBus.classList.remove('flex'); }
+            if (vConf) vConf.classList.remove('hidden');
+
+            const lblNom = document.getElementById('cne-conf-nombre');
+            const lblAviso = document.getElementById('cne-conf-aviso');
+            const lblBtnCob = document.getElementById('cne-lbl-btn-conf-cobrar');
+            const subBtnCob = document.getElementById('cne-sub-btn-conf-cobrar');
+            if (lblNom) lblNom.innerText = prod.nombre || 'PRODUCTO';
+            if (lblAviso) {
+                lblAviso.innerText = codActual
+                    ? `⚠️ Ya tiene el código "${codActual}". Al guardar se reemplazará por "${cod}".`
+                    : `Se agregará el código "${cod}" a este producto.`;
+            }
+            if (window._cneOrigenActual === 'POS') {
+                if (lblBtnCob) lblBtnCob.innerText = 'Solo guardar código y cobrar';
+                if (subBtnCob) subBtnCob.innerText = 'Asigna el código y sigue facturando sin interrupciones.';
+            } else {
+                if (lblBtnCob) lblBtnCob.innerText = 'Solo guardar código';
+                if (subBtnCob) subBtnCob.innerText = 'Asigna el código y vuelve al listado de inventario.';
+            }
+        };
+
+        window.volverABuscadorDesdeConfirmarCNE = function() {
+            const vConf = document.getElementById('cne-vista-confirmar');
+            const vBus = document.getElementById('cne-vista-buscador');
+            if (vConf) vConf.classList.add('hidden');
+            if (vBus) { vBus.classList.remove('hidden'); vBus.classList.add('flex'); }
+        };
+
+        window.ejecutarAsignarCodigoCNE = async function(abrirEdicion = false) {
+            if (window._cneGuardando) return;
+            const cod = String(window._cneCodigoActual || '').trim();
+            const prodId = String(window._cneProdIdSeleccionado || '').trim();
+            if (!cod || !prodId) return;
+
+            const prod = (window.dbInventario || []).find(p => p && p.id === prodId);
+            if (!prod) return;
+
+            const codActual = String(prod.codigo || '').trim();
+            const puedeReemplazar = (typeof window.tienePermiso === 'function') ? window.tienePermiso('editarInv') : true;
+            if (abrirEdicion && !puedeReemplazar) return;
+            if (codActual && !puedeReemplazar) {
+                alert('🔒 Tu usuario solo puede agregar código a productos que todavía estén Sin código.');
+                return;
+            }
+
+            window._cneGuardando = true;
+            try {
+                prod.codigo = cod;
+                prod.actualizadoMs = Date.now();
+
+                // 1 sola escritura dirigida únicamente a este documento en Firestore (merge: true)
+                if (typeof window.sincronizarTenantConFirebase === 'function') {
+                    await window.sincronizarTenantConFirebase('inventario', prod);
+                }
+                if (typeof window.guardarInventarioEnStorage === 'function') {
+                    window.guardarInventarioEnStorage();
+                }
+                if (typeof window.renderizarTablaModalInventario === 'function') window.renderizarTablaModalInventario();
+                if (typeof window.renderizarInventarioPOS === 'function') window.renderizarInventarioPOS();
+                if (typeof window.renderizarProductosVitrina === 'function') window.renderizarProductosVitrina();
+
+                const origen = window._cneOrigenActual;
+                const modal = document.getElementById('modal-codigo-no-encontrado');
+                if (modal) modal.classList.add('hidden');
+                window.reproducirBeepEscaner();
+
+                if (abrirEdicion && typeof window.abrirSubmodalEdicion === 'function') {
+                    window.abrirSubmodalEdicion(prod.id);
+                    return;
+                }
+
+                if (origen === 'POS') {
+                    if (!prod.esServicio && (Number(prod.stock) || 0) <= 0) {
+                        alert(`✅ Código "${cod}" guardado en "${prod.nombre}".\n\n⚠️ Aviso: este producto está actualmente agotado (stock 0), por lo que no se agregó al carrito.`);
+                    } else if (prod.unidad === 'KG') {
+                        const inpPos = document.getElementById('pos-busqueda-input');
+                        if (inpPos) inpPos.value = '';
+                        window.solicitarCantidadPOS(prod.id, prod.nombre, prod.stock, 'KG');
+                    } else {
+                        const idx = window.carritoPOS.findIndex(it => it.id === prod.id);
+                        if (idx !== -1) {
+                            if (prod.esServicio || window.carritoPOS[idx].cant < prod.stock) {
+                                window.carritoPOS[idx].cant += 1;
+                            }
+                        } else {
+                            const pfAdd = window.obtenerPreciosFijosProducto(prod);
+                            window.carritoPOS.push({
+                                id: prod.id,
+                                nombre: prod.nombre,
+                                costoUSD: window.obtenerCostoFijoProductoUSD(prod),
+                                precioUSD: pfAdd.usd,
+                                precioBaseUSD: pfAdd.usd,
+                                cant: 1,
+                                unidad: prod.unidad || 'UND',
+                                max: prod.esServicio ? 999999 : (prod.stock || 9999)
+                            });
+                        }
+                        window.renderizarCarritoPOS();
+                        const inpPos = document.getElementById('pos-busqueda-input');
+                        if (inpPos) {
+                            inpPos.value = '';
+                            window.renderizarInventarioPOS();
+                            inpPos.focus();
+                        }
+                    }
+                } else {
+                    const inpInv = document.getElementById('busqueda-inventario-input');
+                    if (inpInv) {
+                        inpInv.value = cod;
+                        if (typeof window.renderizarTablaModalInventario === 'function') window.renderizarTablaModalInventario();
+                        inpInv.focus();
+                    }
+                    alert(`✅ Código "${cod}" asignado a "${prod.nombre}".`);
+                }
+            } finally {
+                window._cneGuardando = false;
+            }
+        };
+
+        window.crearProductoNuevoDesdeCodigoCNE = function() {
+            if (typeof window.exigirPermiso === 'function' && !window.exigirPermiso('editarInv', 'Crear Producto Nuevo')) return;
+            const cod = String(window._cneCodigoActual || '').trim();
+            const modal = document.getElementById('modal-codigo-no-encontrado');
+            if (modal) modal.classList.add('hidden');
+
+            const modInv = document.getElementById('modal-inventario-completo');
+            if (modInv && modInv.classList.contains('hidden') && typeof window.abrirModalInventarioCompleto === 'function') {
+                window.abrirModalInventarioCompleto();
+            }
+            if (typeof window.limpiarFormularioCargaInventario === 'function') {
+                window.limpiarFormularioCargaInventario();
+            }
+            const panel = document.getElementById('panel-nuevo-producto-inv');
+            if (panel) {
+                panel.classList.remove('hidden');
+                if (typeof window.actualizarDatalistsCategorias === 'function') window.actualizarDatalistsCategorias();
+                const inpResp = document.getElementById('inv-input-responsable');
+                if (inpResp && !inpResp.value.trim()) {
+                    inpResp.value = (document.getElementById('pos-input-cajero')?.value || window.cajeroActual || '').trim().toUpperCase();
+                }
+                const inpCod = document.getElementById('inv-input-codigo');
+                if (inpCod) inpCod.value = cod;
+                setTimeout(() => {
+                    try {
+                        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        const inpNom = document.getElementById('inv-input-nombre');
+                        if (inpNom) inpNom.focus();
+                    } catch (e) {}
+                }, 80);
+            }
         };
     </script>
 
