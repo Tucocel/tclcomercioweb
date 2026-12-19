@@ -2554,47 +2554,16 @@
                             <span id="lbl-status-foto-compra" class="text-[8.5px] font-mono text-slate-400">Compresión HD ligera</span>
                         </div>
                         <input type="hidden" id="prov-prod-foto-base64" value="">
-                        <input type="hidden" id="prov-prod-foto-2-base64" value="">
-                        <input type="hidden" id="prov-prod-foto-3-base64" value="">
-                        <div class="grid grid-cols-3 gap-2">
-                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-1.5 flex flex-col items-center gap-1">
-                                <div id="box-preview-foto-compra" class="w-11 h-11 bg-white rounded-lg flex items-center justify-center text-slate-400 text-sm overflow-hidden border border-slate-300 relative">
-                                    <i class="fa-solid fa-camera"></i>
-                                </div>
-                                <span class="text-[8px] font-mono font-black text-blue-700 uppercase">Foto 1 (Princ.)</span>
-                                <input type="file" id="input-camara-compra" accept="image/*" capture="environment" class="hidden" onchange="window.procesarSlotFoto('COMPRA', 1, this)">
-                                <input type="file" id="input-galeria-compra" accept="image/*" class="hidden" onchange="window.procesarSlotFoto('COMPRA', 1, this)">
-                                <div class="flex gap-1 w-full">
-                                    <button type="button" onclick="document.getElementById('input-camara-compra').click()" class="flex-1 bg-slate-900 hover:bg-slate-800 text-amber-400 py-1 rounded-lg text-[9px] font-black" title="Tomar foto con cámara"><i class="fa-solid fa-camera"></i></button>
-                                    <button type="button" onclick="document.getElementById('input-galeria-compra').click()" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white py-1 rounded-lg text-[9px] font-black" title="Elegir de galería"><i class="fa-solid fa-image"></i></button>
-                                    <button type="button" onclick="window.limpiarSlotFoto('COMPRA', 1)" class="px-1.5 bg-slate-200 hover:bg-red-100 text-slate-600 hover:text-red-600 rounded-lg text-[8.5px] font-black" title="Quitar">✕</button>
-                                </div>
+                        <div class="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-xl p-2">
+                            <div id="box-preview-foto-compra" class="w-12 h-12 bg-white rounded-lg flex items-center justify-center text-slate-400 text-sm overflow-hidden border border-slate-300 shrink-0">
+                                <i class="fa-solid fa-camera"></i>
                             </div>
-                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-1.5 flex flex-col items-center gap-1">
-                                <div id="box-preview-foto-compra-2" class="w-11 h-11 bg-white rounded-lg flex items-center justify-center text-slate-400 text-sm overflow-hidden border border-slate-300 relative">
-                                    <i class="fa-solid fa-image"></i>
-                                </div>
-                                <span class="text-[8px] font-mono font-bold text-slate-500 uppercase">Foto 2 (Opc.)</span>
-                                <input type="file" id="input-camara-compra-2" accept="image/*" capture="environment" class="hidden" onchange="window.procesarSlotFoto('COMPRA', 2, this)">
-                                <input type="file" id="input-galeria-compra-2" accept="image/*" class="hidden" onchange="window.procesarSlotFoto('COMPRA', 2, this)">
-                                <div class="flex gap-1 w-full">
-                                    <button type="button" onclick="document.getElementById('input-camara-compra-2').click()" class="flex-1 bg-slate-900 hover:bg-slate-800 text-amber-400 py-1 rounded-lg text-[9px] font-black" title="Tomar foto con cámara"><i class="fa-solid fa-camera"></i></button>
-                                    <button type="button" onclick="document.getElementById('input-galeria-compra-2').click()" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white py-1 rounded-lg text-[9px] font-black" title="Elegir de galería"><i class="fa-solid fa-image"></i></button>
-                                    <button type="button" onclick="window.limpiarSlotFoto('COMPRA', 2)" class="px-1.5 bg-slate-200 hover:bg-red-100 text-slate-600 hover:text-red-600 rounded-lg text-[8.5px] font-black" title="Quitar">✕</button>
-                                </div>
-                            </div>
-                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-1.5 flex flex-col items-center gap-1">
-                                <div id="box-preview-foto-compra-3" class="w-11 h-11 bg-white rounded-lg flex items-center justify-center text-slate-400 text-sm overflow-hidden border border-slate-300 relative">
-                                    <i class="fa-solid fa-image"></i>
-                                </div>
-                                <span class="text-[8px] font-mono font-bold text-slate-500 uppercase">Foto 3 (Opc.)</span>
-                                <input type="file" id="input-camara-compra-3" accept="image/*" capture="environment" class="hidden" onchange="window.procesarSlotFoto('COMPRA', 3, this)">
-                                <input type="file" id="input-galeria-compra-3" accept="image/*" class="hidden" onchange="window.procesarSlotFoto('COMPRA', 3, this)">
-                                <div class="flex gap-1 w-full">
-                                    <button type="button" onclick="document.getElementById('input-camara-compra-3').click()" class="flex-1 bg-slate-900 hover:bg-slate-800 text-amber-400 py-1 rounded-lg text-[9px] font-black" title="Tomar foto con cámara"><i class="fa-solid fa-camera"></i></button>
-                                    <button type="button" onclick="document.getElementById('input-galeria-compra-3').click()" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white py-1 rounded-lg text-[9px] font-black" title="Elegir de galería"><i class="fa-solid fa-image"></i></button>
-                                    <button type="button" onclick="window.limpiarSlotFoto('COMPRA', 3)" class="px-1.5 bg-slate-200 hover:bg-red-100 text-slate-600 hover:text-red-600 rounded-lg text-[8.5px] font-black" title="Quitar">✕</button>
-                                </div>
+                            <input type="file" id="input-camara-compra" accept="image/*" capture="environment" class="hidden" onchange="window.procesarSlotFoto('COMPRA', 1, this)">
+                            <input type="file" id="input-galeria-compra" accept="image/*" class="hidden" onchange="window.procesarSlotFoto('COMPRA', 1, this)">
+                            <div class="flex-1 flex flex-wrap gap-1.5 items-center">
+                                <button type="button" onclick="document.getElementById('input-camara-compra').click()" class="bg-slate-900 hover:bg-slate-800 text-amber-400 px-3 py-1.5 rounded-lg text-[10px] font-black uppercase flex items-center gap-1" title="Tomar foto con cámara"><i class="fa-solid fa-camera"></i> Cámara</button>
+                                <button type="button" onclick="document.getElementById('input-galeria-compra').click()" class="bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 rounded-lg text-[10px] font-black uppercase flex items-center gap-1" title="Elegir de galería"><i class="fa-solid fa-image"></i> Galería</button>
+                                <button type="button" onclick="window.limpiarSlotFoto('COMPRA', 1, true)" class="bg-slate-200 hover:bg-red-100 text-slate-700 hover:text-red-600 px-2.5 py-1.5 rounded-lg text-[10px] font-black uppercase" title="Quitar foto">✕ Quitar</button>
                             </div>
                         </div>
                     </div>
@@ -2887,8 +2856,6 @@
                 </div>
                 <input type="hidden" id="inv-edit-id" value="">
                 <input type="hidden" id="inv-input-foto-base64" value="">
-                <input type="hidden" id="inv-input-foto-2-base64" value="">
-                <input type="hidden" id="inv-input-foto-3-base64" value="">
 
                 <div class="bg-amber-50/90 border border-amber-300 rounded-xl p-2.5 space-y-1">
                     <label class="text-[9px] text-amber-950 uppercase font-black block">Responsable que registra el producto *</label>
@@ -2980,45 +2947,16 @@
                     <div class="flex items-center justify-between">
                         <span class="text-[9.5px] font-black uppercase text-slate-700 tracking-wide">📷 Subir foto del producto (Opcional — 1 foto ligera ~50 KB)</span>
                     </div>
-                    <div class="grid grid-cols-3 gap-2">
-                        <div class="bg-white border border-slate-200 rounded-xl p-1.5 flex flex-col items-center gap-1 shadow-2xs">
-                            <div id="box-preview-foto" class="w-11 h-11 rounded-lg bg-slate-50 border border-slate-300 flex items-center justify-center text-slate-400 overflow-hidden">
-                                <i class="fa-solid fa-camera text-sm"></i>
-                            </div>
-                            <span class="text-[8px] font-mono font-black text-blue-700 uppercase">Principal</span>
-                            <input type="file" id="inv-cam-foto" accept="image/*" capture="environment" class="hidden" onchange="window.procesarSlotFoto('INV', 1, this)">
-                            <input type="file" id="inv-file-foto" accept="image/*" class="hidden" onchange="window.procesarSlotFoto('INV', 1, this)">
-                            <div class="flex gap-1 w-full">
-                                <button type="button" onclick="document.getElementById('inv-cam-foto').click()" class="flex-1 bg-slate-900 hover:bg-slate-800 text-amber-400 py-1 rounded-lg text-[9px] font-black" title="Tomar foto con cámara"><i class="fa-solid fa-camera"></i></button>
-                                <button type="button" onclick="document.getElementById('inv-file-foto').click()" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white py-1 rounded-lg text-[9px] font-black" title="Elegir de galería"><i class="fa-solid fa-image"></i></button>
-                                <button type="button" onclick="window.limpiarSlotFoto('INV', 1)" class="px-1.5 bg-slate-100 hover:bg-red-100 text-slate-500 hover:text-red-600 rounded-lg text-[8.5px] font-black" title="Quitar">✕</button>
-                            </div>
+                    <div class="flex items-center gap-3 bg-white border border-slate-200 rounded-xl p-2 shadow-2xs">
+                        <div id="box-preview-foto" class="w-12 h-12 rounded-lg bg-slate-50 border border-slate-300 flex items-center justify-center text-slate-400 overflow-hidden shrink-0">
+                            <i class="fa-solid fa-camera text-sm"></i>
                         </div>
-                        <div class="bg-white border border-slate-200 rounded-xl p-1.5 flex flex-col items-center gap-1 shadow-2xs">
-                            <div id="box-preview-foto-2" class="w-11 h-11 rounded-lg bg-slate-50 border border-slate-300 flex items-center justify-center text-slate-400 overflow-hidden">
-                                <i class="fa-solid fa-image text-sm"></i>
-                            </div>
-                            <span class="text-[8px] font-mono font-bold text-slate-500 uppercase">Opcional 2</span>
-                            <input type="file" id="inv-cam-foto-2" accept="image/*" capture="environment" class="hidden" onchange="window.procesarSlotFoto('INV', 2, this)">
-                            <input type="file" id="inv-file-foto-2" accept="image/*" class="hidden" onchange="window.procesarSlotFoto('INV', 2, this)">
-                            <div class="flex gap-1 w-full">
-                                <button type="button" onclick="document.getElementById('inv-cam-foto-2').click()" class="flex-1 bg-slate-900 hover:bg-slate-800 text-amber-400 py-1 rounded-lg text-[9px] font-black" title="Tomar foto con cámara"><i class="fa-solid fa-camera"></i></button>
-                                <button type="button" onclick="document.getElementById('inv-file-foto-2').click()" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white py-1 rounded-lg text-[9px] font-black" title="Elegir de galería"><i class="fa-solid fa-image"></i></button>
-                                <button type="button" onclick="window.limpiarSlotFoto('INV', 2)" class="px-1.5 bg-slate-100 hover:bg-red-100 text-slate-500 hover:text-red-600 rounded-lg text-[8.5px] font-black" title="Quitar">✕</button>
-                            </div>
-                        </div>
-                        <div class="bg-white border border-slate-200 rounded-xl p-1.5 flex flex-col items-center gap-1 shadow-2xs">
-                            <div id="box-preview-foto-3" class="w-11 h-11 rounded-lg bg-slate-50 border border-slate-300 flex items-center justify-center text-slate-400 overflow-hidden">
-                                <i class="fa-solid fa-image text-sm"></i>
-                            </div>
-                            <span class="text-[8px] font-mono font-bold text-slate-500 uppercase">Opcional 3</span>
-                            <input type="file" id="inv-cam-foto-3" accept="image/*" capture="environment" class="hidden" onchange="window.procesarSlotFoto('INV', 3, this)">
-                            <input type="file" id="inv-file-foto-3" accept="image/*" class="hidden" onchange="window.procesarSlotFoto('INV', 3, this)">
-                            <div class="flex gap-1 w-full">
-                                <button type="button" onclick="document.getElementById('inv-cam-foto-3').click()" class="flex-1 bg-slate-900 hover:bg-slate-800 text-amber-400 py-1 rounded-lg text-[9px] font-black" title="Tomar foto con cámara"><i class="fa-solid fa-camera"></i></button>
-                                <button type="button" onclick="document.getElementById('inv-file-foto-3').click()" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white py-1 rounded-lg text-[9px] font-black" title="Elegir de galería"><i class="fa-solid fa-image"></i></button>
-                                <button type="button" onclick="window.limpiarSlotFoto('INV', 3)" class="px-1.5 bg-slate-100 hover:bg-red-100 text-slate-500 hover:text-red-600 rounded-lg text-[8.5px] font-black" title="Quitar">✕</button>
-                            </div>
+                        <input type="file" id="inv-cam-foto" accept="image/*" capture="environment" class="hidden" onchange="window.procesarSlotFoto('INV', 1, this)">
+                        <input type="file" id="inv-file-foto" accept="image/*" class="hidden" onchange="window.procesarSlotFoto('INV', 1, this)">
+                        <div class="flex-1 flex flex-wrap gap-1.5 items-center">
+                            <button type="button" onclick="document.getElementById('inv-cam-foto').click()" class="bg-slate-900 hover:bg-slate-800 text-amber-400 px-3 py-1.5 rounded-lg text-[10px] font-black uppercase flex items-center gap-1" title="Tomar foto con cámara"><i class="fa-solid fa-camera"></i> Cámara</button>
+                            <button type="button" onclick="document.getElementById('inv-file-foto').click()" class="bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 rounded-lg text-[10px] font-black uppercase flex items-center gap-1" title="Elegir de galería"><i class="fa-solid fa-image"></i> Galería</button>
+                            <button type="button" onclick="window.limpiarSlotFoto('INV', 1, true)" class="bg-slate-100 hover:bg-red-100 text-slate-700 hover:text-red-600 px-2.5 py-1.5 rounded-lg text-[10px] font-black uppercase" title="Quitar foto">✕ Quitar</button>
                         </div>
                     </div>
                     <button type="button" id="btn-inv-guardar-item" onclick="window.guardarProductoInventario(); window.actualizarKPIsPanelCliente();" class="btn-brand w-full py-3 text-xs shadow">
@@ -3273,47 +3211,16 @@
             <div class="bg-slate-50 border border-slate-200 rounded-2xl p-2.5 space-y-2">
                 <label class="text-[9.5px] text-slate-600 uppercase font-black block">Foto del Producto (Opcional — 1 foto ligera ~50 KB)</label>
                 <input type="hidden" id="sub-input-foto-base64" value="">
-                <input type="hidden" id="sub-input-foto-2-base64" value="">
-                <input type="hidden" id="sub-input-foto-3-base64" value="">
-                <div class="grid grid-cols-3 gap-2">
-                    <div class="bg-white border border-slate-200 rounded-xl p-1.5 flex flex-col items-center gap-1">
-                        <div id="sub-box-preview-foto" class="w-12 h-12 rounded-lg bg-slate-50 border border-slate-300 flex items-center justify-center overflow-hidden text-slate-400">
-                            <i class="fa-solid fa-camera text-sm"></i>
-                        </div>
-                        <span class="text-[8px] font-mono font-black text-blue-700 uppercase">Foto 1</span>
-                        <input type="file" id="sub-input-cam-file" accept="image/*" capture="environment" onchange="window.procesarSlotFoto('SUB', 1, this)" class="hidden">
-                        <input type="file" id="sub-input-foto-file" accept="image/*" onchange="window.procesarSlotFoto('SUB', 1, this)" class="hidden">
-                        <div class="flex gap-1 w-full">
-                            <button type="button" onclick="document.getElementById('sub-input-cam-file').click()" class="flex-1 bg-slate-900 text-amber-400 py-1 rounded-lg text-[9px] font-black" title="Tomar foto con cámara"><i class="fa-solid fa-camera"></i></button>
-                            <button type="button" onclick="document.getElementById('sub-input-foto-file').click()" class="flex-1 bg-blue-600 text-white py-1 rounded-lg text-[9px] font-black" title="Elegir de galería"><i class="fa-solid fa-image"></i></button>
-                            <button type="button" onclick="window.limpiarSlotFoto('SUB', 1)" class="px-1.5 bg-slate-100 text-red-600 rounded-lg text-[8.5px] font-black">✕</button>
-                        </div>
+                <div class="flex items-center gap-3 bg-white border border-slate-200 rounded-xl p-2">
+                    <div id="sub-box-preview-foto" class="w-12 h-12 rounded-lg bg-slate-50 border border-slate-300 flex items-center justify-center overflow-hidden text-slate-400 shrink-0">
+                        <i class="fa-solid fa-camera text-sm"></i>
                     </div>
-                    <div class="bg-white border border-slate-200 rounded-xl p-1.5 flex flex-col items-center gap-1">
-                        <div id="sub-box-preview-foto-2" class="w-12 h-12 rounded-lg bg-slate-50 border border-slate-300 flex items-center justify-center overflow-hidden text-slate-400">
-                            <i class="fa-solid fa-image text-sm"></i>
-                        </div>
-                        <span class="text-[8px] font-mono font-bold text-slate-500 uppercase">Foto 2</span>
-                        <input type="file" id="sub-input-cam-file-2" accept="image/*" capture="environment" onchange="window.procesarSlotFoto('SUB', 2, this)" class="hidden">
-                        <input type="file" id="sub-input-foto-file-2" accept="image/*" onchange="window.procesarSlotFoto('SUB', 2, this)" class="hidden">
-                        <div class="flex gap-1 w-full">
-                            <button type="button" onclick="document.getElementById('sub-input-cam-file-2').click()" class="flex-1 bg-slate-900 text-amber-400 py-1 rounded-lg text-[9px] font-black" title="Tomar foto con cámara"><i class="fa-solid fa-camera"></i></button>
-                            <button type="button" onclick="document.getElementById('sub-input-foto-file-2').click()" class="flex-1 bg-blue-600 text-white py-1 rounded-lg text-[9px] font-black" title="Elegir de galería"><i class="fa-solid fa-image"></i></button>
-                            <button type="button" onclick="window.limpiarSlotFoto('SUB', 2)" class="px-1.5 bg-slate-100 text-red-600 rounded-lg text-[8.5px] font-black">✕</button>
-                        </div>
-                    </div>
-                    <div class="bg-white border border-slate-200 rounded-xl p-1.5 flex flex-col items-center gap-1">
-                        <div id="sub-box-preview-foto-3" class="w-12 h-12 rounded-lg bg-slate-50 border border-slate-300 flex items-center justify-center overflow-hidden text-slate-400">
-                            <i class="fa-solid fa-image text-sm"></i>
-                        </div>
-                        <span class="text-[8px] font-mono font-bold text-slate-500 uppercase">Foto 3</span>
-                        <input type="file" id="sub-input-cam-file-3" accept="image/*" capture="environment" onchange="window.procesarSlotFoto('SUB', 3, this)" class="hidden">
-                        <input type="file" id="sub-input-foto-file-3" accept="image/*" onchange="window.procesarSlotFoto('SUB', 3, this)" class="hidden">
-                        <div class="flex gap-1 w-full">
-                            <button type="button" onclick="document.getElementById('sub-input-cam-file-3').click()" class="flex-1 bg-slate-900 text-amber-400 py-1 rounded-lg text-[9px] font-black" title="Tomar foto con cámara"><i class="fa-solid fa-camera"></i></button>
-                            <button type="button" onclick="document.getElementById('sub-input-foto-file-3').click()" class="flex-1 bg-blue-600 text-white py-1 rounded-lg text-[9px] font-black" title="Elegir de galería"><i class="fa-solid fa-image"></i></button>
-                            <button type="button" onclick="window.limpiarSlotFoto('SUB', 3)" class="px-1.5 bg-slate-100 text-red-600 rounded-lg text-[8.5px] font-black">✕</button>
-                        </div>
+                    <input type="file" id="sub-input-cam-file" accept="image/*" capture="environment" onchange="window.procesarSlotFoto('SUB', 1, this)" class="hidden">
+                    <input type="file" id="sub-input-foto-file" accept="image/*" onchange="window.procesarSlotFoto('SUB', 1, this)" class="hidden">
+                    <div class="flex-1 flex flex-wrap gap-1.5 items-center">
+                        <button type="button" onclick="document.getElementById('sub-input-cam-file').click()" class="bg-slate-900 hover:bg-slate-800 text-amber-400 px-3 py-1.5 rounded-lg text-[10px] font-black uppercase flex items-center gap-1" title="Tomar foto con cámara"><i class="fa-solid fa-camera"></i> Cámara</button>
+                        <button type="button" onclick="document.getElementById('sub-input-foto-file').click()" class="bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 rounded-lg text-[10px] font-black uppercase flex items-center gap-1" title="Elegir de galería"><i class="fa-solid fa-image"></i> Galería</button>
+                        <button type="button" onclick="window.limpiarSlotFoto('SUB', 1, true)" class="bg-slate-100 hover:bg-red-100 text-slate-700 hover:text-red-600 px-2.5 py-1.5 rounded-lg text-[10px] font-black uppercase" title="Quitar foto">✕ Quitar</button>
                     </div>
                 </div>
             </div>
@@ -4429,36 +4336,32 @@
                 const partes = str.split('.');
                 if (partes.length > 2) {
                     str = str.replace(/\./g, '');
-                } else if (partes[1].length === 3 && partes[0].length <= 3) {
+                } else if (partes[0] !== '0' && partes[0] !== '-0' && partes[1].length === 3 && partes[0].length <= 3) {
+                    // Separador de miles COP (ej: 15.000 o 3.600); nunca convierte 0.350 en 350
                     str = str.replace(/\./g, '');
                 }
             }
             return parseFloat(str) || 0;
         };
 
-        window.parseNumeroFlexible = window.limpiarMontoManual;
-
-        // -------------------------------------------------------------
-        // PROCESADOR DE FOTO EN MÓDULO DE COMPRAS (LIGERO Y NÍTIDO HD)
-        // -------------------------------------------------------------
-        window.procesarFotoProductoCompra = async function(input) {
-            if (!input.files || !input.files[0]) return;
-            try {
-                const { base64, pesoKB } = await window.comprimirImagenAdaptativa(input.files[0], 560, 120 * 1024);
-                const inpHid = document.getElementById('prov-prod-foto-base64');
-                const boxPrev = document.getElementById('box-preview-foto-compra');
-                const lblStat = document.getElementById('lbl-status-foto-compra');
-
-                if (inpHid) inpHid.value = base64;
-                if (boxPrev) boxPrev.innerHTML = `<img src="${base64}" class="w-full h-full object-cover">`;
-                if (lblStat) {
-                    lblStat.innerText = `✓ Foto optimizada (${pesoKB} KB)`;
-                    lblStat.className = "text-[8.5px] font-mono text-emerald-600 font-bold block truncate";
-                }
-            } catch (e) {
-                alert("⚠️ Error al comprimir la fotografía.");
+        // Parseador exclusivo para cantidades/pesos en <input type="number"> (ej: 0.350, 1.250, 2.500 -> decimal real)
+        window.limpiarCantidadNumerica = function(val) {
+            if (val === undefined || val === null) return 0;
+            let str = String(val).trim().replace(/\s/g, '');
+            if (!str) return 0;
+            if (str.includes('.') && str.includes(',')) {
+                str = (str.lastIndexOf(',') > str.lastIndexOf('.'))
+                    ? str.replace(/\./g, '').replace(',', '.')
+                    : str.replace(/,/g, '');
+            } else if (str.includes(',')) {
+                str = str.replace(',', '.');
+            } else if (str.split('.').length > 2) {
+                str = str.replace(/\./g, '');
             }
+            return parseFloat(str) || 0;
         };
+
+        window.parseNumeroFlexible = window.limpiarMontoManual;
 
         window.reproducirBeepEscaner = function() {
             try {
@@ -4542,10 +4445,11 @@
         };
 
         window.formatearInputAbonoCredito = function(input) {
-            // Sanitización de entrada de abono
             if (window.monedaAbonoCredito === 'COP') {
                 let num = parseInt(input.value.replace(/[^0-9]/g, '')) || 0;
                 input.value = num > 0 ? window.formatearMiles(num) : '0';
+            } else {
+                window.autoFormatearSeparadoresInput(input, true);
             }
             window.calcularSaldoCreditoPOS();
         };
@@ -4556,9 +4460,9 @@
             let abonoNumerico = 0;
 
             if (window.monedaAbonoCredito === 'COP') {
-                abonoNumerico = parseFloat(inputVal.replace(/\./g, '')) || 0;
+                abonoNumerico = parseFloat(String(inputVal).replace(/\./g, '')) || 0;
             } else {
-                abonoNumerico = parseFloat(inputVal) || 0;
+                abonoNumerico = window.limpiarMontoManual(inputVal);
             }
 
             let abonoUSD = abonoNumerico;
@@ -5314,21 +5218,14 @@ Ingrese monto abonado ($ USD):`, saldoActual.toFixed(2))) || 0;
             document.getElementById('sub-input-desc').value = prod.desc || '';
             window.cambiarMonedaSubmodalEdicion(monOrig);
 
-            const fotosExistentes = (Array.isArray(prod.fotos) && prod.fotos.length > 0)
-                ? prod.fotos
-                : (prod.foto ? [prod.foto] : []);
-            [1, 2, 3].forEach(slot => {
-                window.limpiarSlotFoto('SUB', slot);
-                const fUrl = fotosExistentes[slot - 1] || '';
-                if (fUrl) {
-                    const hidId = slot === 1 ? 'sub-input-foto-base64' : `sub-input-foto-${slot}-base64`;
-                    const boxId = slot === 1 ? 'sub-box-preview-foto' : `sub-box-preview-foto-${slot}`;
-                    const elH = document.getElementById(hidId);
-                    const elB = document.getElementById(boxId);
-                    if (elH) elH.value = fUrl;
-                    if (elB) elB.innerHTML = `<img src="${fUrl}" class="w-full h-full object-cover">`;
-                }
-            });
+            window.limpiarSlotFoto('SUB', 1);
+            const fotoUnicaSub = prod.foto || ((Array.isArray(prod.fotos) && prod.fotos.length > 0) ? prod.fotos[0] : '');
+            if (fotoUnicaSub) {
+                const elH = document.getElementById('sub-input-foto-base64');
+                const elB = document.getElementById('sub-box-preview-foto');
+                if (elH) elH.value = fotoUnicaSub;
+                if (elB) elB.innerHTML = `<img src="${fotoUnicaSub}" class="w-full h-full object-cover">`;
+            }
 
             document.getElementById('submodal-edicion-rapida').classList.remove('hidden');
         };
@@ -5424,7 +5321,7 @@ Ingrese monto abonado ($ USD):`, saldoActual.toFixed(2))) || 0;
             const monOrig = (document.getElementById('sub-input-moneda-base') || {}).value || 'USD';
             const valCostoOrig = window.limpiarMontoManual(document.getElementById('sub-input-costo').value);
             const valVentaOrig = window.limpiarMontoManual(document.getElementById('sub-input-venta').value);
-            const stock = window.limpiarMontoManual(document.getElementById('sub-input-stock').value) || 0;
+            const stock = window.limpiarCantidadNumerica(document.getElementById('sub-input-stock').value) || 0;
             const desc = document.getElementById('sub-input-desc').value.trim();
 
             if (!nombre || valVentaOrig <= 0) {
@@ -5443,6 +5340,20 @@ Ingrese monto abonado ($ USD):`, saldoActual.toFixed(2))) || 0;
 
             const idx = window.dbInventario.findIndex(p => p.id === id);
             if (idx !== -1) {
+                if (codigo) {
+                    const normCodSub = (typeof window.normalizarCodigoBarra === 'function') ? window.normalizarCodigoBarra(codigo) : codigo.toLowerCase();
+                    const dupSub = (window.dbInventario || []).find(p => {
+                        if (!p || p.id === id || !p.codigo) return false;
+                        const pRaw = String(p.codigo).trim().toLowerCase();
+                        const pNorm = (typeof window.normalizarCodigoBarra === 'function') ? window.normalizarCodigoBarra(p.codigo) : pRaw;
+                        return pRaw === codigo.toLowerCase() || (normCodSub && pNorm === normCodSub);
+                    });
+                    if (dupSub) {
+                        alert(`⚠️ El código "${codigo}" ya pertenece a "${dupSub.nombre}".`);
+                        if (subCod) subCod.focus();
+                        return;
+                    }
+                }
                 const catInp = document.getElementById('sub-input-categoria');
                 const categoria = (catInp && catInp.value.trim()) ? catInp.value.trim().toUpperCase() : (window.dbInventario[idx].categoria || 'GENERAL');
                 const fotosSub = window.construirGaleriaFotosDesdeInputs('sub-input');
@@ -5846,15 +5757,7 @@ Ingrese monto abonado ($ USD):`, saldoActual.toFixed(2))) || 0;
                 btn.style.opacity = '0.5';
             });
 
-            // Resguardo de 5 segundos
-            setTimeout(() => {
-                window.emisionEnProceso = false;
-                botonesAccion.forEach(btn => {
-                    btn.disabled = false;
-                    btn.style.opacity = '1';
-                });
-            }, 5000);
-
+            try {
             const slug = (window.clienteActivoSesion && window.clienteActivoSesion.slug) ? window.clienteActivoSesion.slug : 'demo';
             
             // 9. Asignación Centralizada de Correlativo Anti-Duplicados
@@ -5935,6 +5838,13 @@ Ingrese monto abonado ($ USD):`, saldoActual.toFixed(2))) || 0;
             window.renderizarInventarioPOS();
             // Permanece en el POS listo para la siguiente factura sin saltos
             alert("✨ Nota de Entrega Emitida con Éxito. Caja lista para la siguiente venta.");
+            } finally {
+                window.emisionEnProceso = false;
+                botonesAccion.forEach(btn => {
+                    btn.disabled = false;
+                    btn.style.opacity = '1';
+                });
+            }
         };
 
         window.procesarCierrePOS = function() {
@@ -5970,8 +5880,8 @@ Ingrese monto abonado ($ USD):`, saldoActual.toFixed(2))) || 0;
                 const diasCredito = parseInt(document.getElementById('pos-credito-dias').value) || 15;
                 const inputVal = document.getElementById('pos-credito-abono').value;
                 let abonoNum = 0;
-                if (window.monedaAbonoCredito === 'COP') abonoNum = parseFloat(inputVal.replace(/\./g, '')) || 0;
-                else abonoNum = parseFloat(inputVal) || 0;
+                if (window.monedaAbonoCredito === 'COP') abonoNum = parseFloat(String(inputVal).replace(/\./g, '')) || 0;
+                else abonoNum = window.limpiarMontoManual(inputVal);
 
                 let abonoUSD = abonoNum;
                 if (window.monedaAbonoCredito === 'COP') abonoUSD = window.calcularUSDDesdeCOP(abonoNum);
@@ -6291,17 +6201,18 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
             }
 
             let encontrado = (window.dbClientesSaaS || []).find(c => (c.user && c.user.toLowerCase() === usr) && (c.pass === pass || (c.passHash && c.passHash === passHash)));
-            
-            // Consultar SIEMPRE el servidor de Firestore al iniciar sesión para traer renovaciones o días extra al instante
+            let nubeRespondioServidorDueno = false;
+
+            // Consultar SIEMPRE el servidor de Firestore al iniciar sesión para traer renovaciones o cambios de clave al instante
             if (window.dbNube && usr) {
                 try {
                     const docsNube = [];
-                    const docDirecto = await window.dbNube.collection('comercios_saas').doc(usr).get({ source: 'server' })
-                        .catch(() => window.dbNube.collection('comercios_saas').doc(usr).get());
+                    const docDirecto = await window.dbNube.collection('comercios_saas').doc(usr).get({ source: 'server' });
+                    if (docDirecto && (!docDirecto.metadata || !docDirecto.metadata.fromCache)) nubeRespondioServidorDueno = true;
                     if (docDirecto && docDirecto.exists) docsNube.push(docDirecto.data());
 
-                    const snapUser = await window.dbNube.collection('comercios_saas').where('user', '==', usr).get({ source: 'server' })
-                        .catch(() => window.dbNube.collection('comercios_saas').where('user', '==', usr).get());
+                    const snapUser = await window.dbNube.collection('comercios_saas').where('user', '==', usr).get({ source: 'server' });
+                    if (snapUser && (!snapUser.metadata || !snapUser.metadata.fromCache)) nubeRespondioServidorDueno = true;
                     if (snapUser && !snapUser.empty) {
                         snapUser.forEach(d => docsNube.push(d.data()));
                     }
@@ -6315,6 +6226,16 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
                         if (yaIdx === -1) window.dbClientesSaaS.push(encontrado);
                         else window.dbClientesSaaS[yaIdx] = encontrado;
                         window.guardarClientesEnStorage();
+                    } else if (nubeRespondioServidorDueno) {
+                        // BLINDAJE: Si Firestore respondió y la clave cambió o el comercio fue eliminado, NO usar caché local vieja
+                        encontrado = null;
+                        if (Array.isArray(window.dbClientesSaaS) && docsNube.length > 0) {
+                            const yaIdx = window.dbClientesSaaS.findIndex(x => x.user && x.user.toLowerCase() === usr);
+                            if (yaIdx !== -1) {
+                                window.dbClientesSaaS[yaIdx] = { ...window.dbClientesSaaS[yaIdx], ...docsNube[0] };
+                                window.guardarClientesEnStorage();
+                            }
+                        }
                     }
                 } catch(eAuth) {
                     console.warn("Aviso login nube:", eAuth);
@@ -6399,15 +6320,16 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
             }
 
             let cliente = (window.dbClientesSaaS || []).find(c => (c.user && c.user.toLowerCase() === userIngresado) && (c.pass === passIngresada || (c.passHash && c.passHash === passHashIngresada)));
+            let nubeRespondioServidorGestion = false;
             if (window.dbNube && userIngresado) {
                 try {
                     const docsNube = [];
-                    const docDirecto = await window.dbNube.collection('comercios_saas').doc(userIngresado).get({ source: 'server' })
-                        .catch(() => window.dbNube.collection('comercios_saas').doc(userIngresado).get());
+                    const docDirecto = await window.dbNube.collection('comercios_saas').doc(userIngresado).get({ source: 'server' });
+                    if (docDirecto && (!docDirecto.metadata || !docDirecto.metadata.fromCache)) nubeRespondioServidorGestion = true;
                     if (docDirecto && docDirecto.exists) docsNube.push(docDirecto.data());
 
-                    const snapUser = await window.dbNube.collection('comercios_saas').where('user', '==', userIngresado).get({ source: 'server' })
-                        .catch(() => window.dbNube.collection('comercios_saas').where('user', '==', userIngresado).get());
+                    const snapUser = await window.dbNube.collection('comercios_saas').where('user', '==', userIngresado).get({ source: 'server' });
+                    if (snapUser && (!snapUser.metadata || !snapUser.metadata.fromCache)) nubeRespondioServidorGestion = true;
                     if (snapUser && !snapUser.empty) {
                         snapUser.forEach(d => docsNube.push(d.data()));
                     }
@@ -6421,6 +6343,15 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
                         if (yaIdx === -1) window.dbClientesSaaS.push(cliente);
                         else window.dbClientesSaaS[yaIdx] = cliente;
                         window.guardarClientesEnStorage();
+                    } else if (nubeRespondioServidorGestion) {
+                        cliente = null;
+                        if (Array.isArray(window.dbClientesSaaS) && docsNube.length > 0) {
+                            const yaIdx = window.dbClientesSaaS.findIndex(x => x.user && x.user.toLowerCase() === userIngresado);
+                            if (yaIdx !== -1) {
+                                window.dbClientesSaaS[yaIdx] = { ...window.dbClientesSaaS[yaIdx], ...docsNube[0] };
+                                window.guardarClientesEnStorage();
+                            }
+                        }
                     }
                 } catch(eAuth) {
                     console.warn("Aviso login gestion nube:", eAuth);
@@ -6488,6 +6419,10 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
             if (typeof window.desuscribirListenersFirestore === 'function') {
                 window.desuscribirListenersFirestore();
             }
+            if (typeof window.unsubClientesMasterFirestore === 'function') {
+                try { window.unsubClientesMasterFirestore(); } catch (e) {}
+                window.unsubClientesMasterFirestore = null;
+            }
             const nombrePrevio = (window.clienteActivoSesion && window.clienteActivoSesion.nombre) ? window.clienteActivoSesion.nombre.toUpperCase() : 'TCL SISTEMA COMERCIO';
             const lblLoginTitle = document.getElementById('lbl-login-comercio-nombre');
             if (lblLoginTitle) lblLoginTitle.innerText = nombrePrevio;
@@ -6507,6 +6442,15 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
             window.dbGastos = [];
             window.dbProveedores = [];
             window.dbCierres = [];
+            window.dbCotizaciones = [];
+            window.dbAbonos = [];
+            window.dbApartados = [];
+            window.dbMovimientosInv = [];
+            window.carritoPOS = [];
+            window.carritoCompras = [];
+            window.carritoDescargaInv = [];
+            window.desgloseMixto = null;
+            window.notaPendiente = null;
             window.activarVistaPrincipal('vista-login');
             const bbg = document.getElementById('bottom-bar-gerencial');
             if (bbg) { bbg.classList.add('hidden'); bbg.style.removeProperty('display'); }
@@ -7290,7 +7234,7 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
             const deudaPreviaUSD = notasPendientes.reduce((acc, v) => acc + (v.credito ? (Number(v.credito.saldoPendienteUSD) || 0) : (Number(v.totalUSD) || 0)), 0);
             const tUSD = window.carritoPOS.reduce((acc, p) => acc + (p.precioUSD * p.cant), 0);
             const inputVal = (document.getElementById('pos-credito-abono') || {}).value || '0';
-            let abonoNum = window.monedaAbonoCredito === 'COP' ? (parseFloat(inputVal.replace(/\./g, '')) || 0) : (parseFloat(inputVal) || 0);
+            let abonoNum = window.monedaAbonoCredito === 'COP' ? (parseFloat(String(inputVal).replace(/\./g, '')) || 0) : window.limpiarMontoManual(inputVal);
             let abonoUSD = abonoNum;
             if (window.monedaAbonoCredito === 'COP') abonoUSD = window.calcularUSDDesdeCOP(abonoNum);
             else if (window.monedaAbonoCredito === 'BS') abonoUSD = window.calcularUSDDesdeBs(abonoNum);
@@ -7482,8 +7426,6 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
         window._cobroCredEnProceso = false;
         window.confirmarCobroAbonoModal = function() {
             if (window._cobroCredEnProceso) return;
-            window._cobroCredEnProceso = true;
-            setTimeout(() => { window._cobroCredEnProceso = false; }, 2500);
             const st = window.estadoModalAbonoCredito;
             const inp = document.getElementById('input-abono-modal-monto');
             const montoNum = window.limpiarMontoManual(inp ? inp.value : 0);
@@ -7519,6 +7461,8 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
                 return;
             }
 
+            window._cobroCredEnProceso = true;
+            setTimeout(() => { window._cobroCredEnProceso = false; }, 2000);
             let remanenteUSD = abonoUSD;
             let costoProporcionalAbonoUSD = 0;
             const detalleAplicado = [];
@@ -8349,7 +8293,7 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
             const nombre = (elNom ? elNom.value : '').trim();
             const unidad = (elUni ? elUni.value : 'UND') || 'UND';
             let precioIngresado = window.parseNumeroFlexible(elPre ? elPre.value : 0);
-            let cant = window.parseNumeroFlexible(elCan ? elCan.value : 0);
+            let cant = window.limpiarCantidadNumerica(elCan ? elCan.value : 0);
             const montoDirecto = window.parseNumeroFlexible(elMon ? elMon.value : 0);
 
             // Si el usuario ingresó monto directo sin precio por kilo, asumimos venta de monto directo (precio = monto, cant = 1)
@@ -8873,8 +8817,10 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
             }
         };
 
+        window._anulacionEnProceso = false;
         window.anularNotaInventario = async function() {
             if (typeof window.exigirPermiso === 'function' && !window.exigirPermiso('anularEliminar', 'Anular Notas')) return;
+            if (window._anulacionEnProceso) return;
             const id = document.getElementById('gestion-nota-real-id').value;
             const n = window.dbVentas.find(x => x.id === id);
             if (!n) return;
@@ -8883,8 +8829,11 @@ Tu nueva clave de acceso es: ${nuevaClave}`);
                 return;
             }
 
-            if (confirm(`⚠️ ¿Seguro que desea ANULAR la Nota #${n.correlativo}?
-El inventario será restaurado.`)) {
+            if (!confirm(`⚠️ ¿Seguro que desea ANULAR la Nota #${n.correlativo}?\nEl inventario será restaurado.`)) return;
+            const btnAnul = document.getElementById('btn-anular-nota');
+            window._anulacionEnProceso = true;
+            if (btnAnul) btnAnul.disabled = true;
+            try {
                 const slugAnul = (window.clienteActivoSesion && (window.clienteActivoSesion.slug || window.clienteActivoSesion.user))
                     ? (window.clienteActivoSesion.slug || window.clienteActivoSesion.user).toLowerCase().trim()
                     : 'demo';
@@ -8918,6 +8867,9 @@ El inventario será restaurado.`)) {
                 window.actualizarBadgeTotalInventario();
                 document.getElementById('submodal-opciones-nota').classList.add('hidden');
                 alert("🚫 Nota anulada correctamente y stock restaurado.");
+            } finally {
+                window._anulacionEnProceso = false;
+                if (btnAnul) btnAnul.disabled = false;
             }
         };
 
@@ -9596,6 +9548,7 @@ Esta acción no devuelve stock.`)) {
         };
 
         window.guardarTarifasSaas = function() {
+            if (!window.esMasterLogueado) return;
             const p30 = parseFloat(document.getElementById('input-tarifas-30').value) || 25;
             const p90 = parseFloat(document.getElementById('input-tarifas-90').value) || 60;
             const p180 = parseFloat(document.getElementById('input-tarifas-180').value) || 90;
@@ -10187,6 +10140,15 @@ Las conversiones a Pesos (COP) y Bolívares (Bs) se sincronizaron con la tasa de
             window.dbGastos = [];
             window.dbProveedores = [];
             window.dbCierres = [];
+            window.dbCotizaciones = [];
+            window.dbAbonos = [];
+            window.dbApartados = [];
+            window.dbMovimientosInv = [];
+            window.carritoPOS = [];
+            window.carritoCompras = [];
+            window.carritoDescargaInv = [];
+            window.desgloseMixto = null;
+            window.notaPendiente = null;
 
             if (!window.clienteActivoSesion) {
                 if (typeof window.renderizarProductosVitrina === 'function') window.renderizarProductosVitrina();
@@ -10256,9 +10218,19 @@ Las conversiones a Pesos (COP) y Bolívares (Bs) se sincronizaron con la tasa de
             const gCierres = localStorage.getItem(window.getTenantStorageKey('cierres'));
             window.dbCierres = gCierres ? JSON.parse(gCierres) : [];
 
-            // 6. Abonos / Cobros de Fiados Aislados por Comercio
-            const gAbonos = localStorage.getItem(window.getTenantStorageKey('abonos'));
-            window.dbAbonos = gAbonos ? JSON.parse(gAbonos) : [];
+            // 6. Abonos / Cobros de Fiados, Cotizaciones y Apartados Aislados por Comercio
+            try {
+                const gAbonos = localStorage.getItem(window.getTenantStorageKey('abonos'));
+                window.dbAbonos = gAbonos ? JSON.parse(gAbonos) : [];
+            } catch (e) { window.dbAbonos = []; }
+            try {
+                const gCot = localStorage.getItem(window.getTenantStorageKey('cotizaciones'));
+                window.dbCotizaciones = gCot ? JSON.parse(gCot) : [];
+            } catch (e) { window.dbCotizaciones = []; }
+            try {
+                const gMov = localStorage.getItem(window.getTenantStorageKey('movimientos_inv'));
+                window.dbMovimientosInv = gMov ? JSON.parse(gMov) : [];
+            } catch (e) { window.dbMovimientosInv = []; }
             if (typeof window.obtenerApartadosLocal === 'function') window.obtenerApartadosLocal();
 
             if (typeof window.actualizarDatalistsCategorias === 'function') window.actualizarDatalistsCategorias();
@@ -10373,12 +10345,13 @@ Las conversiones a Pesos (COP) y Bolívares (Bs) se sincronizaron con la tasa de
                 }
                 const elHid = document.getElementById(hidId);
                 const elBox = document.getElementById(boxId);
+                if (contexto === 'INV') window._invFotoEliminadaExplicita = false;
                 if (elHid) elHid.value = base64;
                 if (elBox) elBox.innerHTML = `<img src="${base64}" class="w-full h-full object-cover" title="${pesoKB} KB">`;
                 if (contexto === 'COMPRA') {
                     const lblStat = document.getElementById('lbl-status-foto-compra');
                     if (lblStat) {
-                        lblStat.innerText = `✓ Foto ${slot} lista (${pesoKB} KB)`;
+                        lblStat.innerText = `✓ Foto lista (${pesoKB} KB)`;
                         lblStat.className = "text-[8.5px] font-mono text-emerald-600 font-bold";
                     }
                 }
@@ -10387,45 +10360,53 @@ Las conversiones a Pesos (COP) y Bolívares (Bs) se sincronizaron con la tasa de
             }
         };
 
-        window.limpiarSlotFoto = function(contexto, slot) {
-            let hidId = '', boxId = '', fileId = '';
+        window._invFotoEliminadaExplicita = false;
+        window.limpiarSlotFoto = function(contexto, slot = 1, esBorradoManual = false) {
+            if (slot > 1) return;
+            let hidId = '', boxId = '', fileId = '', camId = '';
             if (contexto === 'COMPRA') {
-                hidId = slot === 1 ? 'prov-prod-foto-base64' : `prov-prod-foto-${slot}-base64`;
-                boxId = slot === 1 ? 'box-preview-foto-compra' : `box-preview-foto-compra-${slot}`;
-                fileId = slot === 1 ? 'input-galeria-compra' : `input-galeria-compra-${slot}`;
+                hidId = 'prov-prod-foto-base64';
+                boxId = 'box-preview-foto-compra';
+                fileId = 'input-galeria-compra';
+                camId = 'input-camara-compra';
             } else if (contexto === 'INV') {
-                hidId = slot === 1 ? 'inv-input-foto-base64' : `inv-input-foto-${slot}-base64`;
-                boxId = slot === 1 ? 'box-preview-foto' : `box-preview-foto-${slot}`;
-                fileId = slot === 1 ? 'inv-file-foto' : `inv-file-foto-${slot}`;
+                hidId = 'inv-input-foto-base64';
+                boxId = 'box-preview-foto';
+                fileId = 'inv-file-foto';
+                camId = 'inv-cam-foto';
+                if (esBorradoManual) window._invFotoEliminadaExplicita = true;
             } else if (contexto === 'SUB') {
-                hidId = slot === 1 ? 'sub-input-foto-base64' : `sub-input-foto-${slot}-base64`;
-                boxId = slot === 1 ? 'sub-box-preview-foto' : `sub-box-preview-foto-${slot}`;
-                fileId = slot === 1 ? 'sub-input-foto-file' : `sub-input-foto-file-${slot}`;
+                hidId = 'sub-input-foto-base64';
+                boxId = 'sub-box-preview-foto';
+                fileId = 'sub-input-foto-file';
+                camId = 'sub-input-cam-file';
             }
             const elHid = document.getElementById(hidId);
             const elBox = document.getElementById(boxId);
             const elFile = document.getElementById(fileId);
+            const elCam = document.getElementById(camId);
             if (elHid) elHid.value = '';
             if (elFile) elFile.value = '';
-            if (elBox) elBox.innerHTML = `<i class="fa-solid ${slot === 1 ? 'fa-camera' : 'fa-image'} text-xs"></i>`;
+            if (elCam) elCam.value = '';
+            if (elBox) elBox.innerHTML = `<i class="fa-solid fa-camera text-xs"></i>`;
+            if (contexto === 'COMPRA' && esBorradoManual) {
+                const lblStat = document.getElementById('lbl-status-foto-compra');
+                if (lblStat) {
+                    lblStat.innerText = 'Compresión HD ligera';
+                    lblStat.className = 'text-[8.5px] font-mono text-slate-400';
+                }
+            }
         };
 
         window.construirGaleriaFotosDesdeInputs = function(prefijo) {
-            const lista = [];
-            [1, 2, 3].forEach(slot => {
-                const hidId = slot === 1 ? `${prefijo}-foto-base64` : `${prefijo}-foto-${slot}-base64`;
-                const val = (document.getElementById(hidId) || {}).value || '';
-                if (val && val.trim()) lista.push(val.trim());
-            });
-            return lista;
+            const val = (document.getElementById(`${prefijo}-foto-base64`) || {}).value || '';
+            return (val && val.trim()) ? [val.trim()] : [];
         };
 
         window._guardInvEnProceso = false;
         window.guardarProductoInventario = function() {
             if (typeof window.exigirPermiso === 'function' && !window.exigirPermiso('editarInv', 'Guardar Productos')) return;
             if (window._guardInvEnProceso) return;
-            window._guardInvEnProceso = true;
-            setTimeout(() => { window._guardInvEnProceso = false; }, 2000);
             const idEdit = document.getElementById('inv-edit-id').value;
             const esServicio = (window.tipoRegistroInventarioActual === 'SERVICIO');
             const codigo = (document.getElementById('inv-input-codigo') ? document.getElementById('inv-input-codigo').value.trim() : '');
@@ -10452,6 +10433,8 @@ Las conversiones a Pesos (COP) y Bolívares (Bs) se sincronizaron con la tasa de
             const fotoPrincipal = fotosArr[0] || '';
 
             if (!nombre || valVenta <= 0) { alert("⚠️ Ingrese un nombre válido y un precio mayor a 0."); return; }
+            window._guardInvEnProceso = true;
+            setTimeout(() => { window._guardInvEnProceso = false; }, 1500);
 
             let precioCostoUSD = valCosto, precioVentaUSD = valVenta;
             if (monedaBase === 'COP') { 
@@ -10466,7 +10449,8 @@ Las conversiones a Pesos (COP) y Bolívares (Bs) se sincronizaron con la tasa de
             if (idEdit) {
                 const idx = window.dbInventario.findIndex(p => p.id === idEdit);
                 if (idx !== -1) {
-                    const fotosFinales = fotosArr.length > 0 ? fotosArr : (window.dbInventario[idx].fotos || (window.dbInventario[idx].foto ? [window.dbInventario[idx].foto] : []));
+                    const fotoExistPrev = window.dbInventario[idx].foto || ((Array.isArray(window.dbInventario[idx].fotos) && window.dbInventario[idx].fotos.length > 0) ? window.dbInventario[idx].fotos[0] : '');
+                    const fotoFinal = fotoPrincipal ? fotoPrincipal : (window._invFotoEliminadaExplicita ? '' : fotoExistPrev);
                     window.dbInventario[idx] = {
                         ...window.dbInventario[idx],
                         codigo, nombre, categoria, desc,
@@ -10476,9 +10460,10 @@ Las conversiones a Pesos (COP) y Bolívares (Bs) se sincronizaron con la tasa de
                         precioCostoOriginal: valCosto,
                         precioVentaOriginal: valVenta,
                         stock, unidad, esServicio,
-                        foto: fotosFinales[0] || '',
+                        foto: fotoFinal,
                         fotos: []
                     };
+                    window._invFotoEliminadaExplicita = false;
                     itemFinal = window.dbInventario[idx];
                 }
                 alert("✨ Registro actualizado en inventario.");
@@ -10983,7 +10968,7 @@ $${(item.precioUSD * item.cant).toFixed(2)} USD
                             <!-- ZONA 1: IMAGEN TOTALMENTE LIMPIA -->
                             <div onclick="window.abrirDetalleProductoVitrina('${safeId}')" class="w-full aspect-square bg-slate-100 rounded-2xl overflow-hidden flex items-center justify-center text-slate-400 text-3xl relative cursor-pointer">
                                 ${p.foto ? `<img src="${p.foto}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">` : `<i class="fa-solid ${esServicio ? 'fa-screwdriver-wrench text-indigo-400' : 'fa-box-open'}"></i>`}
-                                ${(Array.isArray(p.fotos) && p.fotos.length > 1) ? `<span class="absolute top-2 right-2 bg-slate-900/80 backdrop-blur-md text-white text-[8.5px] font-mono font-black px-2 py-0.5 rounded-full shadow"><i class="fa-solid fa-images text-amber-300 mr-0.5"></i> ${p.fotos.length}</span>` : ''}
+
                                 <span class="absolute bottom-2 left-1/2 -translate-x-1/2 bg-slate-900/80 backdrop-blur-md text-white text-[8px] font-black px-3 py-1 rounded-xl uppercase opacity-0 group-hover:opacity-100 transition-opacity shadow-sm flex items-center gap-1">
                                     <i class="fa-solid fa-magnifying-glass-plus"></i> Ver Detalle
                                 </span>
@@ -11494,7 +11479,10 @@ $${(item.precioUSD * item.cant).toFixed(2)} USD
             }).join('');
         };
 
+        window._descargaInvEnProceso = false;
         window.confirmarAjusteInventario2Mod = async function() {
+            if (typeof window.exigirPermiso === 'function' && !window.exigirPermiso('editarInv', 'Descargar Inventario')) return;
+            if (window._descargaInvEnProceso) return;
             const responsable = (document.getElementById('aj2-input-responsable')?.value || '').trim().toUpperCase();
             if (!responsable) {
                 alert("⚠️ Debe escribir el nombre del responsable que realiza la descarga.");
@@ -11508,66 +11496,85 @@ $${(item.precioUSD * item.cant).toFixed(2)} USD
             }
             const motivo = (document.getElementById('aj2-input-motivo')?.value || '').trim() || 'Descarga múltiple de inventario';
 
-            const detalleItems = [];
-            itemsDesc.forEach(it => {
-                const prod = (window.dbInventario || []).find(p => p.id === it.id && !p.esServicio);
-                if (!prod) return;
-                const stAnt = Math.max(0, Number(prod.stock) || 0);
-                const cantDesc = Math.min(stAnt, Math.max(0, Number(it.cant) || 0));
-                if (cantDesc <= 0) return;
-                const stNuevo = Math.max(0, Number((stAnt - cantDesc).toFixed(3)));
-                prod.stock = stNuevo;
-                prod.actualizadoMs = Date.now();
-                detalleItems.push({
-                    productoId: prod.id,
-                    productoNombre: prod.nombre,
-                    cantidad: cantDesc,
-                    unidad: prod.unidad || 'UND',
-                    stockAnterior: stAnt,
-                    stockNuevo: stNuevo
+            const btnConfAj = document.getElementById('btn-aj2-confirmar');
+            window._descargaInvEnProceso = true;
+            if (btnConfAj) btnConfAj.disabled = true;
+            try {
+                const slugDesc = (window.clienteActivoSesion && (window.clienteActivoSesion.slug || window.clienteActivoSesion.user))
+                    ? (window.clienteActivoSesion.slug || window.clienteActivoSesion.user).toLowerCase().trim()
+                    : 'demo';
+                const detalleItems = [];
+                const prodsActualizar = [];
+                itemsDesc.forEach(it => {
+                    const prod = (window.dbInventario || []).find(p => p.id === it.id && !p.esServicio);
+                    if (!prod) return;
+                    const stAnt = Math.max(0, Number(prod.stock) || 0);
+                    const cantDesc = Math.min(stAnt, Math.max(0, Number(it.cant) || 0));
+                    if (cantDesc <= 0) return;
+                    const stNuevo = Math.max(0, Number((stAnt - cantDesc).toFixed(3)));
+                    prod.stock = stNuevo;
+                    prod.actualizadoMs = Date.now();
+                    detalleItems.push({
+                        productoId: prod.id,
+                        productoNombre: prod.nombre,
+                        cantidad: cantDesc,
+                        unidad: prod.unidad || 'UND',
+                        stockAnterior: stAnt,
+                        stockNuevo: stNuevo
+                    });
+                    prodsActualizar.push({ prod, cantDesc });
                 });
-                if (typeof window.sincronizarTenantConFirebase === 'function') {
-                    window.sincronizarTenantConFirebase('inventario', prod);
+
+                if (detalleItems.length === 0) {
+                    alert("⚠️ No hubo existencias válidas para descargar.");
+                    return;
                 }
-            });
 
-            if (detalleItems.length === 0) {
-                alert("⚠️ No hubo existencias válidas para descargar.");
-                return;
+                await Promise.all(prodsActualizar.map(async ({ prod, cantDesc }) => {
+                    const okAt = (typeof window.ajustarStockAtomicoFirebase === 'function')
+                        ? await window.ajustarStockAtomicoFirebase(slugDesc, prod.id, -cantDesc, 0)
+                        : false;
+                    if (!okAt && typeof window.sincronizarTenantConFirebase === 'function') {
+                        await window.sincronizarTenantConFirebase('inventario', prod);
+                    }
+                }));
+
+                window.cajeroActual = responsable;
+                try { sessionStorage.setItem("tcl_cajero_turno", responsable); } catch(e){}
+                window.guardarInventarioEnStorage();
+
+                window.cerrarModalAjusteInventario();
+                if (typeof window.renderizarTablaModalInventario === 'function') window.renderizarTablaModalInventario();
+                if (typeof window.renderizarProductosVitrina === 'function') window.renderizarProductosVitrina();
+                if (typeof window.recalcularReportesGanancias === 'function') window.recalcularReportesGanancias();
+
+                const prevLista = window.obtenerMovimientosInventarioLocal().filter(m => m.tipo === 'DESCARGA');
+                const numMov = 'DES-' + (prevLista.length + 1).toString().padStart(4, '0');
+                const primero = detalleItems[0];
+                const resumenNombre = detalleItems.length === 1
+                    ? primero.productoNombre
+                    : `${primero.productoNombre} (+${detalleItems.length - 1} productos más)`;
+                const totalCant = Number(detalleItems.reduce((acc, x) => acc + x.cantidad, 0).toFixed(3));
+
+                await window.registrarYMostrarComprobanteMovimientoInv({
+                    id: 'mov_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4),
+                    numero: numMov,
+                    tipo: 'DESCARGA',
+                    productoId: primero.productoId,
+                    productoNombre: resumenNombre,
+                    cantidad: totalCant,
+                    unidad: detalleItems.length === 1 ? primero.unidad : 'ÍTEMS',
+                    stockAnterior: primero.stockAnterior,
+                    stockNuevo: primero.stockNuevo,
+                    items: detalleItems,
+                    responsable,
+                    motivo,
+                    fechaMs: Date.now()
+                });
+            } finally {
+                window._descargaInvEnProceso = false;
+                if (btnConfAj) btnConfAj.disabled = false;
             }
-
-            window.cajeroActual = responsable;
-            try { sessionStorage.setItem("tcl_cajero_turno", responsable); } catch(e){}
-            window.guardarInventarioEnStorage();
-
-            window.cerrarModalAjusteInventario();
-            if (typeof window.renderizarTablaModalInventario === 'function') window.renderizarTablaModalInventario();
-            if (typeof window.renderizarProductosVitrina === 'function') window.renderizarProductosVitrina();
-            if (typeof window.recalcularReportesGanancias === 'function') window.recalcularReportesGanancias();
-
-            const prevLista = window.obtenerMovimientosInventarioLocal().filter(m => m.tipo === 'DESCARGA');
-            const numMov = 'DES-' + (prevLista.length + 1).toString().padStart(4, '0');
-            const primero = detalleItems[0];
-            const resumenNombre = detalleItems.length === 1
-                ? primero.productoNombre
-                : `${primero.productoNombre} (+${detalleItems.length - 1} productos más)`;
-            const totalCant = Number(detalleItems.reduce((acc, x) => acc + x.cantidad, 0).toFixed(3));
-
-            await window.registrarYMostrarComprobanteMovimientoInv({
-                id: 'mov_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4),
-                numero: numMov,
-                tipo: 'DESCARGA',
-                productoId: primero.productoId,
-                productoNombre: resumenNombre,
-                cantidad: totalCant,
-                unidad: detalleItems.length === 1 ? primero.unidad : 'ÍTEMS',
-                stockAnterior: primero.stockAnterior,
-                stockNuevo: primero.stockNuevo,
-                items: detalleItems,
-                responsable,
-                motivo,
-                fechaMs: Date.now()
-            });
         };
 
         window.abrirModalInventarioCompleto = function() {
@@ -13311,8 +13318,6 @@ window.abrirModalReporteZ = function() {
         window.guardarNuevoGasto = function() {
             if (typeof window.exigirPermiso === 'function' && !window.exigirPermiso('gastos', 'Registrar Gastos y Salidas')) return;
             if (window._gastoEnProceso) return;
-            window._gastoEnProceso = true;
-            setTimeout(() => { window._gastoEnProceso = false; }, 2000);
             const tipo = document.getElementById('gasto-input-tipo').value;
             const desc = document.getElementById('gasto-input-desc').value.trim();
             const montoIngresado = window.limpiarMontoManual(document.getElementById('gasto-input-monto').value) || 0;
@@ -13328,6 +13333,8 @@ window.abrirModalReporteZ = function() {
                 alert("⚠️ Ingrese una descripción válida y un monto mayor a 0."); 
                 return; 
             }
+            window._gastoEnProceso = true;
+            setTimeout(() => { window._gastoEnProceso = false; }, 1500);
 
             let montoUSD = montoIngresado;
             if (window.monedaGastoActual === 'COP') {
@@ -13557,11 +13564,21 @@ window.abrirModalReporteZ = function() {
                 return !!(el && !el.classList.contains('hidden'));
             };
 
-            // 0. Modal Código No Encontrado ya abierto: actualizar código mostrado
+            // 0. Modal Código No Encontrado ya abierto: actualizar código mostrado y aviso de Vista 3
             if (isVisible('modal-codigo-no-encontrado')) {
                 window._cneCodigoActual = cod;
                 const lblCne = document.getElementById('cne-lbl-codigo');
                 if (lblCne) lblCne.innerText = cod;
+                if (isVisible('cne-vista-confirmar') && window._cneProdIdSeleccionado) {
+                    const pSel = (window.dbInventario || []).find(p => p && p.id === window._cneProdIdSeleccionado);
+                    const lblAv = document.getElementById('cne-conf-aviso');
+                    if (pSel && lblAv) {
+                        const codActSel = String(pSel.codigo || '').trim();
+                        lblAv.innerText = codActSel
+                            ? `⚠️ Ya tiene el código "${codActSel}". Al guardar se reemplazará por "${cod}".`
+                            : `Se agregará el código "${cod}" a este producto.`;
+                    }
+                }
                 window.reproducirBeepEscaner();
                 return;
             }
@@ -14577,7 +14594,7 @@ window.abrirModalReporteZ = function() {
                 if (desc) window.carritoCompras[idxExistente].desc = desc;
                 if (fotosCompraArr.length > 0) {
                     window.carritoCompras[idxExistente].foto = fotosCompraArr[0];
-                    window.carritoCompras[idxExistente].fotos = fotosCompraArr;
+                    window.carritoCompras[idxExistente].fotos = [];
                 }
             } else {
                 window.carritoCompras.push({
@@ -14747,12 +14764,12 @@ window.abrirModalReporteZ = function() {
                         if (it.codigo && !window.dbInventario[idx].codigo) {
                             window.dbInventario[idx].codigo = it.codigo;
                         }
-                        if (Array.isArray(it.fotos) && it.fotos.length > 0) {
-                            window.dbInventario[idx].foto = it.fotos[0];
-                            window.dbInventario[idx].fotos = it.fotos;
-                        } else if (it.foto && !window.dbInventario[idx].foto) {
+                        if (it.foto) {
                             window.dbInventario[idx].foto = it.foto;
-                            window.dbInventario[idx].fotos = [it.foto];
+                            window.dbInventario[idx].fotos = [];
+                        } else if (Array.isArray(it.fotos) && it.fotos.length > 0) {
+                            window.dbInventario[idx].foto = it.fotos[0];
+                            window.dbInventario[idx].fotos = [];
                         }
                         if (it.desc) {
                             window.dbInventario[idx].desc = it.desc;
@@ -14796,7 +14813,7 @@ window.abrirModalReporteZ = function() {
 
                 // 2. Registro en Proveedores / Compras
                 window.dbProveedores.unshift(op);
-                window.tclSafeSetItem(window.getTenantStorageKey('proveedores'), JSON.stringify(window.dbProveedores));
+                window.guardarCacheLocalAcotada(window.getTenantStorageKey('proveedores'), window.dbProveedores, 300);
                 window.guardarProveedorEnDirectorio(op.provNombre, op.provTel, op.provDir);
 
                 // Sincronizar de inmediato cada ítem en Firestore (inventario y proveedores, sin contaminar los gastos operativos diarios)
@@ -16015,7 +16032,7 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
         // -------------------------------------------------------------
         // INICIALIZACIÓN AUTOMÁTICA DEL SISTEMA Y ENRUTADOR DE URL
         // -------------------------------------------------------------
-        window.TCL_APP_BUILD_ID = 'v2026.11.29.36';
+        window.TCL_APP_BUILD_ID = 'v2026.11.29.37';
 
         window.hayTrabajoEnCursoSinGuardar = function() {
             if (Array.isArray(window.carritoPOS) && window.carritoPOS.length > 0) return true;
@@ -20814,19 +20831,15 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
             if (inpMargen) inpMargen.value = ganAct > 0 ? fmtV(ganAct) : '0';
             if (inpVenta) inpVenta.value = ventaAct > 0 ? fmtV(ventaAct) : '';
 
-            const fotosExist = (Array.isArray(prod.fotos) && prod.fotos.length > 0) ? prod.fotos : (prod.foto ? [prod.foto] : []);
-            [1, 2, 3].forEach(slot => {
-                if (typeof window.limpiarSlotFoto === 'function') window.limpiarSlotFoto('INV', slot);
-                const fUrl = fotosExist[slot - 1] || '';
-                if (fUrl) {
-                    const hidId = slot === 1 ? 'inv-input-foto-base64' : `inv-input-foto-${slot}-base64`;
-                    const boxId = slot === 1 ? 'box-preview-foto' : `box-preview-foto-${slot}`;
-                    const elH = document.getElementById(hidId);
-                    const elB = document.getElementById(boxId);
-                    if (elH) elH.value = fUrl;
-                    if (elB) elB.innerHTML = `<img src="${fUrl}" class="w-full h-full object-cover">`;
-                }
-            });
+            window._invFotoEliminadaExplicita = false;
+            if (typeof window.limpiarSlotFoto === 'function') window.limpiarSlotFoto('INV', 1);
+            const fotoUnicaInv = prod.foto || ((Array.isArray(prod.fotos) && prod.fotos.length > 0) ? prod.fotos[0] : '');
+            if (fotoUnicaInv) {
+                const elH = document.getElementById('inv-input-foto-base64');
+                const elB = document.getElementById('box-preview-foto');
+                if (elH) elH.value = fotoUnicaInv;
+                if (elB) elB.innerHTML = `<img src="${fotoUnicaInv}" class="w-full h-full object-cover">`;
+            }
         };
 
         window.autocompletarProductoPorCodigoEnInventarioNuevo = function(codigo) {
@@ -20852,7 +20865,8 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
             });
             const inpStock = document.getElementById('inv-input-stock');
             if (inpStock) inpStock.value = '1';
-            [1, 2, 3].forEach(s => { if (typeof window.limpiarSlotFoto === 'function') window.limpiarSlotFoto('INV', s); });
+            window._invFotoEliminadaExplicita = false;
+            if (typeof window.limpiarSlotFoto === 'function') window.limpiarSlotFoto('INV', 1);
         };
 
         document.addEventListener('click', function(ev) {
@@ -23962,13 +23976,15 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
             const puedeReemplazar = (typeof window.tienePermiso === 'function') ? window.tienePermiso('editarInv') : true;
             const inv = Array.isArray(window.dbInventario) ? window.dbInventario : [];
 
+            const qNorm = (typeof window.normalizarCodigoBarra === 'function') ? window.normalizarCodigoBarra(q) : q;
             const filtrados = inv.filter(p => {
                 if (!p || !p.id) return false;
                 if (!q) return true;
                 const nom = String(p.nombre || '').toLowerCase();
                 const cat = String(p.categoria || '').toLowerCase();
                 const cod = String(p.codigo || '').toLowerCase();
-                return nom.includes(q) || cat.includes(q) || cod.includes(q);
+                const codNorm = (typeof window.normalizarCodigoBarra === 'function') ? window.normalizarCodigoBarra(cod) : cod;
+                return nom.includes(q) || cat.includes(q) || cod.includes(q) || (qNorm && codNorm.includes(qNorm));
             });
 
             // Orden: primero SIN CÓDIGO, luego los que ya tienen código (alfabético en cada grupo)
@@ -24046,8 +24062,14 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
                 return;
             }
 
-            // Verificar que el código no esté ya asignado a otro producto
-            const otro = (window.dbInventario || []).find(p => p && p.id !== prod.id && p.codigo && String(p.codigo).trim().toLowerCase() === cod.toLowerCase());
+            // Verificar que el código no esté ya asignado a otro producto (normalizado)
+            const normCodNuevo = (typeof window.normalizarCodigoBarra === 'function') ? window.normalizarCodigoBarra(cod) : cod.toLowerCase();
+            const otro = (window.dbInventario || []).find(p => {
+                if (!p || p.id === prod.id || !p.codigo) return false;
+                const pRaw = String(p.codigo).trim().toLowerCase();
+                const pNorm = (typeof window.normalizarCodigoBarra === 'function') ? window.normalizarCodigoBarra(p.codigo) : pRaw;
+                return pRaw === cod.toLowerCase() || (normCodNuevo && pNorm === normCodNuevo);
+            });
             if (otro) {
                 alert(`⚠️ El código "${cod}" ya pertenece a "${otro.nombre}".`);
                 return;
@@ -24111,6 +24133,19 @@ _Un respaldo de TUCOCEL C.A. & @PublionlineMK_`;
             if (abrirEdicion && !puedeReemplazar) return;
             if (codActual && !puedeReemplazar) {
                 alert('🔒 Tu usuario solo puede agregar código a productos que todavía estén Sin código.');
+                return;
+            }
+
+            // Re-validar duplicado justo antes de guardar (protege si se escaneó otro código en la Vista 3)
+            const normCodExec = (typeof window.normalizarCodigoBarra === 'function') ? window.normalizarCodigoBarra(cod) : cod.toLowerCase();
+            const otroExec = (window.dbInventario || []).find(p => {
+                if (!p || p.id === prod.id || !p.codigo) return false;
+                const pRaw = String(p.codigo).trim().toLowerCase();
+                const pNorm = (typeof window.normalizarCodigoBarra === 'function') ? window.normalizarCodigoBarra(p.codigo) : pRaw;
+                return pRaw === cod.toLowerCase() || (normCodExec && pNorm === normCodExec);
+            });
+            if (otroExec) {
+                alert(`⚠️ El código "${cod}" ya pertenece a "${otroExec.nombre}".`);
                 return;
             }
 
